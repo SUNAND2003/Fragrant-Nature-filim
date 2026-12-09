@@ -1,46 +1,110 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router";
 
 import type { Film } from "@/lib/films";
 import { useFilms, useGallery } from "@/lib/content";
 import { usePageMeta } from "@/lib/use-page-meta";
-import { PageTitle, Reveal, SmartRailImage } from "@/components/site";
+import { PageTitle, Reveal } from "@/components/site";
 
-type Frame = { src: string; pos: string; ratio: string; no: string };
+type RatioDims = { w: number; h: number };
 
-type ShotFilm = Pick<Film, "title" | "slug" | "genre" | "year"> & { poster?: string };
+type Frame = {
+  src: string;
+  caption?: string | undefined;
+  no: string;
+  index: number;
+  width?: number | null;
+  height?: number | null;
+};
+
+type ShotFilm = Pick<Film, "title" | "slug" | "genre" | "year"> & {
+  poster?: string | undefined;
+  director?: string | undefined;
+  runtime?: string | undefined;
+  tagline?: string | undefined;
+  synopsis?: string | undefined;
+  cast?: string[] | undefined;
+  release?: string | undefined;
+  accent?: string | undefined;
+};
 
 type ShotSet = { film: ShotFilm; frames: Frame[] };
 
-// Set photography and key art for the gallery. Tiles use a 2:3 vertical poster ratio
-// matching standard theatrical movie poster cards (4 cards per row on desktop).
-const FRAME_RATIO = "aspect-[2/3]";
+type ClassifiedFrame = {
+  frame: Frame;
+  ratio: number;
+};
 
 // Stand-in set photos live in public/gallery/ (900×1200) and are served from
 // public, so they stay out of the JS bundle and are lazy-loaded on scroll.
-// Each film gets 8 photos — its own poster plus 7 different set photos, shown
-// as two rows of four. Film i uses g(7i+1)…g(7i+7), so nothing repeats on the
-// page. Drop your real stills over those files (or adjust the mapping) to
-// replace them.
 const STOCK_PER_FILM = 7;
 
 const stock = (n: number) =>
   `${import.meta.env.BASE_URL}gallery/g${String(n).padStart(2, "0")}.jpg`;
 
 const buildSets = (films: Film[]): ShotSet[] =>
-  films.map((film, fi) => ({
-    film,
-    frames: [
-      { src: film.poster, pos: "object-center", ratio: FRAME_RATIO, no: "01" },
+  films.map((film, fi) => {
+    const frames: Frame[] = [
+      { src: film.poster, no: "01", index: 0 },
       ...Array.from({ length: STOCK_PER_FILM }, (_, k) => ({
         src: stock(fi * STOCK_PER_FILM + k + 1),
-        pos: "object-center",
-        ratio: FRAME_RATIO,
         no: String(k + 2).padStart(2, "0"),
+        index: k + 1,
       })),
-    ],
-  }));
+    ];
+    return { film, frames };
+  });
+
+function getFrameRatio(frame: Frame, measured: Record<string, RatioDims>): number {
+  if (frame.width && frame.height && frame.width > 0 && frame.height > 0) {
+    return frame.width / frame.height;
+  }
+  const m = measured[frame.src];
+  if (m && m.w > 0 && m.h > 0) {
+    return m.w / m.h;
+  }
+  return 2 / 3;
+}
+
+/**
+ * Groups frames into horizontal justified rows based on natural aspect ratio
+ * sums so every item in a row shares the same height with zero cropping.
+ */
+function buildJustifiedRows(
+  frames: Frame[],
+  measured: Record<string, RatioDims>,
+  targetRatioSum = 3.8,
+): { items: ClassifiedFrame[]; sum: number }[] {
+  const rows: { items: ClassifiedFrame[]; sum: number }[] = [];
+  let current: ClassifiedFrame[] = [];
+  let sum = 0;
+
+  for (const frame of frames) {
+    const ratio = getFrameRatio(frame, measured);
+    const classified: ClassifiedFrame = { frame, ratio };
+
+    if (current.length > 0 && sum + ratio > targetRatioSum + 1.0 && sum >= 2.4) {
+      rows.push({ items: current, sum });
+      current = [classified];
+      sum = ratio;
+    } else {
+      current.push(classified);
+      sum += ratio;
+      if (sum >= targetRatioSum) {
+        rows.push({ items: current, sum });
+        current = [];
+        sum = 0;
+      }
+    }
+  }
+
+  if (current.length > 0) {
+    rows.push({ items: current, sum });
+  }
+
+  return rows;
+}
 
 export function GalleryPage() {
   usePageMeta({
@@ -60,9 +124,11 @@ export function GalleryPage() {
         const poster = item.poster || matchedFilm?.poster || "";
         const frames: Frame[] = item.images.map((img, idx) => ({
           src: img.url,
-          pos: "object-center",
-          ratio: FRAME_RATIO,
+          caption: img.caption,
           no: String(idx + 1).padStart(2, "0"),
+          index: idx,
+          width: img.width ?? null,
+          height: img.height ?? null,
         }));
 
         return {
@@ -75,24 +141,73 @@ export function GalleryPage() {
             genre: item.genre || matchedFilm?.genre || "Cinema",
             year: item.year || matchedFilm?.year || 2026,
             poster,
+            director: matchedFilm?.director,
+            runtime: matchedFilm?.runtime,
+            tagline: matchedFilm?.tagline,
+            synopsis: matchedFilm?.synopsis,
+            cast: matchedFilm?.cast,
+            release: matchedFilm?.release,
+            accent: matchedFilm?.accent,
           },
           frames:
             frames.length > 0
               ? frames
               : poster
-                ? [{ src: poster, pos: "object-center", ratio: FRAME_RATIO, no: "01" }]
+                ? [{ src: poster, no: "01", index: 0 }]
                 : [],
         };
       });
     }
     return buildSets(films);
   }, [gallery, films]);
+
   const [open, setOpen] = useState<{ set: number; frame: number } | null>(null);
+  const [measured, setMeasured] = useState<Record<string, RatioDims>>({});
+
+  const recordDimensions = useCallback((src: string, w: number, h: number) => {
+    if (!src || w <= 0 || h <= 0) return;
+    setMeasured((prev) => {
+      const existing = prev[src];
+      if (existing && existing.w === w && existing.h === h) return prev;
+      return { ...prev, [src]: { w, h } };
+    });
+  }, []);
+
+  // Pre-probe image ratios for frames that don't yet have stored DB dimensions,
+  // so rows arrange smoothly without waiting on lazy scroll.
+  useEffect(() => {
+    if (typeof Image === "undefined") return;
+    let cancelled = false;
+
+    const pendingSrcs = new Set<string>();
+    for (const s of sets) {
+      for (const f of s.frames) {
+        if ((!f.width || !f.height) && !measured[f.src]) {
+          pendingSrcs.add(f.src);
+        }
+      }
+    }
+
+    pendingSrcs.forEach((src) => {
+      const img = new Image();
+      img.onload = () => {
+        if (!cancelled && img.naturalWidth > 0 && img.naturalHeight > 0) {
+          recordDimensions(src, img.naturalWidth, img.naturalHeight);
+        }
+      };
+      img.src = src;
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [sets, measured, recordDimensions]);
 
   // Lightbox: Escape closes, arrow keys move within the open film's set.
   useEffect(() => {
     if (open === null) return;
-    const frames = sets[open.set]!.frames;
+    const frames = sets[open.set]?.frames;
+    if (!frames || frames.length === 0) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(null);
       if (e.key === "ArrowRight")
@@ -108,8 +223,8 @@ export function GalleryPage() {
     };
   }, [open, sets]);
 
-  const active = open ? sets[open.set]! : null;
-  const frame = open && active ? active.frames[open.frame]! : null;
+  const active = open ? sets[open.set] ?? null : null;
+  const frame = open && active ? active.frames[open.frame] ?? null : null;
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
@@ -142,29 +257,13 @@ export function GalleryPage() {
               </div>
             </div>
 
-            {/* Four 2:3 vertical poster cards per row */}
-            <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 md:gap-6 lg:gap-8 lg:gap-y-10">
-              {s.frames.map((fr, fi) => (
-                <button
-                  key={fr.no}
-                  type="button"
-                  onClick={() => setOpen({ set: si, frame: fi })}
-                  aria-label={`Open ${s.film.title} photo ${fr.no}`}
-                  className={`group relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-neutral-950 ${fr.ratio}`}
-                >
-                  <SmartRailImage
-                    src={fr.src}
-                    alt={`${s.film.title} — photo ${fr.no}`}
-                    loading={fi < 4 ? "eager" : "lazy"}
-                    orientation="portrait"
-                  />
-                  <div className="absolute inset-0 scrim-b opacity-60 transition-opacity duration-500 group-hover:opacity-90 pointer-events-none" />
-                  <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-tight text-white backdrop-blur">
-                    {fr.no}
-                  </span>
-                </button>
-              ))}
-            </div>
+            <JustifiedRowsView
+              frames={s.frames}
+              film={s.film}
+              measured={measured}
+              onMeasure={recordDimensions}
+              onOpen={(fi) => setOpen({ set: si, frame: fi })}
+            />
           </Reveal>
         ))}
       </div>
@@ -274,10 +373,210 @@ export function GalleryPage() {
               <p className="mt-1 font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
                 {active.film.genre} — {frame.no} / {pad(active.frames.length)}
               </p>
+              {frame.caption && (
+                <p className="mt-1 font-sans text-xs text-neutral-400">{frame.caption}</p>
+              )}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
     </>
+  );
+}
+
+function DynamicTile({
+  item,
+  filmTitle,
+  className = "",
+  style,
+  eager,
+  onMeasure,
+  onClick,
+}: {
+  item: ClassifiedFrame;
+  filmTitle: string;
+  className?: string;
+  style?: CSSProperties;
+  eager: boolean;
+  onMeasure: (src: string, w: number, h: number) => void;
+  onClick: () => void;
+}) {
+  const { frame } = item;
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={`Open ${filmTitle} photo ${frame.no}`}
+      style={style}
+      className={`group relative flex w-full items-center justify-center overflow-hidden rounded-2xl bg-neutral-950 ${className}`}
+    >
+      {!loaded && (
+        <div className="absolute inset-0 bg-neutral-900/60 animate-pulse pointer-events-none" />
+      )}
+      <img
+        src={frame.src}
+        alt={frame.caption || `${filmTitle} — photo ${frame.no}`}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        onLoad={(e) => {
+          setLoaded(true);
+          const { naturalWidth, naturalHeight } = e.currentTarget;
+          if (naturalWidth > 0 && naturalHeight > 0) {
+            onMeasure(frame.src, naturalWidth, naturalHeight);
+          }
+        }}
+        className="h-full w-full object-cover object-center transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+      />
+    </button>
+  );
+}
+
+function FilmInfoFillerCard({
+  film,
+  flexWeight,
+  colSpanClass = "",
+}: {
+  film: ShotFilm;
+  flexWeight: number;
+  colSpanClass?: string;
+}) {
+  const castPreview = film.cast && film.cast.length > 0 ? film.cast.slice(0, 3).join(" · ") : null;
+
+  return (
+    <div
+      style={{ flex: `${flexWeight} 1 0%` }}
+      className={`relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800/80 bg-neutral-950 p-6 text-white shadow-sm md:p-8 ${colSpanClass}`}
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-15 blur-3xl"
+        style={{ backgroundColor: film.accent || "#84cc16" }}
+      />
+
+      <div className="relative z-10 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-neon-ink">
+            {film.genre} · {film.year}
+          </span>
+          {film.runtime && (
+            <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-neutral-300">
+              {film.runtime}
+            </span>
+          )}
+        </div>
+
+        <p className="font-display text-2xl uppercase leading-tight text-white lg:text-3xl">
+          {film.tagline ? `“${film.tagline}”` : `About ${film.title}`}
+        </p>
+
+        <p className="font-sans text-xs leading-relaxed text-neutral-300 line-clamp-4 md:text-sm">
+          {film.synopsis ||
+            `Explore production stills, full cast & crew credits, and screening availability for ${film.title}.`}
+        </p>
+      </div>
+
+      <div className="relative z-10 mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-white/10 pt-4">
+        <div className="min-w-0 space-y-0.5">
+          {film.director && (
+            <p className="truncate font-sans text-xs font-semibold text-neutral-200">
+              Dir. {film.director}
+            </p>
+          )}
+          {castPreview && (
+            <p className="truncate font-sans text-[11px] text-neutral-400">{castPreview}</p>
+          )}
+          {!film.director && film.release && (
+            <p className="truncate font-sans text-xs text-neutral-400">{film.release}</p>
+          )}
+        </div>
+
+        <Link
+          to={`/films/${film.slug}`}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-neon-ink px-4 py-2 font-sans text-xs font-bold uppercase tracking-wider text-black transition-opacity hover:opacity-90"
+        >
+          View Film →
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function JustifiedRowsView({
+  frames,
+  film,
+  measured,
+  onMeasure,
+  onOpen,
+}: {
+  frames: Frame[];
+  film: ShotFilm;
+  measured: Record<string, RatioDims>;
+  onMeasure: (src: string, w: number, h: number) => void;
+  onOpen: (index: number) => void;
+}) {
+  const rows = useMemo(() => buildJustifiedRows(frames, measured), [frames, measured]);
+
+  return (
+    <div className="space-y-4 md:space-y-5">
+      {rows.map((row, rowIdx) => {
+        const isTrailingPartial = rowIdx === rows.length - 1 && row.sum < 2.6;
+
+        if (isTrailingPartial) {
+          const remainingFlex = Math.max(1.25, 3.8 - row.sum);
+          const mobileCols = row.items.length >= 2 ? "grid-cols-2" : "grid-cols-1";
+          const cardSpan = row.items.length >= 2 ? "col-span-2" : "col-span-1";
+
+          return (
+            <div
+              key={rowIdx}
+              className={`grid ${mobileCols} gap-4 sm:flex sm:items-stretch md:gap-5`}
+            >
+              {row.items.map((item) => (
+                <DynamicTile
+                  key={item.frame.no}
+                  item={item}
+                  filmTitle={film.title}
+                  eager={item.frame.index < 4}
+                  style={{
+                    flex: `${item.ratio} 1 0%`,
+                    aspectRatio: `${item.ratio}`,
+                  }}
+                  className="min-w-0"
+                  onMeasure={onMeasure}
+                  onClick={() => onOpen(item.frame.index)}
+                />
+              ))}
+              <FilmInfoFillerCard
+                film={film}
+                flexWeight={remainingFlex}
+                colSpanClass={cardSpan}
+              />
+            </div>
+          );
+        }
+
+        return (
+          <div key={rowIdx} className="grid grid-cols-1 gap-4 sm:flex sm:items-stretch md:gap-5">
+            {row.items.map((item) => (
+              <DynamicTile
+                key={item.frame.no}
+                item={item}
+                filmTitle={film.title}
+                eager={item.frame.index < 4}
+                style={{
+                  flex: `${item.ratio} 1 0%`,
+                  aspectRatio: `${item.ratio}`,
+                }}
+                className="min-w-0"
+                onMeasure={onMeasure}
+                onClick={() => onOpen(item.frame.index)}
+              />
+            ))}
+          </div>
+        );
+      })}
+    </div>
   );
 }

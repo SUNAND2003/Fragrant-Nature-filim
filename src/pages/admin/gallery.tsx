@@ -34,13 +34,44 @@ import {
 type ImageFormState = {
   url: string;
   caption: string;
+  width?: number | null;
+  height?: number | null;
 };
 
 const IMAGE_EXT_RX = /\.(jpe?g|png|webp|gif|avif|svg|bmp|ico|heic|heif)$/i;
 const isImageFile = (file: File) =>
   file.type.startsWith("image/") || IMAGE_EXT_RX.test(file.name);
 
-const emptyImage: ImageFormState = { url: "", caption: "" };
+const emptyImage: ImageFormState = { url: "", caption: "", width: null, height: null };
+
+function probeImageDimensions(
+  src: string,
+): Promise<{ width: number | null; height: number | null }> {
+  return new Promise((resolve) => {
+    if (!src || typeof Image === "undefined") {
+      resolve({ width: null, height: null });
+      return;
+    }
+    const img = new Image();
+    img.onload = () => {
+      resolve({
+        width: img.naturalWidth || null,
+        height: img.naturalHeight || null,
+      });
+    };
+    img.onerror = () => resolve({ width: null, height: null });
+    img.src = src;
+  });
+}
+
+function formatRatioTag(width?: number | null, height?: number | null): string | null {
+  if (!width || !height) return null;
+  const r = width / height;
+  if (r > 2.0) return "Wide";
+  if (r >= 1.15) return "16:9";
+  if (r >= 0.85) return "1:1";
+  return "2:3";
+}
 
 const emptyForm = {
   filmTitle: "",
@@ -62,14 +93,11 @@ export function GallerySection() {
   // New image input inside the left form
   const [newImage, setNewImage] = useState<ImageFormState>(emptyImage);
 
-  // Upload refs and state for multiple photos & single photo
+  // Upload refs and state for photo set (handles single or multiple files)
   const multiFileRef = useRef<HTMLInputElement>(null);
   const [multiUploading, setMultiUploading] = useState(false);
   const [multiProgress, setMultiProgress] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
-
-  const singleFileRef = useRef<HTMLInputElement>(null);
-  const [singleUploading, setSingleUploading] = useState(false);
 
   const posterFileRef = useRef<HTMLInputElement>(null);
   const [posterUploading, setPosterUploading] = useState(false);
@@ -80,6 +108,10 @@ export function GallerySection() {
   const [quickAddId, setQuickAddId] = useState<string | null>(null);
   const [quickImageUrl, setQuickImageUrl] = useState("");
   const [quickImageCaption, setQuickImageCaption] = useState("");
+  const [quickImageSize, setQuickImageSize] = useState<{
+    width: number | null;
+    height: number | null;
+  }>({ width: null, height: null });
   const [quickBusy, setQuickBusy] = useState(false);
 
   const load = useCallback(async () => {
@@ -132,12 +164,16 @@ export function GallerySection() {
     toast.info(`Populated metadata from film "${matched.title}"`);
   };
 
-  const handleAddImage = () => {
+  const handleAddImage = async () => {
     if (!newImage.url.trim()) {
       toast.error("Please enter an image URL");
       return;
     }
     const trimmedUrl = newImage.url.trim();
+    const dims =
+      newImage.width && newImage.height
+        ? { width: newImage.width, height: newImage.height }
+        : await probeImageDimensions(trimmedUrl);
     setForm((prev) => ({
       ...prev,
       images: [
@@ -146,6 +182,8 @@ export function GallerySection() {
           url: trimmedUrl,
           caption: newImage.caption.trim(),
           order: prev.images.length + 1,
+          width: dims.width,
+          height: dims.height,
         },
       ],
     }));
@@ -177,7 +215,15 @@ export function GallerySection() {
       if (!file) continue;
       setMultiProgress(`Uploading ${i + 1} of ${list.length}…`);
       try {
-        const media = await api.upload<{ url: string }>("/api/upload", file, { kind: "gallery" });
+        const media = await api.upload<{
+          url: string;
+          width?: number | null;
+          height?: number | null;
+        }>("/api/upload", file, { kind: "gallery" });
+        const dims =
+          media.width && media.height
+            ? { width: media.width, height: media.height }
+            : await probeImageDimensions(media.url);
         const caption = file.name
           .replace(/\.[^/.]+$/, "")
           .replace(/[-_]+/g, " ")
@@ -186,6 +232,8 @@ export function GallerySection() {
           url: media.url,
           caption,
           order: form.images.length + uploadedImages.length + 1,
+          width: dims.width,
+          height: dims.height,
         });
         successCount++;
       } catch (err) {
@@ -203,35 +251,6 @@ export function GallerySection() {
     setMultiUploading(false);
     setMultiProgress(null);
     if (multiFileRef.current) multiFileRef.current.value = "";
-  };
-
-  // Upload single photo into newImage
-  const handleUploadSingle = async (file?: File) => {
-    if (!file) return;
-    if (!isImageFile(file)) {
-      toast.error("Please select a valid image file");
-      return;
-    }
-    setSingleUploading(true);
-    try {
-      const media = await api.upload<{ url: string }>("/api/upload", file, { kind: "gallery" });
-      const caption =
-        newImage.caption.trim() ||
-        file.name
-          .replace(/\.[^/.]+$/, "")
-          .replace(/[-_]+/g, " ")
-          .replace(/\b\w/g, (c) => c.toUpperCase());
-      setNewImage({
-        url: media.url,
-        caption,
-      });
-      toast.success("Image uploaded!");
-    } catch (err) {
-      reportError(err, "Failed to upload image");
-    } finally {
-      setSingleUploading(false);
-      if (singleFileRef.current) singleFileRef.current.value = "";
-    }
   };
 
   // Upload poster
@@ -263,8 +282,17 @@ export function GallerySection() {
     }
     setQuickUploading(true);
     try {
-      const media = await api.upload<{ url: string }>("/api/upload", file, { kind: "gallery" });
+      const media = await api.upload<{
+        url: string;
+        width?: number | null;
+        height?: number | null;
+      }>("/api/upload", file, { kind: "gallery" });
+      const dims =
+        media.width && media.height
+          ? { width: media.width, height: media.height }
+          : await probeImageDimensions(media.url);
       setQuickImageUrl(media.url);
+      setQuickImageSize(dims);
       if (!quickImageCaption.trim()) {
         setQuickImageCaption(
           file.name
@@ -294,10 +322,16 @@ export function GallerySection() {
       // If user typed into the new image URL input but didn't click '+ Add Image', include it automatically!
       const finalImages = [...form.images];
       if (newImage.url.trim()) {
+        const dims =
+          newImage.width && newImage.height
+            ? { width: newImage.width, height: newImage.height }
+            : await probeImageDimensions(newImage.url.trim());
         finalImages.push({
           url: newImage.url.trim(),
           caption: newImage.caption.trim(),
           order: finalImages.length + 1,
+          width: dims.width,
+          height: dims.height,
         });
       }
 
@@ -386,12 +420,19 @@ export function GallerySection() {
     }
     setQuickBusy(true);
     try {
+      const trimmedUrl = quickImageUrl.trim();
+      const dims =
+        quickImageSize.width && quickImageSize.height
+          ? quickImageSize
+          : await probeImageDimensions(trimmedUrl);
       const updatedImages = [
         ...(item.images ?? []),
         {
-          url: quickImageUrl.trim(),
+          url: trimmedUrl,
           caption: quickImageCaption.trim(),
           order: (item.images?.length ?? 0) + 1,
+          width: dims.width,
+          height: dims.height,
         },
       ];
       await api.put(`/api/gallery/${item._id}`, { images: updatedImages }, { auth: true });
@@ -399,6 +440,7 @@ export function GallerySection() {
       setQuickAddId(null);
       setQuickImageUrl("");
       setQuickImageCaption("");
+      setQuickImageSize({ width: null, height: null });
       await load();
       await refreshContent();
     } catch (error) {
@@ -624,7 +666,7 @@ export function GallerySection() {
                   Still Photos in Set ({form.images.length})
                 </span>
                 <span className="rounded border border-neutral-300 bg-neutral-100 px-2 py-0.5 font-mono text-[10px] font-bold text-neutral-800">
-                  Perfect size: 1920 × 1200 px (16:10 cinema)
+                  Auto-Ratio (2:3 · 16:9 · 1:1 · 21:9)
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
@@ -659,9 +701,9 @@ export function GallerySection() {
             </div>
 
             <p className="font-sans text-xs text-muted-foreground leading-relaxed">
-              Photos appear in the public 16:10 cinema grid and open in the full-screen lightbox.
-              Optimal resolution is <strong>1920 × 1200 px (16:10)</strong> or <strong>1920 × 1080 px (16:9)</strong>.
-              Drag & drop image files anywhere in this box or click{" "}
+              Supports mixed aspect ratios — <strong>2:3 posters</strong>,{" "}
+              <strong>16:9 banners</strong>, and <strong>1:1 stills</strong> automatically arrange
+              in the public gallery. Drag &amp; drop image files anywhere in this box or click{" "}
               <strong className="text-neutral-900 font-semibold">Upload Photos</strong>.
             </p>
 
@@ -676,32 +718,40 @@ export function GallerySection() {
             {/* Thumbnail Grid of Current Images */}
             {form.images.length > 0 ? (
               <div className="grid grid-cols-2 gap-2 pt-1 sm:grid-cols-4">
-                {form.images.map((img, index) => (
-                  <div
-                    key={index}
-                    className="group relative aspect-[2/3] overflow-hidden rounded-md border border-neutral-300 bg-neutral-950 shadow-2xs"
-                  >
-                    <img
-                      src={img.url}
-                      alt={img.caption || `Photo ${index + 1}`}
-                      className="h-full w-full object-cover object-center transition-transform group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveImage(index)}
-                        className="rounded bg-red-600 p-1 text-white hover:bg-red-700 shadow-sm"
-                        title="Remove photo"
-                        aria-label={`Remove photo ${index + 1}`}
-                      >
-                        <Trash2 className="h-3 w-3" />
-                      </button>
+                {form.images.map((img, index) => {
+                  const ratioTag = formatRatioTag(img.width, img.height);
+                  return (
+                    <div
+                      key={index}
+                      className="group relative aspect-[4/5] overflow-hidden rounded-md border border-neutral-300 bg-neutral-950 shadow-2xs"
+                    >
+                      <img
+                        src={img.url}
+                        alt={img.caption || `Photo ${index + 1}`}
+                        className="h-full w-full object-contain object-center transition-transform group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveImage(index)}
+                          className="rounded bg-red-600 p-1 text-white hover:bg-red-700 shadow-sm"
+                          title="Remove photo"
+                          aria-label={`Remove photo ${index + 1}`}
+                        >
+                          <Trash2 className="h-3 w-3" />
+                        </button>
+                      </div>
+                      <span className="absolute left-1.5 top-1.5 rounded bg-black/75 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {ratioTag && (
+                        <span className="absolute bottom-1.5 right-1.5 rounded bg-black/75 px-1.5 py-0.5 font-mono text-[8px] font-bold text-lime-300">
+                          {ratioTag}
+                        </span>
+                      )}
                     </div>
-                    <span className="absolute left-1.5 top-1.5 rounded bg-black/70 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             ) : (
               <div
@@ -716,120 +766,48 @@ export function GallerySection() {
               </div>
             )}
 
-            {/* Input to Add New Image */}
-            <div className="space-y-2.5 border-t border-neutral-300 pt-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-neutral-800">
-                    Add Single Photo Frame
-                  </p>
-                  <span className="rounded border border-neutral-300 bg-neutral-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-neutral-700">
-                    Size: 1920 × 1200 px (16:10)
-                  </span>
-                </div>
-                <input
-                  ref={singleFileRef}
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/svg+xml,image/*"
-                  className="hidden"
-                  onChange={(e) => void handleUploadSingle(e.target.files?.[0])}
-                />
-                <button
-                  type="button"
-                  disabled={singleUploading}
-                  onClick={() => singleFileRef.current?.click()}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-neutral-700 hover:text-black underline cursor-pointer"
-                >
-                  {singleUploading ? (
-                    <>
-                      <Loader2 className="h-3 w-3 animate-spin" /> Uploading…
-                    </>
-                  ) : (
-                    <>
-                      <Upload className="h-3 w-3" /> Browse file from computer
-                    </>
-                  )}
-                </button>
-              </div>
+            {/* Optional: Add by external URL */}
+            <div className="space-y-2 border-t border-neutral-300 pt-3">
+              <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-neutral-700">
+                Or Paste Image URL
+              </p>
 
-              {/* Preview if newImage.url is populated */}
-              {newImage.url && (
-                <div className="flex items-center gap-3 rounded border border-neutral-300 bg-neutral-100 p-2">
-                  <div className="relative aspect-[2/3] h-14 overflow-hidden rounded bg-black shrink-0">
-                    <img src={newImage.url} alt="Preview" className="h-full w-full object-cover object-center" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-mono text-[11px] text-neutral-800">
-                      {newImage.url}
-                    </p>
-                    <p className="font-sans text-[10px] text-muted-foreground">
-                      Ready to add to set
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setNewImage(emptyImage)}
-                    className="text-neutral-500 hover:text-black p-1 cursor-pointer"
-                    title="Clear"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              )}
-
-              <div className="grid grid-cols-1 gap-2">
-                <div className="flex gap-2">
-                  <TextInput
-                    placeholder="Image URL or browse file (e.g. /gallery/g01.jpg)"
-                    value={newImage.url}
-                    onChange={(e) => setNewImage({ ...newImage, url: e.target.value })}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        e.preventDefault();
-                        handleAddImage();
-                      }
-                    }}
-                    className="h-9 text-xs border-neutral-300 flex-1"
-                  />
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    disabled={singleUploading}
-                    onClick={() => singleFileRef.current?.click()}
-                    className="rounded-none border-neutral-300 text-xs px-2.5 h-9 shrink-0 cursor-pointer hover:bg-neutral-100"
-                    title="Upload image from computer"
-                  >
-                    {singleUploading ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    ) : (
-                      <Upload className="h-3.5 w-3.5" />
-                    )}
-                    Upload
-                  </Button>
-                </div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto]">
                 <TextInput
-                  placeholder="Caption / Shot note (e.g. Midnight corridor scene)"
+                  placeholder="Image URL (e.g. /gallery/g01.jpg)"
+                  value={newImage.url}
+                  onChange={(e) =>
+                    setNewImage({ ...newImage, url: e.target.value, width: null, height: null })
+                  }
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      void handleAddImage();
+                    }
+                  }}
+                  className="h-9 text-xs border-neutral-300"
+                />
+                <TextInput
+                  placeholder="Caption (optional)"
                   value={newImage.caption}
                   onChange={(e) => setNewImage({ ...newImage, caption: e.target.value })}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
-                      handleAddImage();
+                      void handleAddImage();
                     }
                   }}
                   className="h-9 text-xs border-neutral-300"
                 />
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => void handleAddImage()}
+                  className="rounded-none bg-neutral-900 text-white hover:bg-neutral-800 text-xs font-semibold h-9 px-3 shadow-xs cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5" /> Add URL
+                </Button>
               </div>
-
-              <Button
-                type="button"
-                size="sm"
-                onClick={handleAddImage}
-                className="w-full rounded-none bg-neutral-900 text-white hover:bg-neutral-800 text-xs font-semibold py-2 shadow-xs cursor-pointer"
-              >
-                <Plus className="h-3.5 w-3.5" /> + Add Image to Set
-              </Button>
             </div>
           </div>
 
@@ -991,7 +969,7 @@ export function GallerySection() {
                             Quick Add Photo to {item.filmTitle}
                           </span>
                           <span className="rounded border border-neutral-300 bg-neutral-200/70 px-1.5 py-0.5 font-mono text-[10px] font-bold text-neutral-700">
-                            Size: 1920 × 1200 px (16:10)
+                            Auto-Ratio (2:3 · 16:9 · 1:1)
                           </span>
                         </div>
                         <button
@@ -1006,7 +984,10 @@ export function GallerySection() {
                         <TextInput
                           placeholder="Image URL or upload"
                           value={quickImageUrl}
-                          onChange={(e) => setQuickImageUrl(e.target.value)}
+                          onChange={(e) => {
+                            setQuickImageUrl(e.target.value);
+                            setQuickImageSize({ width: null, height: null });
+                          }}
                           onKeyDown={(e) => {
                             if (e.key === "Enter") {
                               e.preventDefault();
@@ -1067,35 +1048,43 @@ export function GallerySection() {
                     </div>
                   )}
 
-                  {/* Gallery Photo Tiles Preview (2:3 aspect ratio matching the public gallery) */}
+                  {/* Gallery Photo Tiles Preview (auto-ratio object-contain preview) */}
                   {photoCount > 0 ? (
                     <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
-                      {item.images?.map((img, imgIdx) => (
-                        <div
-                          key={imgIdx}
-                          className="group relative aspect-[2/3] overflow-hidden rounded-md border border-neutral-300 bg-neutral-900 shadow-2xs"
-                        >
-                          <img
-                            src={img.url}
-                            alt={img.caption || `Photo ${imgIdx + 1}`}
-                            className="h-full w-full object-cover object-center transition-transform group-hover:scale-105"
-                          />
-                          <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                            <button
-                              type="button"
-                              onClick={() => void handleQuickRemoveImage(item, imgIdx)}
-                              className="rounded bg-red-600 p-1 text-white hover:bg-red-700 shadow-sm"
-                              title="Delete photo"
-                              aria-label={`Delete photo ${imgIdx + 1}`}
-                            >
-                              <X className="h-3 w-3" />
-                            </button>
+                      {item.images?.map((img, imgIdx) => {
+                        const ratioTag = formatRatioTag(img.width, img.height);
+                        return (
+                          <div
+                            key={imgIdx}
+                            className="group relative aspect-[4/5] overflow-hidden rounded-md border border-neutral-300 bg-neutral-950 shadow-2xs"
+                          >
+                            <img
+                              src={img.url}
+                              alt={img.caption || `Photo ${imgIdx + 1}`}
+                              className="h-full w-full object-contain object-center transition-transform group-hover:scale-105"
+                            />
+                            <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                              <button
+                                type="button"
+                                onClick={() => void handleQuickRemoveImage(item, imgIdx)}
+                                className="rounded bg-red-600 p-1 text-white hover:bg-red-700 shadow-sm"
+                                title="Delete photo"
+                                aria-label={`Delete photo ${imgIdx + 1}`}
+                              >
+                                <X className="h-3 w-3" />
+                              </button>
+                            </div>
+                            <span className="absolute left-1 top-1 rounded bg-black/75 px-1 py-0.5 font-mono text-[8px] font-bold text-white">
+                              {String(imgIdx + 1).padStart(2, "0")}
+                            </span>
+                            {ratioTag && (
+                              <span className="absolute bottom-1 right-1 rounded bg-black/75 px-1 py-0.5 font-mono text-[8px] font-bold text-lime-300">
+                                {ratioTag}
+                              </span>
+                            )}
                           </div>
-                          <span className="absolute left-1 top-1 rounded bg-black/70 px-1 py-0.5 font-mono text-[8px] font-bold text-white">
-                            {String(imgIdx + 1).padStart(2, "0")}
-                          </span>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   ) : (
                     <p className="mt-3 text-xs text-muted-foreground italic">

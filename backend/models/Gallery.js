@@ -5,6 +5,8 @@ const galleryImageSchema = new mongoose.Schema(
     url: { type: String, required: true, trim: true },
     caption: { type: String, default: "", trim: true },
     order: { type: Number, default: 0 },
+    width: { type: Number, default: null },
+    height: { type: Number, default: null },
   },
   { _id: true },
 );

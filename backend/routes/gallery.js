@@ -11,6 +11,14 @@ const galleryImageField = z.object({
   url: z.string().trim().min(1),
   caption: z.string().trim().optional().default(""),
   order: z.coerce.number().int().default(0),
+  width: z.preprocess(
+    (v) => (v === "" || v === undefined || v === null ? null : Number(v)),
+    z.number().positive().nullable().optional().default(null),
+  ),
+  height: z.preprocess(
+    (v) => (v === "" || v === undefined || v === null ? null : Number(v)),
+    z.number().positive().nullable().optional().default(null),
+  ),
 });
 
 const galleryFields = {

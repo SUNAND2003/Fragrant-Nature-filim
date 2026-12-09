@@ -73,6 +73,8 @@ export type GalleryImage = {
   url: string;
   caption?: string;
   order?: number;
+  width?: number | null;
+  height?: number | null;
 };
 
 export type GalleryItem = {

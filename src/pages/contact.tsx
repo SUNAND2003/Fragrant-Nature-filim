@@ -16,7 +16,7 @@ import {
 
 import { usePageMeta } from "@/lib/use-page-meta";
 import { PageTitle, Reveal } from "@/components/site";
-import { heroImage } from "@/lib/films";
+import contactStudioImage from "@/assets/contact-studio.jpg";
 
 const INQUIRY_CATEGORIES = [
   { id: "general", label: "General Inquiries", email: "studio@fragrantnaturefilms.com" },
@@ -133,17 +133,16 @@ export function ContactPage() {
       <section className="mx-auto max-w-[1600px] px-5 pb-16 md:px-10">
         <div className="relative aspect-[21/7] min-h-[220px] w-full overflow-hidden rounded-2xl bg-black md:aspect-[21/6]">
           <img
-            src={heroImage}
-            alt=""
-            aria-hidden
-            className="kenburns h-full w-full object-cover object-center opacity-60"
+            src={contactStudioImage}
+            alt="Fragrant Nature Film Creations private screening lounge"
+            className="kenburns h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-background/85 via-background/35 to-transparent" />
           <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-12">
             <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
               Global Communications
             </p>
-            <p className="mt-2 max-w-2xl font-display text-2xl text-white md:text-4xl">
+            <p className="mt-2 max-w-2xl font-display text-2xl text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] md:text-4xl">
               We welcome dialogue with bold storytellers, theatrical partners, and press worldwide.
             </p>
           </div>
@@ -182,11 +181,10 @@ export function ContactPage() {
                           type="button"
                           onClick={() => setCategory(cat.id)}
                           aria-pressed={selected}
-                          className={`rounded-full border px-4 py-2 font-sans text-xs font-bold uppercase tracking-tight transition-all duration-200 ${
-                            selected
-                              ? "border-neon bg-neon text-primary-foreground shadow-sm"
-                              : "border-border bg-background/50 text-foreground/80 hover:border-foreground hover:text-foreground"
-                          }`}
+                          className={`rounded-full border px-4 py-2 font-sans text-xs font-bold uppercase tracking-tight transition-all duration-200 ${selected
+                            ? "border-neon bg-neon text-primary-foreground shadow-sm"
+                            : "border-border bg-background/50 text-foreground/80 hover:border-foreground hover:text-foreground"
+                            }`}
                         >
                           {cat.label}
                         </button>

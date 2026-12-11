@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { heroImage } from "@/lib/films";
+import aboutStudioImage from "@/assets/about-studio.jpg";
 import { useFilms, useNews } from "@/lib/content";
 import { usePageMeta } from "@/lib/use-page-meta";
 import { PageTitle, Reveal, SmartRailImage } from "@/components/site";
@@ -17,7 +17,11 @@ export function AboutPage() {
     <>
       <PageTitle eyebrow="Est. 2014 — Brooklyn" title="Made for" outline="the dark" />
       <div className="relative mx-5 aspect-[16/9] min-h-[180px] overflow-hidden rounded-2xl sm:aspect-[21/9] md:mx-10 bg-card">
-        <img src={heroImage} alt="" className="kenburns h-full w-full object-cover object-center" />
+        <img
+          src={aboutStudioImage}
+          alt="Fragrant Nature Film Creations twilight location production"
+          className="kenburns h-full w-full object-cover object-center"
+        />
       </div>
       <section className="mx-auto grid max-w-[1600px] gap-16 px-5 py-24 md:grid-cols-2 md:px-10">
         <Reveal>

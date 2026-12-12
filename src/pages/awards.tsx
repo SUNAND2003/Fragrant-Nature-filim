@@ -122,11 +122,12 @@ function FeaturedHonor({
     >
       <div className="grid md:grid-cols-2">
         {/* Poster stage */}
-        <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto md:min-h-[440px] bg-neutral-950 flex items-center justify-center">
+        <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[440px] bg-neutral-950 flex items-center justify-center">
           {film && (
             <SmartRailImage
               src={film.still || film.banner || film.poster}
               alt={film.title}
+              fit="fill"
               className="grayscale-[35%] transition-all duration-[1.4s] ease-out group-hover:scale-105 group-hover:grayscale-0"
             />
           )}
@@ -314,6 +315,7 @@ export function AwardsPage() {
                         src={film.still || film.banner || film.poster}
                         alt={film.title}
                         loading="lazy"
+                        fit="fill"
                         className="grayscale-[45%] transition-all duration-[1.2s] ease-out group-hover:scale-105 group-hover:grayscale-0"
                       />
                     )}

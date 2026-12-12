@@ -52,7 +52,7 @@ function HeroSlideArtwork({
         className={`absolute inset-0 h-full w-full select-none ${
           isPortrait
             ? "object-contain object-center md:object-right md:pr-16 lg:pr-28"
-            : "object-cover object-center md:object-fill"
+            : "object-fill"
         }`}
       />
     </motion.div>
@@ -127,10 +127,10 @@ function HeroCarousel() {
     <section
       ref={sectionRef}
       onClick={handleSectionClick}
-      className="theme-dark bg-black pt-[52px] sm:pt-[64px] md:pt-0 select-none"
+      className="theme-dark bg-black pt-[52px] sm:pt-[56px] md:pt-0 select-none"
       style={{ "--hero-accent": film.accent } as CSSProperties}
     >
-      <div className="relative aspect-[16/10] min-h-[250px] w-full overflow-hidden bg-background text-foreground sm:aspect-[16/9] sm:min-h-[320px] md:aspect-auto md:min-h-0 md:h-[100svh]">
+      <div className="relative aspect-[16/10] min-h-[240px] w-full overflow-hidden bg-background text-foreground sm:aspect-[16/9] sm:min-h-[320px] md:aspect-auto md:min-h-0 md:h-[100svh]">
         <AnimatePresence initial={false}>
           <HeroSlideArtwork
             key={film.slug}
@@ -636,27 +636,29 @@ export function HomePage() {
           <p className="mb-6 font-sans text-xs font-bold uppercase tracking-tight text-accent md:mb-8">
             Coming soon
           </p>
-          <div className="grid items-center gap-10 md:grid-cols-2">
-            <div>
+          <div className="grid grid-cols-12 items-center gap-4 sm:gap-6 md:grid-cols-2 md:gap-10">
+            <div className="col-span-7 md:col-span-1 min-w-0">
               {comingSoonFilms.map((f, i) => (
                 <Link
                   key={f.slug}
                   to={`/films/${f.slug}`}
                   onMouseEnter={() => setActive(i)}
-                  className="group flex flex-col gap-1.5 border-b border-border py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 md:py-6"
+                  onPointerEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  className="group flex flex-col gap-1 border-b border-border py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:py-4 md:py-6"
                 >
                   <span
-                    className={`font-display text-3xl transition-all duration-500 sm:text-4xl md:text-6xl ${active === i ? "sm:translate-x-4 text-neon-ink" : "text-outline"}`}
+                    className={`font-display text-xl transition-all duration-500 sm:text-4xl md:text-6xl ${active === i ? "translate-x-1.5 sm:translate-x-4 text-neon-ink" : "text-outline"}`}
                   >
                     {f.title}
                   </span>
-                  <span className="font-sans text-xs font-bold uppercase tracking-tight text-muted-foreground">
+                  <span className="font-sans text-[9px] sm:text-xs font-bold uppercase tracking-tight text-muted-foreground">
                     {f.release}
                   </span>
                 </Link>
               ))}
             </div>
-            <div className="group relative hidden aspect-[2/3] w-full max-w-[380px] justify-self-center overflow-hidden rounded-2xl bg-neutral-950 shadow-2xl md:flex items-center justify-center lg:max-w-[400px]">
+            <div className="group relative col-span-5 md:col-span-1 flex aspect-[2/3] w-full max-w-[380px] justify-self-center overflow-hidden rounded-xl sm:rounded-2xl bg-neutral-950 shadow-2xl items-center justify-center lg:max-w-[400px]">
               {comingSoonFilms.map((f, i) => {
                 const previewSrc = f.comingSoonBanner || f.poster || f.still || f.banner || "";
                 return (
@@ -664,7 +666,9 @@ export function HomePage() {
                     key={f.slug}
                     animate={{ opacity: active === i ? 1 : 0 }}
                     transition={{ duration: 0.6 }}
-                    className="absolute inset-0 h-full w-full overflow-hidden flex items-center justify-center"
+                    className={`absolute inset-0 h-full w-full overflow-hidden flex items-center justify-center ${
+                      active === i ? "pointer-events-auto" : "pointer-events-none"
+                    }`}
                   >
                     <SmartRailImage
                       src={previewSrc}

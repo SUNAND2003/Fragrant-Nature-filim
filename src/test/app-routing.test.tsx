@@ -14,7 +14,7 @@ describe("App routing", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByRole("heading", { level: 1, name: /golam/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /united kingdom of kerala/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /award winners/i })).toBeInTheDocument();
     expect(screen.queryByText(/page not found/i)).not.toBeInTheDocument();
   });
@@ -64,9 +64,9 @@ describe("App routing", () => {
     );
 
     expect(screen.getByRole("heading", { name: /gallery/i })).toBeInTheDocument();
-    // Each film gets its own heading plus an 8-photo set.
-    expect(screen.getByRole("heading", { name: /^red highway$/i })).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: /open red highway/i })).toHaveLength(8);
+    // Each film gets its own heading plus its real uploaded photo set.
+    expect(screen.getByRole("heading", { name: /^golam$/i })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /open golam/i })).toHaveLength(6);
   });
 
   it("renders the awards page for /awards", () => {
@@ -114,19 +114,19 @@ describe("App routing", () => {
 
     expect(screen.getByRole("heading", { name: /^news$/i })).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /drown takes the grand jury prize/i }),
+      screen.getByRole("heading", { name: /qalb charts seven stages of love in alappuzha/i }),
     ).toBeInTheDocument();
   });
 
   it("renders the dedicated news article page for /news/:id", () => {
     render(
-      <MemoryRouter initialEntries={["/news/1"]}>
+      <MemoryRouter initialEntries={["/news/9"]}>
         <App />
       </MemoryRouter>,
     );
 
     expect(
-      screen.getByRole("heading", { name: /drown takes the grand jury prize/i }),
+      screen.getByRole("heading", { name: /qalb charts seven stages of love in alappuzha/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/back to all dispatches/i)).toBeInTheDocument();
   });

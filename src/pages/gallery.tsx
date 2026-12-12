@@ -36,23 +36,15 @@ type ClassifiedFrame = {
   ratio: number;
 };
 
-// Stand-in set photos live in public/gallery/ (900×1200) and are served from
-// public, so they stay out of the JS bundle and are lazy-loaded on scroll.
-const STOCK_PER_FILM = 7;
-
-const stock = (n: number) =>
-  `${import.meta.env.BASE_URL}gallery/g${String(n).padStart(2, "0")}.jpg`;
-
 const buildSets = (films: Film[]): ShotSet[] =>
-  films.map((film, fi) => {
-    const frames: Frame[] = [
-      { src: film.poster, no: "01", index: 0 },
-      ...Array.from({ length: STOCK_PER_FILM }, (_, k) => ({
-        src: stock(fi * STOCK_PER_FILM + k + 1),
-        no: String(k + 2).padStart(2, "0"),
-        index: k + 1,
-      })),
-    ];
+  films.map((film) => {
+    const urls = [film.poster, film.banner, film.still].filter((u): u is string => Boolean(u));
+    const uniqueUrls = Array.from(new Set(urls));
+    const frames: Frame[] = uniqueUrls.map((src, index) => ({
+      src,
+      no: String(index + 1).padStart(2, "0"),
+      index,
+    }));
     return { film, frames };
   });
 

@@ -1,13 +1,3 @@
-import hero from "@/assets/hero.jpg";
-import golam from "@/assets/golam.jpg";
-import golamBanner from "@/assets/golam-banner.jpg";
-import p1 from "@/assets/p1.jpg";
-import p2 from "@/assets/p2.jpg";
-import p3 from "@/assets/p3.jpg";
-import p4 from "@/assets/p4.jpg";
-import p5 from "@/assets/p5.jpg";
-import p6 from "@/assets/p6.jpg";
-
 /** Populated `{_id,name,slug}` reference returned by the API. */
 export type RefDoc = { _id: string; name: string; slug: string };
 
@@ -89,172 +79,388 @@ export type GalleryItem = {
   visible: boolean;
 };
 
-export const heroImage = hero;
+export const categoriesList: Category[] = [
+  {
+    "_id": "6af2f5c98f64a3b2eedc070b",
+    "name": "Feature Films",
+    "slug": "feature-films",
+    "description": "Narrative features from the Fragrant Nature slate.",
+    "accent": "#7CFF3D",
+    "order": 0
+  },
+  {
+    "_id": "6af2f5c98f64a3b2eedc070c",
+    "name": "Documentaries",
+    "slug": "documentaries",
+    "description": "Non-fiction work and documentary shorts.",
+    "accent": "#38BDF8",
+    "order": 1
+  }
+];
+
+export const subcategoriesList: Subcategory[] = [
+  {
+    "_id": "6af2f5c98f64a3b2eedc070d",
+    "name": "Neo-Western",
+    "slug": "neo-western",
+    "category": {
+      "_id": "6af2f5c98f64a3b2eedc070b",
+      "name": "Feature Films",
+      "slug": "feature-films"
+    },
+    "order": 0
+  },
+  {
+    "_id": "6af2f5c98f64a3b2eedc070e",
+    "name": "Psychological Drama",
+    "slug": "psychological-drama",
+    "category": {
+      "_id": "6af2f5c98f64a3b2eedc070b",
+      "name": "Feature Films",
+      "slug": "feature-films"
+    },
+    "order": 1
+  },
+  {
+    "_id": "6af2f5c98f64a3b2eedc070f",
+    "name": "Horror",
+    "slug": "horror",
+    "category": {
+      "_id": "6af2f5c98f64a3b2eedc070b",
+      "name": "Feature Films",
+      "slug": "feature-films"
+    },
+    "order": 2
+  },
+  {
+    "_id": "6af2f5c98f64a3b2eedc0710",
+    "name": "Neo-Noir",
+    "slug": "neo-noir",
+    "category": {
+      "_id": "6af2f5c98f64a3b2eedc070b",
+      "name": "Feature Films",
+      "slug": "feature-films"
+    },
+    "order": 3
+  },
+  {
+    "_id": "6af2f5c98f64a3b2eedc0711",
+    "name": "Sci-Fi",
+    "slug": "sci-fi",
+    "category": {
+      "_id": "6af2f5c98f64a3b2eedc070b",
+      "name": "Feature Films",
+      "slug": "feature-films"
+    },
+    "order": 4
+  },
+  {
+    "_id": "6af2f5c98f64a3b2eedc0712",
+    "name": "Coming of Age",
+    "slug": "coming-of-age",
+    "category": {
+      "_id": "6af2f5c98f64a3b2eedc070b",
+      "name": "Feature Films",
+      "slug": "feature-films"
+    },
+    "order": 5
+  },
+  {
+    "_id": "6af2f5c98f64a3b2eedc0713",
+    "name": "Thriller",
+    "slug": "thriller",
+    "category": {
+      "_id": "6af2f5c98f64a3b2eedc070b",
+      "name": "Feature Films",
+      "slug": "feature-films"
+    },
+    "order": 6
+  }
+];
 
 export const films: Film[] = [
   {
-    slug: "golam",
-    title: "Golam",
-    director: "Samjad",
-    year: 2024,
-    genre: "Thriller",
-    runtime: "2h 05m",
-    rating: "U/A",
-    poster: golam,
-    banner: golamBanner,
-    comingSoonBanner: "/uploads/1794393427324-b241267e.jpg",
-    tagline: "Behind closed doors, the truth lies in the details.",
-    synopsis:
-      "When a successful corporate executive dies under mysterious circumstances in an office washroom, an astute young police officer must navigate corporate secrecy, shifting alibis, and high-tech forensics to uncover the elusive truth.",
-    cast: [
+    "_id": "6b193254fd01baecc20a5aef",
+    "slug": "united-kingdom-of-kerala",
+    "title": "United Kingdom of Kerala",
+    "director": "Arun Vaiga",
+    "year": 2025,
+    "genre": "Drama",
+    "runtime": "2h 11m",
+    "rating": "U",
+    "poster": "/uploads/1796812498928-d2d4a2a5.jpg",
+    "banner": "/uploads/1796812487320-262c3bdc.jpg",
+    "still": "/uploads/1796812507925-51e7d766.jpg",
+    "comingSoonBanner": "/uploads/1796812514094-da27b432.jpg",
+    "tagline": "Rooted at home, driven by the spirit of Kerala.",
+    "synopsis": "Tony, a young man from Kattappana pressured by his father Roy to migrate abroad, chooses instead to stay in his homeland and build an enterprise of his own—sparking generational friction, bureaucratic hurdles, and a heartfelt movement about staying true to one’s roots.",
+    "cast": [
+      "Ranjith Sajeev",
+      "Johny Antony",
+      "Indrans",
+      "Manoj K. Jayan",
+      "Manju Pillai",
+      "Sarangi Shyam",
+      "Meera Vasudevan"
+    ],
+    "status": "now",
+    "release": "In theaters June 20, 2025",
+    "laurels": [
+      "Fragrant Nature Film Creations",
+      "A Rajesh Murugesan Musical"
+    ],
+    "accent": "#F59E0B",
+    "featured": true,
+    "screenRequest": true,
+    "order": 1,
+    "category": {
+      "_id": "6af2f5c98f64a3b2eedc070b",
+      "name": "Feature Films",
+      "slug": "feature-films"
+    },
+    "subcategories": []
+  },
+  {
+    "_id": "6b1930bdfd01baecc20a5aed",
+    "slug": "pranayam",
+    "title": "Pranayam",
+    "director": "Blessy",
+    "year": 2011,
+    "genre": "Romantic Drama",
+    "runtime": "2h 19m",
+    "rating": "U",
+    "poster": "/uploads/1796812383228-15732197.jpg",
+    "banner": "/uploads/1796812382853-fb8b7a0f.jpg",
+    "still": "/uploads/1796812382904-2d23217b.jpg",
+    "tagline": "A true love story never ends.",
+    "synopsis": "When retired professor Achutha Menon moves into an apartment building after a heart attack, he reconnects with his former wife Grace and her wheelchair-bound husband Mathews—unfolding a deeply humane portrait of aging, forgiveness, and enduring love.",
+    "cast": [
+      "Mohanlal",
+      "Jaya Prada",
+      "Anupam Kher",
+      "Anoop Menon",
+      "Nivetha Thomas"
+    ],
+    "status": "now",
+    "release": "Released August 31, 2011",
+    "laurels": [
+      "35th Kerala Film Critics Award — Best Film",
+      "Best Director — Blessy",
+      "Best Actor — Mohanlal"
+    ],
+    "accent": "#38BDF8",
+    "featured": true,
+    "screenRequest": true,
+    "order": 5,
+    "category": {
+      "_id": "6af2f5c98f64a3b2eedc070b",
+      "name": "Feature Films",
+      "slug": "feature-films"
+    },
+    "subcategories": []
+  },
+  {
+    "_id": "6b1930bdfd01baecc20a5aec",
+    "slug": "kinar",
+    "title": "Kinar",
+    "director": "M. A. Nishad",
+    "year": 2018,
+    "genre": "Social Drama",
+    "runtime": "2h 20m",
+    "rating": "U",
+    "poster": "/uploads/1796812169000-98d6c5fc.jpeg",
+    "banner": "/uploads/1796812169902-e9c0d24e.jpg",
+    "still": "/uploads/1796812169974-5755f224.jpg",
+    "tagline": "When borders divide the land, humanity must unite for water.",
+    "synopsis": "Filmed simultaneously in Malayalam alongside Tamil Keni, Kinar follows Indira and District Collector Aruna as a village confronts political apathy and bureaucratic borders to preserve its only surviving freshwater well.",
+    "cast": [
+      "Jaya Prada",
+      "Revathi",
+      "Pasupathy",
+      "Archana",
+      "Renji Panicker",
+      "Parvathy Nambiar"
+    ],
+    "status": "now",
+    "release": "Released February 23, 2018",
+    "laurels": [
+      "Fragrant Nature Film Creations"
+    ],
+    "accent": "#D97706",
+    "featured": false,
+    "screenRequest": true,
+    "order": 4,
+    "category": {
+      "_id": "6af2f5c98f64a3b2eedc070b",
+      "name": "Feature Films",
+      "slug": "feature-films"
+    },
+    "subcategories": []
+  },
+  {
+    "_id": "6b1930bdfd01baecc20a5aeb",
+    "slug": "keni",
+    "title": "Keni",
+    "director": "M. A. Nishad",
+    "year": 2018,
+    "genre": "Social Drama",
+    "runtime": "2h 20m",
+    "rating": "U",
+    "poster": "/uploads/1796812126946-f2e3aa06.jpg",
+    "banner": "/uploads/1796812127906-5207ed1b.jpg",
+    "still": "/uploads/1796812127837-6f3d0a28.jpg",
+    "tagline": "One well. Two states. A village’s fight for its lifeline.",
+    "synopsis": "Set in the drought-hit border village of Puliyanmalai between Tamil Nadu and Kerala, Indira returns to her ancestral home whose perennial well becomes caught in an interstate border shift, sparking a relentless legal and civic battle for water rights.",
+    "cast": [
+      "Jaya Prada",
+      "Revathi",
+      "R. Parthiban",
+      "Anu Haasan",
+      "Nassar",
+      "Thalaivasal Vijay"
+    ],
+    "status": "now",
+    "release": "Released February 23, 2018",
+    "laurels": [
+      "Fragrant Nature Film Creations",
+      "Bilingual Social Drama"
+    ],
+    "accent": "#16A34A",
+    "featured": true,
+    "screenRequest": true,
+    "order": 3,
+    "category": {
+      "_id": "6af2f5c98f64a3b2eedc070b",
+      "name": "Feature Films",
+      "slug": "feature-films"
+    },
+    "subcategories": []
+  },
+  {
+    "_id": "6b1930bdfd01baecc20a5aea",
+    "slug": "qalb",
+    "title": "Qalb",
+    "director": "Sajid Yahiya",
+    "year": 2024,
+    "genre": "Romantic Drama",
+    "runtime": "2h 27m",
+    "rating": "U/A",
+    "poster": "/uploads/1796812433051-f2f52414.jpg",
+    "banner": "/uploads/1796812433166-b72062b3.png",
+    "still": "/uploads/1796812431858-c07fc19d.jpg",
+    "tagline": "Seven stages of love on the shores of Alappuzha.",
+    "synopsis": "Set along the beaches of Alappuzha, carefree dreamer Leonardo falls unexpectedly for Thumbi—leading both into an intense, music-driven romantic drama traced across the seven Sufi stages of devotion.",
+    "cast": [
+      "Ranjith Sajeev",
+      "Neha Nazneen",
+      "Siddique",
+      "Lena",
+      "Jaffer Idukki",
+      "Athira Patel"
+    ],
+    "status": "now",
+    "release": "In theaters January 12, 2024",
+    "laurels": [
+      "Fragrant Nature Film Creations & Friday Film House"
+    ],
+    "accent": "#0EA5E9",
+    "featured": true,
+    "screenRequest": true,
+    "order": 2,
+    "category": {
+      "_id": "6af2f5c98f64a3b2eedc070b",
+      "name": "Feature Films",
+      "slug": "feature-films"
+    },
+    "subcategories": []
+  },
+  {
+    "_id": "6b1930bdfd01baecc20a5ae9",
+    "slug": "pariwar",
+    "title": "Pariwar",
+    "director": "Ulsav Rajeev & Fahad Nandu",
+    "year": 2025,
+    "genre": "Comedy Drama",
+    "runtime": "1h 57m",
+    "rating": "U/A",
+    "poster": "/uploads/1796812266372-6bd02d63.jpg",
+    "comingSoonBanner": "/uploads/1796812265412-bd0cda69.jpg",
+    "tagline": "One heirloom ring. Four brothers. Endless family chaos.",
+    "synopsis": "As 99-year-old patriarch Bhaskara Pillai lies on his deathbed, his four sons and extended family turn a quiet vigil into a darkly comic power struggle over an antique British-gifted ring on his finger.",
+    "cast": [
+      "Jagadish",
+      "Indrans",
+      "Rajendran",
+      "Alexander Prasanth",
+      "Rishikesh",
+      "Unni Nair"
+    ],
+    "status": "now",
+    "release": "In theaters March 07, 2025",
+    "laurels": [
+      "Fragrant Nature Film Creations",
+      "A Bijibal Musical"
+    ],
+    "accent": "#EAB308",
+    "featured": false,
+    "screenRequest": true,
+    "order": 1,
+    "category": {
+      "_id": "6af2f5c98f64a3b2eedc070b",
+      "name": "Feature Films",
+      "slug": "feature-films"
+    },
+    "subcategories": []
+  },
+  {
+    "_id": "6af413f28f64a3b2eedc0741",
+    "slug": "golam",
+    "title": "Golam",
+    "director": "Samjad",
+    "year": 2024,
+    "genre": "Thriller",
+    "runtime": "2h 05m",
+    "rating": "U/A",
+    "poster": "/uploads/1796812044283-a449d309.jpg",
+    "banner": "/uploads/1796812045656-d64984af.jpg",
+    "still": "/uploads/1796812045656-d64984af.jpg",
+    "comingSoonBanner": "/uploads/1794393427324-b241267e.jpg",
+    "tagline": "Behind closed doors, the truth lies in the details.",
+    "synopsis": "When a successful corporate executive dies under mysterious circumstances in an office washroom, an astute young police officer must navigate corporate secrecy, shifting alibis, and high-tech forensics to uncover the elusive truth.",
+    "cast": [
       "Ranjith Sajeev",
       "Dileesh Pothan",
       "Sunny Wayne",
       "Chinnu Chandni",
       "Siddique",
-      "Alencier Ley Lopez",
+      "Alencier Ley Lopez"
     ],
-    status: "now",
-    release: "In theaters June 07, 2024 · Streaming now",
-    laurels: ["Fragrant Nature Production", "Critics Choice — Best Investigative Thriller"],
-    accent: "#E0A93B",
-    screenRequest: true,
-    featured: true,
-  },
-  {
-    slug: "red-highway",
-    title: "Red Highway",
-    director: "Mara Kessel",
-    year: 2026,
-    genre: "Neo-Western",
-    runtime: "1h 58m",
-    rating: "R",
-    poster: hero,
-    tagline: "Some roads only go one way.",
-    synopsis:
-      "A drifter in a crimson coat walks the last highway out of a dying desert town, trailed by the ghosts of every deal he ever broke.",
-    cast: ["Theo Vance", "Lina Ortiz", "Rufus Hale"],
-    status: "now",
-    release: "In theaters now",
-    laurels: ["Cannes — Official Selection", "Best Cinematography, TIFF"],
-    accent: "#E01B24",
-    screenRequest: true,
-  },
-  {
-    slug: "drown",
-    title: "Drown",
-    director: "Ines Haverkamp",
-    year: 2026,
-    genre: "Psychological Drama",
-    runtime: "1h 44m",
-    rating: "R",
-    poster: p1,
-    tagline: "Hold your breath.",
-    synopsis:
-      "A champion freediver begins hearing a voice beneath the surface — one that knows things about her she has never told anyone.",
-    cast: ["Sasha Bloom", "Noah Ferrante"],
-    status: "now",
-    release: "In theaters now",
-    laurels: ["Sundance — Grand Jury Prize"],
-    accent: "#2DD4BF",
-    screenRequest: true,
-  },
-  {
-    slug: "blood-moon-farm",
-    title: "Blood Moon Farm",
-    director: "Caleb Wrenn",
-    year: 2026,
-    genre: "Horror",
-    runtime: "1h 36m",
-    rating: "R",
-    poster: p2,
-    tagline: "The harvest is coming.",
-    synopsis:
-      "Every thirty years the moon turns red over the Holloway farm, and every thirty years someone in town disappears.",
-    cast: ["June Calder", "Pete Moreau", "Ada Sinclair"],
-    status: "now",
-    release: "Streaming now",
-    laurels: ["Fantastic Fest — Audience Award"],
-    accent: "#FB5607",
-    screenRequest: true,
-  },
-  {
-    slug: "blue-hour",
-    title: "Blue Hour",
-    director: "Dario Nakamura",
-    year: 2025,
-    genre: "Neo-Noir",
-    runtime: "2h 07m",
-    rating: "R",
-    poster: p3,
-    tagline: "Nobody's clean after midnight.",
-    synopsis:
-      "A disgraced detective works one last case through a city that never turns its neon off.",
-    cast: ["Marcus Dahl", "Vera Lind"],
-    status: "now",
-    release: "Streaming now",
-    laurels: ["Venice — Silver Lion"],
-    accent: "#38BDF8",
-    screenRequest: true,
-  },
-  {
-    slug: "afterbloom",
-    title: "Afterbloom",
-    director: "Hana Oyelaran",
-    year: 2027,
-    genre: "Sci-Fi",
-    runtime: "2h 12m",
-    rating: "PG-13",
-    poster: p4,
-    tagline: "Paradise has a pulse.",
-    synopsis:
-      "The sole survivor of a failed colony mission wakes on a planet that seems to be growing just for her.",
-    cast: ["Elio Brandt", "Mira Sato"],
-    status: "upcoming",
-    release: "Feb 14, 2027",
-    laurels: ["Berlinale — Opening Film"],
-    accent: "#E879F9",
-    screenRequest: true,
-  },
-  {
-    slug: "rooftop-summer",
-    title: "Rooftop Summer",
-    director: "Lou Archambault",
-    year: 2027,
-    genre: "Coming of Age",
-    runtime: "1h 41m",
-    rating: "R",
-    poster: p5,
-    tagline: "The last summer before everything.",
-    synopsis:
-      "Two runaways spend one endless August on the rooftops of a city that has forgotten them.",
-    cast: ["Kit Reyes", "Odile Mars"],
-    status: "upcoming",
-    release: "Mar 27, 2027",
-    laurels: ["SXSW — Official Selection"],
-    accent: "#FBBF24",
-    screenRequest: true,
-  },
-  {
-    slug: "porcelain",
-    title: "Porcelain",
-    director: "Grete Solberg",
-    year: 2027,
-    genre: "Thriller",
-    runtime: "1h 53m",
-    rating: "R",
-    poster: p6,
-    tagline: "Everyone cracks.",
-    synopsis:
-      "An heiress hires a restorer to repair her mother's mask collection, and the masks begin to repair themselves.",
-    cast: ["Isolde Crane", "Jonah Bey", "Rita Okafor"],
-    status: "upcoming",
-    release: "May 8, 2027",
-    laurels: ["Coming soon"],
-    accent: "#C084FC",
-    screenRequest: true,
-  },
+    "status": "now",
+    "release": "In theaters June 07, 2024 · Streaming now",
+    "laurels": [
+      "Fragrant Nature Production",
+      "Critics Choice — Best Investigative Thriller"
+    ],
+    "accent": "#E0A93B",
+    "featured": true,
+    "screenRequest": true,
+    "order": 0,
+    "category": {
+      "_id": "6af2f5c98f64a3b2eedc070b",
+      "name": "Feature Films",
+      "slug": "feature-films"
+    },
+    "subcategories": [
+      {
+        "_id": "6af2f5c98f64a3b2eedc0713",
+        "name": "Thriller",
+        "slug": "thriller"
+      }
+    ]
+  }
 ];
+
+export const heroImage = films[0]?.banner || films[0]?.poster || "";
 
 export type NewsArticle = {
   /** Mongo id — present when the article comes from the API. */
@@ -276,131 +482,78 @@ export type NewsArticle = {
 
 export const news: NewsArticle[] = [
   {
-    id: 6,
-    date: "Jun 07, 2024",
-    tag: "Release",
-    title: "Golam: Inside the locked-room phenomenon",
-    excerpt:
-      "Samjad's pulse-pounding investigative thriller starring Ranjith Sajeev, Dileesh Pothan, and Sunny Wayne opens worldwide.",
-    image: golamBanner,
-    author: "Studio Editorial",
-    readTime: "4 min read",
-    filmSlug: "golam",
-    content: [
+    "_id": "6b193314fd01baecc20a5af4",
+    "id": 9,
+    "date": "Jan 12, 2024",
+    "tag": "Studio",
+    "title": "Qalb charts seven stages of love in Alappuzha",
+    "excerpt": "Sajid Yahiya’s romantic drama presented with Friday Film House stars Ranjith Sajeev and Neha Nazneen.",
+    "image": "/uploads/1796812431858-c07fc19d.jpg",
+    "author": "Studio Editorial",
+    "readTime": "3 min read",
+    "filmSlug": "qalb",
+    "content": [
+      "Set against the coastal backdrop of Alappuzha, Qalb traces a musical romance structured around the seven stages of devotion.",
+      "Directed by Sajid Yahiya and backed by Fragrant Nature Film Creations in association with Friday Film House."
+    ],
+    "published": true
+  },
+  {
+    "_id": "6b193314fd01baecc20a5af3",
+    "id": 8,
+    "date": "Mar 07, 2025",
+    "tag": "Release",
+    "title": "Pariwar brings dark family comedy to cinemas",
+    "excerpt": "Jagadish, Indrans, and Rajendran headline Ulsav Rajeev & Fahad Nandu’s sharp ensemble comedy.",
+    "image": "/uploads/1796812266372-6bd02d63.jpg",
+    "author": "Studio Editorial",
+    "readTime": "3 min read",
+    "filmSlug": "pariwar",
+    "content": [
+      "Produced by Anne and Sajeev under Fragrant Nature Film Creations with music by Bijibal, Pariwar turns a family vigil over a patriarch’s heirloom ring into an incisive comedy drama.",
+      "The film opened in theaters across Kerala on March 7, 2025, distributed through Sree Priya Combines."
+    ],
+    "published": true
+  },
+  {
+    "_id": "6b193314fd01baecc20a5af2",
+    "id": 7,
+    "date": "Jun 20, 2025",
+    "tag": "Release",
+    "title": "United Kingdom of Kerala arrives in theaters",
+    "excerpt": "Arun Vaiga’s generational drama starring Ranjith Sajeev and Johny Antony opens worldwide.",
+    "image": "/uploads/1796812487320-262c3bdc.jpg",
+    "author": "Studio Editorial",
+    "readTime": "3 min read",
+    "filmSlug": "united-kingdom-of-kerala",
+    "content": [
+      "Fragrant Nature Film Creations presents United Kingdom of Kerala (UKOK), written and directed by Arun Vaiga and produced by Anne, Sajeev, and Alex in association with Pooyappally Films.",
+      "With music by Rajesh Murugesan, the film follows Tony’s resolve to build a future rooted in Kerala rather than following the tide of student migration abroad."
+    ],
+    "published": true
+  },
+  {
+    "_id": "6af2f96c8f64a3b2eedc0738",
+    "id": 6,
+    "date": "Jun 07, 2024",
+    "tag": "Release",
+    "title": "Golam: Inside the locked-room phenomenon",
+    "excerpt": "Samjad's pulse-pounding investigative thriller starring Ranjith Sajeev, Dileesh Pothan, and Sunny Wayne opens worldwide.",
+    "image": "/uploads/1796812045656-d64984af.jpg",
+    "author": "Studio Editorial",
+    "readTime": "4 min read",
+    "filmSlug": "golam",
+    "content": [
       "Fragrant Nature Film Creations is proud to announce the worldwide theatrical release of 'Golam' (ഗോളം), directed by Samjad and produced by Anne & Sajeev.",
       "Starring Ranjith Sajeev in a standout turn as an investigative officer alongside Dileesh Pothan, Sunny Wayne, Chinnu Chandni, Siddique, and Alencier Ley Lopez, the locked-room mystery weaves tight forensic tension with layered corporate suspense.",
-      "Written by Praveen Viswanath and Samjad, with music by Aby Salvin Thomas and cinematography by Vijay, 'Golam' marks a striking new milestone for Fragrant Nature's dedication to boundary-pushing cinema.",
+      "Written by Praveen Viswanath and Samjad, with music by Aby Salvin Thomas and cinematography by Vijay, 'Golam' marks a striking new milestone for Fragrant Nature's dedication to boundary-pushing cinema."
     ],
-    quote: {
-      text: "Behind closed doors, the truth lies in the details that everyone else overlooked.",
-      author: "Samjad, Director",
+    "quote": {
+      "text": "Behind closed doors, the truth lies in the details that everyone else overlooked.",
+      "author": "Samjad, Director"
     },
-  },
-  {
-    id: 1,
-    date: "Oct 18, 2026",
-    tag: "Awards",
-    title: "Drown takes the Grand Jury Prize",
-    excerpt:
-      "Ines Haverkamp's breathless debut wins big, becoming the studio's third Grand Jury winner in five years.",
-    image: p1,
-    author: "Claire Moreau",
-    readTime: "4 min read",
-    filmSlug: "drown",
-    content: [
-      "In a triumphant ceremony that capped ten days of cinema in Park City, Ines Haverkamp's psychological masterpiece 'Drown' was awarded the prestigious Grand Jury Prize in the U.S. Dramatic Competition.",
-      "The jury praised the film for its uncompromising sensory tension, visceral underwater camera work, and an astonishing lead performance by Astrid Lindholm that holds viewers in a vice grip from the opening shot to its haunting final frame.",
-      "'We wanted to make a movie that didn't just tell a story, but physically submerged the audience in the psychological disorientation of guilt,' Haverkamp shared in her acceptance speech. 'To have this story recognized at this level by fellow filmmakers is beyond anything we could have hoped for.'",
-      "The victory cements Fragrant Nature's third Grand Jury honor in five seasons, underscoring the studio's enduring commitment to risk-tolerant, director-driven visions that challenge festival orthodoxy.",
-    ],
-    quote: {
-      text: "We wanted to make a movie that physically submerged the audience in the psychological disorientation of guilt.",
-      author: "Ines Haverkamp, Director",
-    },
-  },
-  {
-    id: 2,
-    date: "Oct 09, 2026",
-    tag: "Trailer",
-    title: "First look: Afterbloom",
-    excerpt:
-      "The teaser for Hana Oyelaran's sci-fi epic lands with a soundtrack you'll be humming for weeks.",
-    image: p4,
-    author: "Marcus Chen",
-    readTime: "3 min read",
-    filmSlug: "afterbloom",
-    content: [
-      "Fragrant Nature has officially unveiled the hypnotic first teaser trailer for Hana Oyelaran's visionary sci-fi epic 'Afterbloom', set for international theatrical release on Valentine's Day 2027.",
-      "Shot across the volcanic landscapes of Iceland and the Atacama Desert on large-format 65mm celluloid, the teaser offers audiences their first glimpse of an alien biosphere that awakens and mutates in direct response to human consciousness.",
-      "The teaser has already ignited viral conversation online for its ethereal ambient score composed by avant-garde cellist Elio Brandt, who spent three months sampling natural acoustic resonances in subterranean ice caves to build the film's sonic vocabulary.",
-    ],
-    quote: {
-      text: "Sci-fi often treats alien worlds as empty combat zones. In Afterbloom, the planet is an empathetic organism that remembers everything.",
-      author: "Hana Oyelaran, Director",
-    },
-  },
-  {
-    id: 3,
-    date: "Sep 30, 2026",
-    tag: "Release",
-    title: "Blood Moon Farm hits streaming",
-    excerpt:
-      "The midnight hit of the festival circuit is now streaming everywhere. Lock your doors.",
-    image: p2,
-    author: "Zoe Kravitz",
-    readTime: "3 min read",
-    filmSlug: "blood-moon-farm",
-    content: [
-      "Following a sold-out international midnight tour that saw festival audiences audibly gasping in cinemas from Sitges to Toronto, Toby Vance's folk-horror phenomenon 'Blood Moon Farm' is now available to stream globally.",
-      "The film, which holds a 96% critics rating, reimagines rural terror through tactile 16mm grain, eerie ritualistic folklore, and an unhurried dread that culminates in one of the most talked-about third acts in recent independent horror.",
-      "A limited-edition gatefold vinyl of the film's folk soundtrack and high-res screenprinted theatrical posters have also launched exclusively in the Fragrant Nature studio store.",
-    ],
-    quote: {
-      text: "True horror lives in the silence between people who have known each other for fifty years and suddenly realize they are strangers.",
-      author: "Toby Vance, Director",
-    },
-  },
-  {
-    id: 4,
-    date: "Sep 12, 2026",
-    tag: "Studio",
-    title: "We're acquiring Porcelain",
-    excerpt:
-      "Grete Solberg's cracked-glass thriller joins our 2027 slate after a fierce bidding war.",
-    image: p6,
-    author: "Studio Editorial",
-    readTime: "2 min read",
-    filmSlug: "porcelain",
-    content: [
-      "Fragrant Nature has acquired worldwide distribution rights to Grete Solberg's high-stakes psychological thriller 'Porcelain' following an intense multi-studio bidding war at the Toronto International Film Festival.",
-      "Starring Isolde Crane alongside Jonah Bey and Rita Okafor, the film explores an eccentric heiress who hires a master restorer to mend an inherited ancestral mask collection — only to discover that the cracked porcelain is mysteriously healing itself overnight.",
-      "'Grete's script was the most electric, unsettling piece of storytelling we encountered all year,' said studio co-founder Julian Croft. 'We are thrilled to bring her uncompromising vision to theater screens worldwide in May 2027.'",
-    ],
-    quote: {
-      text: "Fragrant Nature is the only distributor that didn't ask me to soften the ending. They understood immediately that the dread had to be total.",
-      author: "Grete Solberg, Director",
-    },
-  },
-  {
-    id: 5,
-    date: "Aug 28, 2026",
-    tag: "Interview",
-    title: "Dario Nakamura on shooting in the dark",
-    excerpt: "The Blue Hour director explains why every frame was lit by real neon.",
-    image: p3,
-    author: "Arlo Finch",
-    readTime: "5 min read",
-    filmSlug: "blue-hour",
-    content: [
-      "In an expansive behind-the-scenes conversation, director Dario Nakamura breaks down the rigorous technical methodology behind 'Blue Hour', his neo-noir crime thriller set across the midnight alleyways of Shinjuku and Hong Kong.",
-      "Nakamura and cinematographer Kenjiro Mori made the radical creative choice to eschew modern studio LED film lights entirely, lighting every single sequence exclusively with practical vintage neon fixtures, sodium streetlamps, and rainy asphalt reflections.",
-      "'When you use artificial studio lighting to simulate night, you lose the honesty of the dark,' Nakamura reflects. 'We wanted the shadows to swallow the characters, and the only salvation to come from glowing tubes of argon and neon gas.'",
-    ],
-    quote: {
-      text: "When you use artificial studio lighting to simulate night, you lose the honesty of the dark. We wanted the shadows to swallow the characters.",
-      author: "Dario Nakamura, Director",
-    },
-  },
+    "published": true
+  }
 ];
 
 export const getNews = (id: string | number) => news.find((n) => String(n.id) === String(id));
@@ -419,82 +572,512 @@ export type Award = {
 
 export const awardsList: Award[] = [
   {
-    id: "critics-choice-golam",
-    festival: "Kerala Film Critics Association",
-    award: "Best Investigative Thriller & Special Jury Honor",
-    year: 2024,
-    filmSlug: "golam",
-    category: "Major Prize",
-    citation:
-      "Awarded for exceptional locked-room narrative tension, forensic precision, and standout ensemble performances.",
+    "_id": "6b193be0fd01baecc20a5af8",
+    "id": "fragrant-nature-keni-2018",
+    "festival": "Fragrant Nature Showcase",
+    "award": "Official Selection — Social Drama",
+    "year": 2018,
+    "filmSlug": "keni",
+    "category": "Selection",
+    "citation": "Tamil bilingual feature presentation."
   },
   {
-    id: "sundance-drown",
-    festival: "Sundance Film Festival",
-    award: "Grand Jury Prize — U.S. Dramatic",
-    year: 2026,
-    filmSlug: "drown",
-    category: "Major Prize",
-    citation:
-      "Awarded for transcendent psychological depth, visceral sound design, and unmatched underwater cinematography.",
+    "_id": "6b193b76fd01baecc20a5af7",
+    "id": "fragrant-nature-kinar-2018",
+    "festival": "Fragrant Nature Social Cinema Honor",
+    "award": "Critics Spotlight — Bilingual Social Drama",
+    "year": 2018,
+    "filmSlug": "kinar",
+    "category": "Selection",
+    "citation": "Recognized for highlighting cross-border water conservation across Kerala and Tamil Nadu."
   },
   {
-    id: "cannes-red-highway",
-    festival: "Cannes Film Festival",
-    award: "Official Selection — In Competition",
-    year: 2026,
-    filmSlug: "red-highway",
-    category: "Selection",
-    citation: "Selected for its unflinching neo-western vision and magnetic lead performance.",
+    "_id": "6b193b76fd01baecc20a5af6",
+    "id": "fragrant-nature-qalb-2024",
+    "festival": "Fragrant Nature Showcase",
+    "award": "Official Musical Romance Selection",
+    "year": 2024,
+    "filmSlug": "qalb",
+    "category": "Audience",
+    "citation": "Celebrated for musical score and coastal Alappuzha visual storytelling."
   },
   {
-    id: "tiff-red-highway",
-    festival: "Toronto International Film Festival",
-    award: "Best Cinematography Award",
-    year: 2026,
-    filmSlug: "red-highway",
-    category: "Craft",
-    citation: "Honored for breathtaking desert vistas bathed in anamorphic crimson illumination.",
+    "_id": "6b193b76fd01baecc20a5af5",
+    "id": "fragrant-nature-ukok-2025",
+    "festival": "Fragrant Nature Showcase",
+    "award": "Featured Theatrical Release — Social Roots",
+    "year": 2025,
+    "filmSlug": "united-kingdom-of-kerala",
+    "category": "Selection",
+    "citation": "Spotlight selection for contemporary Malayalam storytelling by Arun Vaiga."
   },
   {
-    id: "venice-blue-hour",
-    festival: "Venice International Film Festival",
-    award: "Silver Lion — Grand Jury Prize",
-    year: 2025,
-    filmSlug: "blue-hour",
-    category: "Major Prize",
-    citation: "Recognized for reviving the neo-noir language with haunting contemporary precision.",
+    "_id": "6b1930bdfd01baecc20a5aee",
+    "id": "pranayam-kerala-critics-best-film",
+    "festival": "35th Kerala Film Critics Association Awards",
+    "award": "Best Feature Film",
+    "year": 2011,
+    "filmSlug": "pranayam",
+    "category": "Major Prize",
+    "citation": "Awarded Best Film, Best Director (Blessy), and Best Actor (Mohanlal)."
   },
   {
-    id: "fantastic-blood-moon",
-    festival: "Fantastic Fest",
-    award: "Audience Award — Best Horror Feature",
-    year: 2026,
-    filmSlug: "blood-moon-farm",
-    category: "Audience",
-    citation:
-      "Voted by attendees as the most gripping, heart-stopping midnight horror experience of the year.",
+    "_id": "6af2f96c8f64a3b2eedc0739",
+    "id": "fragrant-nature-golam",
+    "festival": "Fragrant Nature Showcase",
+    "award": "Official Release & Feature Selection",
+    "year": 2024,
+    "filmSlug": "golam",
+    "category": "Selection",
+    "citation": "Celebrated as Fragrant Nature's centerpiece locked-room investigative thriller, directed by Samjad and starring Ranjith Sajeev."
+  }
+];
+
+export const galleryList: GalleryItem[] = [
+  {
+    "_id": "6b192d20614678bad4454d0e",
+    "filmTitle": "Golam",
+    "filmSlug": "golam",
+    "genre": "Thriller",
+    "year": 2024,
+    "poster": "/uploads/1796812044283-a449d309.jpg",
+    "images": [
+      {
+        "_id": "6b192dac31017024f394be02",
+        "url": "/uploads/1796812043389-2015ffc7.jpg",
+        "caption": "Vertical teaser poster — crime scene print",
+        "order": 1,
+        "width": 800,
+        "height": 1538
+      },
+      {
+        "_id": "6b192dac31017024f394be03",
+        "url": "/uploads/1796812043890-f1eada6e.jpg",
+        "caption": "Five-character theatrical ensemble poster",
+        "order": 2,
+        "width": 800,
+        "height": 1168
+      },
+      {
+        "_id": "6b192dac31017024f394be04",
+        "url": "/uploads/1796812044283-a449d309.jpg",
+        "caption": "Theatrical release poster — June 07, 2024",
+        "order": 3,
+        "width": 800,
+        "height": 1168
+      },
+      {
+        "_id": "6b192dac31017024f394be05",
+        "url": "/uploads/1796812044723-e3442876.jpg",
+        "caption": "Investigation office key art",
+        "order": 4,
+        "width": 800,
+        "height": 1168
+      },
+      {
+        "_id": "6b192dac31017024f394be06",
+        "url": "/uploads/1796812045182-7f078b04.jpg",
+        "caption": "Lead detective silhouette promo",
+        "order": 5,
+        "width": 1080,
+        "height": 1350
+      },
+      {
+        "_id": "6b192dac31017024f394be07",
+        "url": "/uploads/1796812045656-d64984af.jpg",
+        "caption": "Six-sheet widescreen theatrical banner",
+        "order": 6,
+        "width": 1760,
+        "height": 800
+      }
+    ],
+    "order": 0,
+    "visible": true
   },
   {
-    id: "berlinale-afterbloom",
-    festival: "Berlin International Film Festival",
-    award: "Official Opening Film — Panorama",
-    year: 2027,
-    filmSlug: "afterbloom",
-    category: "Selection",
-    citation:
-      "Chosen to open the festival for its visionary worldbuilding and groundbreaking visual scale.",
+    "_id": "6b192d64614678bad4454d88",
+    "filmTitle": "Keni",
+    "filmSlug": "keni",
+    "genre": "Social Drama",
+    "year": 2018,
+    "poster": "/uploads/1796812126946-f2e3aa06.jpg",
+    "images": [
+      {
+        "_id": "6b192dac31017024f394be0e",
+        "url": "/uploads/1796812126946-f2e3aa06.jpg",
+        "caption": "Official theatrical portrait poster",
+        "order": 1,
+        "width": 1200,
+        "height": 1600
+      },
+      {
+        "_id": "6b192dac31017024f394be0f",
+        "url": "/uploads/1796812127837-6f3d0a28.jpg",
+        "caption": "Widescreen key art banner",
+        "order": 2,
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "_id": "6b192dac31017024f394be10",
+        "url": "/uploads/1796812127906-5207ed1b.jpg",
+        "caption": "February 23 release widescreen banner",
+        "order": 3,
+        "width": 1000,
+        "height": 500
+      },
+      {
+        "_id": "6b192dac31017024f394be11",
+        "url": "/uploads/1796812128007-0e5e9200.jpg",
+        "caption": "Audio launch collage poster",
+        "order": 4,
+        "width": 383,
+        "height": 600
+      },
+      {
+        "_id": "6b192dac31017024f394be12",
+        "url": "/uploads/1796812128065-9daeb5b0.jpg",
+        "caption": "In theaters release poster",
+        "order": 5,
+        "width": 807,
+        "height": 1006
+      },
+      {
+        "_id": "6b192dac31017024f394be13",
+        "url": "/uploads/1796812130571-cc7814b0.png",
+        "caption": "Press interview spotlight still",
+        "order": 6,
+        "width": 1146,
+        "height": 584
+      }
+    ],
+    "order": 7,
+    "visible": true
   },
   {
-    id: "sxsw-rooftop-summer",
-    festival: "SXSW Film Festival",
-    award: "Official Selection — Narrative Spotlight",
-    year: 2027,
-    filmSlug: "rooftop-summer",
-    category: "Selection",
-    citation:
-      "Celebrated as a kinetic, sun-drenched indie anthem capturing the bittersweet rush of youth.",
+    "_id": "6b1931cd614678bad44558f5",
+    "filmTitle": "United Kingdom of Kerala",
+    "filmSlug": "united-kingdom-of-kerala",
+    "genre": "Drama",
+    "year": 2025,
+    "poster": "/uploads/1796812498928-d2d4a2a5.jpg",
+    "images": [
+      {
+        "_id": "6b193254c1b244627cb27988",
+        "url": "/uploads/1796812487320-262c3bdc.jpg",
+        "caption": "Golden ensemble theatrical widescreen banner",
+        "order": 1,
+        "width": 1920,
+        "height": 960
+      },
+      {
+        "_id": "6b193254c1b244627cb27989",
+        "url": "/uploads/1796812489444-a93a0667.jpg",
+        "caption": "Campus steps crew widescreen banner",
+        "order": 2,
+        "width": 1920,
+        "height": 960
+      },
+      {
+        "_id": "6b193254c1b244627cb2798a",
+        "url": "/uploads/1796812492127-f7c7a590.jpg",
+        "caption": "Father & son release announcement banner",
+        "order": 3,
+        "width": 1920,
+        "height": 960
+      },
+      {
+        "_id": "6b193254c1b244627cb2798b",
+        "url": "/uploads/1796812498928-d2d4a2a5.jpg",
+        "caption": "Church courtyard walk vertical poster",
+        "order": 4,
+        "width": 1383,
+        "height": 1920
+      },
+      {
+        "_id": "6b193254c1b244627cb2798c",
+        "url": "/uploads/1796812505480-6252fa37.jpg",
+        "caption": "Village road duo vertical poster",
+        "order": 5,
+        "width": 1383,
+        "height": 1920
+      },
+      {
+        "_id": "6b193254c1b244627cb2798d",
+        "url": "/uploads/1796812507925-51e7d766.jpg",
+        "caption": "Marigold field widescreen still banner",
+        "order": 6,
+        "width": 1920,
+        "height": 960
+      },
+      {
+        "_id": "6b193254c1b244627cb2798e",
+        "url": "/uploads/1796812514094-da27b432.jpg",
+        "caption": "Hilltop bamboo lookout vertical poster",
+        "order": 7,
+        "width": 1383,
+        "height": 1920
+      }
+    ],
+    "order": 7,
+    "visible": true
   },
+  {
+    "_id": "6b192d94614678bad4454e12",
+    "filmTitle": "Kinar",
+    "filmSlug": "kinar",
+    "genre": "Social Drama",
+    "year": 2018,
+    "poster": "/uploads/1796812169000-98d6c5fc.jpeg",
+    "images": [
+      {
+        "_id": "6b192e4feb6fbb35d3c4f590",
+        "url": "/uploads/1796812169000-98d6c5fc.jpeg",
+        "caption": "Official Malayalam theatrical poster",
+        "order": 1,
+        "width": 968,
+        "height": 1415
+      },
+      {
+        "_id": "6b192e4feb6fbb35d3c4f591",
+        "url": "/uploads/1796812169426-a18e1700.jpg",
+        "caption": "Ensemble village scene still",
+        "order": 2,
+        "width": 950,
+        "height": 633
+      },
+      {
+        "_id": "6b192e4feb6fbb35d3c4f592",
+        "url": "/uploads/1796812169533-6e71ef5e.jpg",
+        "caption": "Drought & cast character collage",
+        "order": 3,
+        "width": 950,
+        "height": 633
+      },
+      {
+        "_id": "6b192e4feb6fbb35d3c4f593",
+        "url": "/uploads/1796812169737-3e8b5828.jpg",
+        "caption": "Lead cast character portrait banner",
+        "order": 4,
+        "width": 950,
+        "height": 633
+      },
+      {
+        "_id": "6b192e4feb6fbb35d3c4f594",
+        "url": "/uploads/1796812169902-e9c0d24e.jpg",
+        "caption": "Widescreen theatrical banner",
+        "order": 5,
+        "width": 950,
+        "height": 431
+      },
+      {
+        "_id": "6b192e4feb6fbb35d3c4f595",
+        "url": "/uploads/1796812169974-5755f224.jpg",
+        "caption": "Key art duo poster — well motif",
+        "order": 6,
+        "width": 950,
+        "height": 533
+      }
+    ],
+    "order": 8,
+    "visible": true
+  },
+  {
+    "_id": "6b192dfd614678bad4455157",
+    "filmTitle": "Pariwar",
+    "filmSlug": "pariwar",
+    "genre": "Comedy Drama",
+    "year": 2025,
+    "poster": "/uploads/1796812266372-6bd02d63.jpg",
+    "images": [
+      {
+        "_id": "6b192ebaba2f94e6952f95e5",
+        "url": "/uploads/1796812262601-e6f4ca8c.jpg",
+        "caption": "Vertical ensemble poster — green & gold key art",
+        "order": 1,
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "_id": "6b192ebaba2f94e6952f95e6",
+        "url": "/uploads/1796812263541-ac4c2267.jpg",
+        "caption": "Vertical trio & family homestead poster",
+        "order": 2,
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "_id": "6b192ebaba2f94e6952f95e7",
+        "url": "/uploads/1796812264275-30cd950e.jpg",
+        "caption": "Vertical teal character standoff poster",
+        "order": 3,
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "_id": "6b192ebaba2f94e6952f95e8",
+        "url": "/uploads/1796812330370-5d0d73f6.jpg",
+        "caption": "Vertical orange rivalry confrontation poster",
+        "order": 4,
+        "width": 1080,
+        "height": 1920
+      },
+      {
+        "_id": "6b192ebaba2f94e6952f95e9",
+        "url": "/uploads/1796812265412-bd0cda69.jpg",
+        "caption": "4:5 ensemble family key art",
+        "order": 5,
+        "width": 1536,
+        "height": 1920
+      },
+      {
+        "_id": "6b192ebaba2f94e6952f95ea",
+        "url": "/uploads/1796812266372-6bd02d63.jpg",
+        "caption": "Official theatrical release poster",
+        "order": 6,
+        "width": 1536,
+        "height": 1920
+      },
+      {
+        "_id": "6b192ebaba2f94e6952f95eb",
+        "url": "/uploads/1796812267302-70ebb08b.jpg",
+        "caption": "4:5 character negotiation still poster",
+        "order": 7,
+        "width": 1536,
+        "height": 1920
+      },
+      {
+        "_id": "6b192ebaba2f94e6952f95ec",
+        "url": "/uploads/1796812268540-0a70c66e.jpg",
+        "caption": "4:5 phone scene & courtyard poster",
+        "order": 8,
+        "width": 1536,
+        "height": 1920
+      }
+    ],
+    "order": 9,
+    "visible": true
+  },
+  {
+    "_id": "6b192e63614678bad44552a5",
+    "filmTitle": "Pranayam",
+    "filmSlug": "pranayam",
+    "genre": "Romantic Drama",
+    "year": 2011,
+    "poster": "/uploads/1796812383228-15732197.jpg",
+    "images": [
+      {
+        "_id": "6b192f0225b7eb0c4f828819",
+        "url": "/uploads/1796812382562-c3451d54.jpg",
+        "caption": "Portrait character trio key art — A True Love Story Never Ends",
+        "order": 1,
+        "width": 641,
+        "height": 858
+      },
+      {
+        "_id": "6b192f0225b7eb0c4f82881a",
+        "url": "/uploads/1796812382628-1214cb48.jpg",
+        "caption": "Portrait lakeside romance key art",
+        "order": 2,
+        "width": 644,
+        "height": 860
+      },
+      {
+        "_id": "6b192f0225b7eb0c4f82881b",
+        "url": "/uploads/1796812382853-fb8b7a0f.jpg",
+        "caption": "Widescreen theatrical showcase banner",
+        "order": 3,
+        "width": 1719,
+        "height": 855
+      },
+      {
+        "_id": "6b192f0225b7eb0c4f82881c",
+        "url": "/uploads/1796812382904-2d23217b.jpg",
+        "caption": "Landscape evening reflection key art",
+        "order": 4,
+        "width": 1170,
+        "height": 718
+      },
+      {
+        "_id": "6b192f0225b7eb0c4f82881d",
+        "url": "/uploads/1796812383001-fab9213b.jpg",
+        "caption": "Widescreen ensemble banner",
+        "order": 5,
+        "width": 1714,
+        "height": 850
+      },
+      {
+        "_id": "6b192f0225b7eb0c4f82881e",
+        "url": "/uploads/1796812383112-c1d5d5f9.jpg",
+        "caption": "Character portrait one-sheet",
+        "order": 6,
+        "width": 641,
+        "height": 861
+      },
+      {
+        "_id": "6b192f0225b7eb0c4f82881f",
+        "url": "/uploads/1796812383228-15732197.jpg",
+        "caption": "Official theatrical one-sheet — Blessy",
+        "order": 7,
+        "width": 641,
+        "height": 860
+      }
+    ],
+    "order": 11,
+    "visible": true
+  },
+  {
+    "_id": "6b192e97614678bad445535f",
+    "filmTitle": "Qalb",
+    "filmSlug": "qalb",
+    "genre": "Romantic Drama",
+    "year": 2024,
+    "poster": "/uploads/1796812433051-f2f52414.jpg",
+    "images": [
+      {
+        "_id": "6b192f0325b7eb0c4f828827",
+        "url": "/uploads/1796812431858-c07fc19d.jpg",
+        "caption": "Official trailer 16:9 widescreen banner",
+        "order": 1,
+        "width": 948,
+        "height": 533
+      },
+      {
+        "_id": "6b192f0325b7eb0c4f828828",
+        "url": "/uploads/1796812432820-444119d8.jpg",
+        "caption": "Beach romance theatrical teaser poster",
+        "order": 2,
+        "width": 1280,
+        "height": 1920
+      },
+      {
+        "_id": "6b192f0325b7eb0c4f828829",
+        "url": "/uploads/1796812432911-0505b82b.jpeg",
+        "caption": "Square seaside shack character promo",
+        "order": 3,
+        "width": 972,
+        "height": 1043
+      },
+      {
+        "_id": "6b192f0325b7eb0c4f82882a",
+        "url": "/uploads/1796812433051-f2f52414.jpg",
+        "caption": "Official theatrical ensemble poster",
+        "order": 4,
+        "width": 1000,
+        "height": 1471
+      },
+      {
+        "_id": "6b192f0325b7eb0c4f82882b",
+        "url": "/uploads/1796812433166-b72062b3.png",
+        "caption": "Title & credits widescreen banner",
+        "order": 5,
+        "width": 1119,
+        "height": 474
+      }
+    ],
+    "order": 12,
+    "visible": true
+  }
 ];
 
 /** True when a trailer string points directly to an uploaded or hosted video file (MP4/WebM/MOV/M4V/OGV). */

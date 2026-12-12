@@ -32,7 +32,7 @@ function FilmHeroArtwork({ film }: { film: Film }) {
         className={`absolute inset-0 h-full w-full z-[1] select-none ${
           isPortrait
             ? "object-contain object-center md:object-right md:pr-16 lg:pr-28"
-            : "object-cover object-center md:object-fill"
+            : "object-fill"
         }`}
       />
     </>
@@ -74,8 +74,8 @@ export function FilmPage() {
   const more = films.filter((f) => f.slug !== film.slug).slice(0, 3);
   return (
     <>
-      <section className="theme-dark bg-black pt-[52px] sm:pt-[64px] md:pt-0">
-        <div className="relative aspect-[16/10] min-h-[250px] w-full overflow-hidden bg-background text-foreground sm:aspect-[16/9] sm:min-h-[320px] md:aspect-auto md:min-h-0 md:h-[100svh]">
+      <section className="theme-dark bg-black pt-[52px] sm:pt-[56px] md:pt-0">
+        <div className="relative aspect-[16/10] min-h-[240px] w-full overflow-hidden bg-background text-foreground sm:aspect-[16/9] sm:min-h-[320px] md:aspect-auto md:min-h-0 md:h-[100svh]">
           <FilmHeroArtwork film={film} />
           <div className="pointer-events-none absolute inset-0 scrim-b opacity-60 md:opacity-50" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent md:from-scrim/60 md:via-scrim/25 md:to-transparent" />

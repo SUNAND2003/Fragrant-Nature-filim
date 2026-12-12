@@ -12,8 +12,11 @@ import { api } from "@/lib/api";
 import { defaultNav, type NavEntry } from "@/lib/navigation";
 import {
   awardsList,
+  categoriesList,
   films as staticFilms,
+  galleryList,
   news as staticNews,
+  subcategoriesList,
   type Award,
   type Category,
   type Film,
@@ -75,11 +78,11 @@ const fallback: Omit<ContentState, "source" | "refresh"> = {
   films: staticFilms,
   news: staticNews,
   awards: awardsList,
-  categories: [],
-  subcategories: [],
+  categories: categoriesList,
+  subcategories: subcategoriesList,
   settings: defaultSettings,
   navigation: defaultNav,
-  gallery: [],
+  gallery: galleryList,
 };
 
 const ContentContext = createContext<ContentState | null>(null);

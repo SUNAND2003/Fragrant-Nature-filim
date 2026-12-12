@@ -23,13 +23,13 @@ export function AboutPage() {
           className="kenburns h-full w-full object-cover object-center"
         />
       </div>
-      <section className="mx-auto grid max-w-[1600px] gap-16 px-5 py-24 md:grid-cols-2 md:px-10">
+      <section className="mx-auto grid max-w-[1600px] gap-10 px-5 py-14 md:grid-cols-2 md:gap-16 md:px-10 md:py-24">
         <Reveal>
           <p className="font-display text-3xl md:text-5xl">
             Independent. Uncompromising. <span className="text-neon-ink">Loud.</span>
           </p>
         </Reveal>
-        <Reveal delay={0.1} className="space-y-6 text-lg text-muted-foreground">
+        <Reveal delay={0.1} className="space-y-5 text-base text-muted-foreground sm:space-y-6 sm:text-lg">
           <p>
             Fragrant Nature finds, finances and releases movies by filmmakers with something urgent
             to say. We back debuts as hard as we back legends.
@@ -40,8 +40,8 @@ export function AboutPage() {
           </p>
         </Reveal>
       </section>
-      <section className="mx-auto max-w-[1600px] px-5 pb-24 md:px-10">
-        <p className="mb-8 font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
+      <section className="mx-auto max-w-[1600px] px-5 pb-14 md:px-10 md:pb-24">
+        <p className="mb-6 font-sans text-xs font-bold uppercase tracking-tight text-neon-ink md:mb-8">
           What we believe
         </p>
         {[
@@ -51,17 +51,17 @@ export function AboutPage() {
           "Directors first",
         ].map((t, i) => (
           <Reveal key={t} delay={i * 0.05}>
-            <div className="group flex items-baseline gap-6 border-b border-border py-6">
+            <div className="group flex items-baseline gap-4 border-b border-border py-4 sm:gap-6 sm:py-6">
               <span className="font-sans text-xs font-bold uppercase tracking-tight text-muted-foreground">
                 0{i + 1}
               </span>
-              <span className="font-display text-3xl text-outline transition-all duration-500 group-hover:text-neon-ink sm:text-4xl md:text-6xl">
+              <span className="font-display text-2xl text-outline transition-all duration-500 group-hover:text-neon-ink sm:text-4xl md:text-6xl">
                 {t}
               </span>
             </div>
           </Reveal>
         ))}
-        <div className="mt-24 grid grid-cols-3 gap-2 md:grid-cols-7">
+        <div className="mt-14 grid grid-cols-3 gap-2 sm:grid-cols-4 md:mt-24 md:grid-cols-7">
           {films.map((f) => (
             <div key={f.slug} className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl bg-neutral-950 flex items-center justify-center">
               <SmartRailImage
@@ -77,7 +77,7 @@ export function AboutPage() {
       </section>
 
       {/* Subcategory: News & Dispatches Desk */}
-      <section className="mx-auto max-w-[1600px] border-t border-border px-5 py-24 md:px-10">
+      <section className="mx-auto max-w-[1600px] border-t border-border px-5 py-14 md:px-10 md:py-24">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">

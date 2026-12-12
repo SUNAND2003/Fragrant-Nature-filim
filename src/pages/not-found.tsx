@@ -9,7 +9,7 @@ export function NotFoundPage() {
   });
 
   return (
-    <section className="theme-dark flex min-h-[100svh] items-center bg-background px-5 text-foreground md:px-10">
+    <section className="theme-dark flex min-h-[100svh] items-center bg-background px-5 pb-12 pt-24 text-foreground md:px-10">
       <div className="mx-auto w-full max-w-[1600px]">
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-neon-ink">
           Error — cut from the reel

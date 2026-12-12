@@ -20,7 +20,7 @@ type FormValues = z.infer<typeof schema>;
 /** Shared left-hand cinematic panel so both states (signed out / signed in) match. */
 function Entrance() {
   return (
-    <div className="relative h-[34svh] overflow-hidden md:h-auto bg-black">
+    <div className="relative min-h-[260px] overflow-hidden md:min-h-0 md:h-auto bg-black">
       <img
         src={heroImage}
         alt=""
@@ -137,7 +137,7 @@ export function LoginPage() {
   }
 
   const fieldClass =
-    "mt-2 w-full rounded-xl border border-border bg-black/40 px-4 py-3 text-lg text-foreground transition-colors placeholder:text-muted-foreground focus:border-neon-ink";
+    "mt-2 w-full rounded-xl border border-border bg-black/40 px-4 py-3 text-base sm:text-lg text-foreground transition-colors placeholder:text-muted-foreground focus:border-neon-ink";
 
   return (
     <section className="theme-dark grid min-h-[100svh] bg-background text-foreground md:grid-cols-2">

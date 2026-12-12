@@ -74,8 +74,8 @@ function StatBlock({ stat, index }: { stat: (typeof stats)[number]; index: numbe
   }, [inView, reduce, stat.value, index]);
 
   return (
-    <div ref={ref} className="bg-background p-6 sm:p-8">
-      <p className="font-display text-5xl text-neon-ink sm:text-7xl">{shown}</p>
+    <div ref={ref} className="bg-background p-4 sm:p-6 md:p-8">
+      <p className="font-display text-4xl text-neon-ink sm:text-6xl md:text-7xl">{shown}</p>
       <p className="mt-2 font-sans text-xs font-bold uppercase tracking-tight text-muted-foreground">
         {stat.label}
       </p>
@@ -142,7 +142,7 @@ function FeaturedHonor({
         </div>
 
         {/* Citation */}
-        <div className="flex flex-col justify-center gap-5 p-6 md:p-10">
+        <div className="flex flex-col justify-center gap-4 p-5 sm:gap-5 sm:p-6 md:p-10">
           <div className="flex items-center gap-4">
             <LaurelWreath className="h-10 w-10 shrink-0 text-neon-ink transition-transform duration-500 group-hover:scale-110" />
             <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
@@ -155,14 +155,14 @@ function FeaturedHonor({
             <p className="font-sans text-[11px] font-bold uppercase tracking-tight text-muted-foreground">
               Headline award
             </p>
-            <h2 className="mt-2 font-display text-4xl md:text-5xl lg:text-6xl">{item.award}</h2>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl">{item.award}</h2>
           </div>
 
-          <blockquote className="border-l-2 border-neon-ink pl-4 text-base italic leading-relaxed text-foreground/85 md:text-lg">
+          <blockquote className="border-l-2 border-neon-ink pl-4 text-sm italic leading-relaxed text-foreground/85 sm:text-base md:text-lg">
             “{item.citation}”
           </blockquote>
 
-          <div className="flex flex-wrap items-center gap-6 pt-1">
+          <div className="flex flex-wrap items-center gap-4 pt-1 sm:gap-6">
             {film && (
               <>
                 <PlayButton onClick={() => onTrailer(film)} label="Trailer" color={film.accent} />
@@ -217,10 +217,10 @@ export function AwardsPage() {
             ))}
           </div>
         </div>
-        <div className="mt-12 overflow-hidden border-t border-border py-4">
-          <div className="marquee flex w-max gap-12 whitespace-nowrap font-display text-3xl md:text-5xl">
+        <div className="mt-10 overflow-hidden border-t border-border py-4 md:mt-12">
+          <div className="marquee flex w-max gap-8 whitespace-nowrap font-display text-2xl sm:gap-12 sm:text-3xl md:text-5xl">
             {Array.from({ length: 2 }).map((_, k) => (
-              <div key={k} className="flex gap-12">
+              <div key={k} className="flex gap-8 sm:gap-12">
                 {festivals.map((f, i) => (
                   <span key={f} className={i % 2 ? "text-outline" : "text-neon-ink"}>
                     {f}
@@ -232,11 +232,11 @@ export function AwardsPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1600px] px-5 pb-24 pt-14 md:px-10">
+      <div className="mx-auto max-w-[1600px] px-5 pb-16 pt-10 md:px-10 md:pb-24 md:pt-14">
         {/* Filter pills + live result count */}
-        <Reveal className="mb-10">
+        <Reveal className="mb-8 md:mb-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filter awards">
+            <div className="flex flex-wrap gap-2 sm:gap-2.5" role="group" aria-label="Filter awards">
               {categories.map((cat) => {
                 const active = activeFilter === cat;
                 return (
@@ -245,7 +245,7 @@ export function AwardsPage() {
                     type="button"
                     onClick={() => setActiveFilter(cat)}
                     aria-pressed={active}
-                    className={`group relative rounded-full border px-5 py-2 font-sans text-xs font-bold uppercase tracking-tight transition-colors duration-300 ${
+                    className={`group relative rounded-full border px-3.5 py-1.5 sm:px-5 sm:py-2 font-sans text-xs font-bold uppercase tracking-tight transition-colors duration-300 ${
                       active
                         ? "border-neon"
                         : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"

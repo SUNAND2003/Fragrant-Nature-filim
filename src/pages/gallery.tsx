@@ -231,16 +231,16 @@ export function GalleryPage() {
     <>
       <PageTitle eyebrow={`${sets.length} photo sets`} title="The" outline="Gallery" />
 
-      <div className="mx-auto max-w-[1600px] space-y-20 px-5 pb-24 md:space-y-28 md:px-10">
+      <div className="mx-auto max-w-[1600px] space-y-14 px-5 pb-16 md:space-y-28 md:px-10 md:pb-24">
         {sets.map((s, si) => (
           <Reveal key={s.film.slug}>
             {/* Film heading */}
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4 md:mb-6">
               <div>
                 <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
                   {s.film.genre} · {s.film.year}
                 </p>
-                <h2 className="mt-2 font-display text-4xl leading-none md:text-5xl">
+                <h2 className="mt-2 font-display text-3xl leading-none sm:text-4xl md:text-5xl">
                   {s.film.title}
                 </h2>
               </div>
@@ -279,7 +279,7 @@ export function GalleryPage() {
             aria-modal="true"
             aria-label={`${active.film.title} — photo ${frame.no}`}
             onClick={() => setOpen(null)}
-            className="theme-dark fixed inset-0 z-[70] flex flex-col items-center justify-center gap-4 bg-black/95 p-5 md:p-10"
+            className="theme-dark fixed inset-0 z-[70] flex flex-col items-center justify-center gap-4 bg-black/95 p-4 pt-16 sm:p-5 md:p-10"
           >
             <button
               type="button"
@@ -288,7 +288,7 @@ export function GalleryPage() {
                 e.stopPropagation();
                 setOpen(null);
               }}
-              className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 text-white transition-colors hover:border-neon hover:bg-neon hover:text-primary-foreground"
+              className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-black/60 text-white backdrop-blur transition-colors hover:border-neon hover:bg-neon hover:text-primary-foreground"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -314,7 +314,7 @@ export function GalleryPage() {
                     : o,
                 );
               }}
-              className="absolute left-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-black/50 text-white backdrop-blur transition-colors hover:border-neon hover:bg-neon hover:text-primary-foreground md:left-6"
+              className="absolute left-2 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-black/60 text-white backdrop-blur transition-colors hover:border-neon hover:bg-neon hover:text-primary-foreground sm:left-3 sm:h-11 sm:w-11 md:left-6"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -337,7 +337,7 @@ export function GalleryPage() {
                 e.stopPropagation();
                 setOpen((o) => (o ? { ...o, frame: (o.frame + 1) % active.frames.length } : o));
               }}
-              className="absolute right-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-black/50 text-white backdrop-blur transition-colors hover:border-neon hover:bg-neon hover:text-primary-foreground md:right-6"
+              className="absolute right-2 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-black/60 text-white backdrop-blur transition-colors hover:border-neon hover:bg-neon hover:text-primary-foreground sm:right-3 sm:h-11 sm:w-11 md:right-6"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -359,12 +359,12 @@ export function GalleryPage() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[78vh] max-w-[90vw] overflow-hidden rounded-2xl bg-black/85 flex items-center justify-center p-1.5 sm:p-3 shadow-2xl"
+              className="relative max-h-[70dvh] max-w-[94vw] overflow-hidden rounded-2xl bg-black/85 flex items-center justify-center p-1.5 sm:max-h-[78vh] sm:max-w-[90vw] sm:p-3 shadow-2xl"
             >
               <img
                 src={frame.src}
                 alt={`${active.film.title} — photo ${frame.no}`}
-                className="max-h-[74vh] max-w-[86vw] h-auto w-auto object-contain object-center rounded-lg select-none"
+                className="max-h-[66dvh] max-w-[90vw] h-auto w-auto object-contain object-center rounded-lg select-none sm:max-h-[74vh] sm:max-w-[86vw]"
               />
             </motion.div>
 
@@ -447,7 +447,7 @@ function FilmInfoFillerCard({
   return (
     <div
       style={{ flex: `${flexWeight} 1 0%` }}
-      className={`relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800/80 bg-neutral-950 p-6 text-white shadow-sm md:p-8 ${colSpanClass}`}
+      className={`relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800/80 bg-neutral-950 p-5 sm:p-6 text-white shadow-sm md:p-8 ${colSpanClass}`}
     >
       <div
         aria-hidden

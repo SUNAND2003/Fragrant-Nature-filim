@@ -32,7 +32,7 @@ function FilmHeroArtwork({ film }: { film: Film }) {
         className={`absolute inset-0 h-full w-full z-[1] select-none ${
           isPortrait
             ? "object-contain object-center md:object-right md:pr-16 lg:pr-28"
-            : "object-fill"
+            : "object-cover object-center md:object-fill"
         }`}
       />
     </>
@@ -41,7 +41,7 @@ function FilmHeroArtwork({ film }: { film: Film }) {
 
 function FilmNotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-6 px-5 text-center">
       <p className="font-display text-6xl">Cut!</p>
       <Link
         to="/films"
@@ -74,65 +74,67 @@ export function FilmPage() {
   const more = films.filter((f) => f.slug !== film.slug).slice(0, 3);
   return (
     <>
-      <section className="theme-dark relative h-[100svh] w-full overflow-hidden bg-background text-foreground">
-        <FilmHeroArtwork film={film} />
-        <div className="pointer-events-none absolute inset-0 scrim-b opacity-50" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-scrim/60 via-scrim/25 to-transparent" />
-        <div className="relative flex h-full flex-col justify-end px-5 pb-14 md:px-10">
-          <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-            {film.genre} · {film.year} · {film.runtime} · {film.rating}
-          </p>
-          {(film.category || (film.subcategories?.length ?? 0) > 0) && (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {film.category && (
-                <Link
-                  to={`/films?category=${encodeURIComponent(film.category.slug)}`}
-                  className="rounded-full border border-white/40 px-3 py-1 font-sans text-[10px] font-bold uppercase tracking-widest text-white/85 backdrop-blur transition-colors hover:border-neon hover:text-neon"
-                >
-                  {film.category.name}
-                </Link>
-              )}
-              {film.subcategories?.map((sub) => (
-                <Link
-                  key={sub._id}
-                  to={`/films?subcategory=${encodeURIComponent(sub.slug)}`}
-                  className="rounded-full border border-white/25 px-3 py-1 font-sans text-[10px] font-bold uppercase tracking-widest text-white/70 backdrop-blur transition-colors hover:border-neon hover:text-neon"
-                >
-                  {sub.name}
-                </Link>
-              ))}
+      <section className="theme-dark bg-black pt-[52px] sm:pt-[64px] md:pt-0">
+        <div className="relative aspect-[16/10] min-h-[250px] w-full overflow-hidden bg-background text-foreground sm:aspect-[16/9] sm:min-h-[320px] md:aspect-auto md:min-h-0 md:h-[100svh]">
+          <FilmHeroArtwork film={film} />
+          <div className="pointer-events-none absolute inset-0 scrim-b opacity-60 md:opacity-50" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent md:from-scrim/60 md:via-scrim/25 md:to-transparent" />
+          <div className="relative z-10 flex h-full flex-col justify-end px-4 pb-5 pt-4 sm:px-6 sm:pb-8 md:px-10 md:pb-14">
+            <p className="font-sans text-[10px] sm:text-xs font-bold uppercase tracking-tight text-neon-ink drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+              {film.genre} · {film.year} · {film.runtime} · {film.rating}
+            </p>
+            {(film.category || (film.subcategories?.length ?? 0) > 0) && (
+              <div className="mt-1.5 sm:mt-3 flex flex-wrap gap-1.5 sm:gap-2">
+                {film.category && (
+                  <Link
+                    to={`/films?category=${encodeURIComponent(film.category.slug)}`}
+                    className="rounded-full border border-white/40 px-2.5 py-0.5 sm:px-3 sm:py-1 font-sans text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-white/85 backdrop-blur transition-colors hover:border-neon hover:text-neon"
+                  >
+                    {film.category.name}
+                  </Link>
+                )}
+                {film.subcategories?.map((sub) => (
+                  <Link
+                    key={sub._id}
+                    to={`/films?subcategory=${encodeURIComponent(sub.slug)}`}
+                    className="rounded-full border border-white/25 px-2.5 py-0.5 sm:px-3 sm:py-1 font-sans text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-white/70 backdrop-blur transition-colors hover:border-neon hover:text-neon"
+                  >
+                    {sub.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+            <h1 className="mt-2 sm:mt-4 overflow-hidden font-display text-[clamp(1.75rem,8vw,3.5rem)] text-white md:text-[clamp(4.5rem,10vw,10.5rem)] leading-[0.88] md:leading-[0.84] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+              <motion.span
+                className="block"
+                initial={{ y: "100%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {film.title}
+              </motion.span>
+            </h1>
+            <p className="mt-1 line-clamp-1 sm:mt-2 text-xs italic text-white/80 sm:text-xl md:text-2xl">"{film.tagline}"</p>
+            <div className="mt-3 sm:mt-6 md:mt-8 flex flex-wrap items-center gap-3 sm:gap-6 md:gap-8">
+              <PlayButton onClick={() => setOpen(true)} compact />
+              <ScreenRequestButton film={film} compact />
+              <span className="rounded-full border border-neon-ink/50 bg-black/40 px-3 py-1 sm:px-6 sm:py-3 font-sans text-[10px] sm:text-xs font-bold uppercase tracking-tight text-neon-ink backdrop-blur">
+                {film.release}
+              </span>
             </div>
-          )}
-          <h1 className="mt-4 overflow-hidden font-display text-[clamp(2.8rem,14vw,8rem)] text-white md:text-[clamp(4.5rem,10vw,10.5rem)] leading-[0.84] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
-            <motion.span
-              className="block"
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            >
-              {film.title}
-            </motion.span>
-          </h1>
-          <p className="mt-2 text-xl italic text-white/75 md:text-2xl">"{film.tagline}"</p>
-          <div className="mt-8 flex flex-wrap items-center gap-8">
-            <PlayButton onClick={() => setOpen(true)} />
-            <ScreenRequestButton film={film} />
-            <span className="rounded-full border border-neon-ink/50 bg-black/40 px-6 py-3 font-sans text-xs font-bold uppercase tracking-tight text-neon-ink backdrop-blur">
-              {film.release}
-            </span>
           </div>
         </div>
       </section>
       <TrailerModal film={film} open={open} onClose={() => setOpen(false)} />
 
-      <section className="mx-auto grid max-w-[1600px] gap-16 px-5 py-24 md:grid-cols-12 md:px-10">
+      <section className="mx-auto grid max-w-[1600px] gap-10 px-5 py-14 md:grid-cols-12 md:gap-16 md:px-10 md:py-24">
         <Reveal className="md:col-span-7">
           <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
             Synopsis
           </p>
-          <p className="mt-6 text-3xl leading-snug md:text-5xl">{film.synopsis}</p>
+          <p className="mt-4 sm:mt-6 text-xl leading-snug sm:text-3xl md:text-5xl">{film.synopsis}</p>
         </Reveal>
-        <Reveal delay={0.1} className="space-y-8 md:col-span-4 md:col-start-9">
+        <Reveal delay={0.1} className="space-y-6 md:space-y-8 md:col-span-4 md:col-start-9">
           {[
             ["Directed by", film.director],
             ["Starring", film.cast.join(", ")],
@@ -159,8 +161,8 @@ export function FilmPage() {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-[1600px] px-5 pb-24 md:px-10">
-        <h2 className="mb-10 font-display text-4xl md:text-6xl">
+      <section className="mx-auto max-w-[1600px] px-5 pb-14 md:px-10 md:pb-24">
+        <h2 className="mb-6 font-display text-3xl sm:text-4xl md:mb-10 md:text-6xl">
           More <span className="text-outline">to watch</span>
         </h2>
         <div className="grid gap-5 md:grid-cols-3">

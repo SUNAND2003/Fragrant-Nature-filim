@@ -255,7 +255,7 @@ export function AdminLoginPage() {
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="admin"
-                    className="h-11 w-full rounded-xl border border-white/15 bg-white/[0.05] px-3.5 font-sans text-sm text-white placeholder:text-white/35 transition-all duration-200 focus:border-neon focus:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-neon/30"
+                    className="h-11 w-full rounded-xl border border-white/15 bg-white/[0.05] px-3.5 font-sans text-base sm:text-sm text-white placeholder:text-white/35 transition-all duration-200 focus:border-neon focus:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-neon/30"
                   />
                   {email && (
                     <button
@@ -290,7 +290,7 @@ export function AdminLoginPage() {
                     onKeyDown={handleKeyDown}
                     onChange={(event) => setPassword(event.target.value)}
                     placeholder="••••••••"
-                    className="h-11 w-full rounded-xl border border-white/15 bg-white/[0.05] px-3.5 pr-11 font-sans text-sm text-white placeholder:text-white/35 transition-all duration-200 focus:border-neon focus:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-neon/30"
+                    className="h-11 w-full rounded-xl border border-white/15 bg-white/[0.05] px-3.5 pr-11 font-sans text-base sm:text-sm text-white placeholder:text-white/35 transition-all duration-200 focus:border-neon focus:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-neon/30"
                   />
                   <button
                     type="button"

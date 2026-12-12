@@ -46,7 +46,7 @@ export function NewsArticlePage() {
   };
 
   return (
-    <div className="pt-24 md:pt-32">
+    <div className="pt-20 md:pt-32">
       {/* Top Back Navigation */}
       <div className="mx-auto max-w-[1200px] px-5 md:px-10">
         <Link
@@ -73,12 +73,12 @@ export function NewsArticlePage() {
         </div>
 
         {/* Display Headline */}
-        <h1 className="mt-6 font-display text-4xl uppercase leading-[0.88] sm:text-6xl md:text-7xl lg:text-8xl">
+        <h1 className="mt-5 font-display text-3xl uppercase leading-[0.88] sm:mt-6 sm:text-6xl md:text-7xl lg:text-8xl">
           {article.title}
         </h1>
 
         {/* Lead Excerpt */}
-        <p className="mt-8 text-xl leading-relaxed text-muted-foreground sm:text-2xl md:max-w-4xl">
+        <p className="mt-5 text-lg leading-relaxed text-muted-foreground sm:mt-8 sm:text-2xl md:max-w-4xl">
           {article.excerpt}
         </p>
 
@@ -87,7 +87,7 @@ export function NewsArticlePage() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mt-12 aspect-[16/9] w-full overflow-hidden rounded-3xl border border-border bg-neutral-950 flex items-center justify-center shadow-2xl sm:aspect-[21/9]"
+          className="relative mt-8 sm:mt-12 aspect-[16/9] w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-neutral-950 flex items-center justify-center shadow-2xl sm:aspect-[21/9]"
         >
           <SmartRailImage
             src={connectedFilm?.banner || connectedFilm?.still || article.image}
@@ -99,11 +99,11 @@ export function NewsArticlePage() {
         </motion.div>
 
         {/* Article Body Content */}
-        <div className="mx-auto mt-14 max-w-3xl">
+        <div className="mx-auto mt-10 sm:mt-14 max-w-3xl">
           {/* Pull quote */}
           {article.quote && (
-            <blockquote className="mb-12 rounded-3xl border-l-4 border-neon-ink bg-neon-ink/10 p-6 md:p-8">
-              <p className="text-xl font-medium leading-relaxed text-foreground md:text-2xl italic">
+            <blockquote className="mb-8 sm:mb-12 rounded-2xl sm:rounded-3xl border-l-4 border-neon-ink bg-neon-ink/10 p-5 md:p-8">
+              <p className="text-lg font-medium leading-relaxed text-foreground sm:text-xl md:text-2xl italic">
                 "{article.quote.text}"
               </p>
               <footer className="mt-4 font-sans text-xs font-bold uppercase tracking-tight text-neon-ink not-italic">
@@ -113,7 +113,7 @@ export function NewsArticlePage() {
           )}
 
           {/* Paragraphs */}
-          <div className="space-y-6 text-lg leading-relaxed text-foreground/85 sm:text-xl">
+          <div className="space-y-5 text-base leading-relaxed text-foreground/85 sm:space-y-6 sm:text-xl">
             {article.content.map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
@@ -183,11 +183,11 @@ export function NewsArticlePage() {
       </article>
 
       {/* More Dispatches Section */}
-      <section className="mx-auto max-w-[1200px] border-t border-border px-5 py-20 md:px-10">
-        <h2 className="font-display text-4xl uppercase md:text-5xl">
+      <section className="mx-auto max-w-[1200px] border-t border-border px-5 py-14 md:px-10 md:py-20">
+        <h2 className="font-display text-3xl sm:text-4xl uppercase md:text-5xl">
           More <span className="text-outline">Dispatches</span>
         </h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
           {moreArticles.map((n, i) => {
             const film = n.filmSlug ? films.find((f) => f.slug === n.filmSlug) : null;
             const img = film?.banner || film?.still || n.image;

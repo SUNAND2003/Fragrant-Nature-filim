@@ -124,7 +124,7 @@ function AdminShell() {
         </nav>
       </header>
 
-      <main className="px-5 py-8 lg:pr-10 lg:pl-[20rem]">
+      <main className="px-4 py-6 sm:px-5 sm:py-8 lg:pr-10 lg:pl-[20rem]">
         <div className="mx-auto max-w-6xl">
           <Routes>
             <Route index element={<DashboardSection />} />

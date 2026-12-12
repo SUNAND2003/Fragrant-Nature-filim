@@ -115,7 +115,11 @@ export function SiteHeader() {
   const overHero = !scrolled && !open && (pathname === "/" || /^\/films\/[^/]+$/.test(pathname));
   return (
     <header
-      className={`theme-dark fixed inset-x-0 top-0 z-50 text-foreground pt-[env(safe-area-inset-top)] transition-colors duration-500 ${overHero ? "bg-transparent" : "bg-black"}`}
+      className={`theme-dark fixed inset-x-0 top-0 z-50 text-foreground pt-[env(safe-area-inset-top)] transition-colors duration-500 ${
+        overHero
+          ? "bg-black md:bg-transparent md:bg-gradient-to-b md:from-black/75 md:via-black/35 md:to-transparent"
+          : "bg-black"
+      }`}
     >
       <a
         href="#main"
@@ -123,16 +127,20 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-      <div className="mx-auto grid max-w-[1600px] grid-cols-3 items-center px-4 py-1.5 sm:px-5 md:px-10 md:py-2">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 sm:px-5 md:px-10 md:py-2">
         <div className="col-start-1" aria-hidden />
         <Link
           to="/"
           className="col-start-2 flex items-center justify-self-center"
           aria-label="Fragrant Nature — home"
         >
-          <img src={logo} alt="Fragrant Nature Film Productions" className="w-32 sm:w-40 md:w-56" />
+          <img
+            src={logo}
+            alt="Fragrant Nature Film Productions"
+            className="w-28 sm:w-40 md:w-56"
+          />
         </Link>
-        <div className="col-start-3 flex items-center justify-self-end gap-1">
+        <div className="col-start-3 flex items-center justify-self-end gap-0.5 sm:gap-1">
           <button
             type="button"
             onClick={() => setLikesOpen((o) => !o)}
@@ -143,7 +151,7 @@ export function SiteHeader() {
                 ? `Show ${likedCount} liked movie${likedCount > 1 ? "s" : ""}`
                 : "Liked movies"
             }
-            className={`relative p-2.5 transition-colors hover:text-neon-ink ${likedCount ? "text-neon-ink" : ""}`}
+            className={`relative p-2 sm:p-2.5 transition-colors hover:text-neon-ink ${likedCount ? "text-neon-ink" : ""}`}
           >
             <svg
               viewBox="0 0 24 24"
@@ -158,18 +166,18 @@ export function SiteHeader() {
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
             </svg>
             {likedCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-neon px-1 font-mono text-[9px] font-bold leading-none text-primary-foreground">
+              <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-neon px-1 font-mono text-[9px] font-bold leading-none text-primary-foreground sm:-right-0.5 sm:-top-0.5">
                 {likedCount}
               </span>
             )}
           </button>
           <button
             onClick={() => setOpen(!open)}
-            className="p-2.5 transition-colors hover:text-neon-ink"
+            className="p-2 sm:p-2.5 transition-colors hover:text-neon-ink"
             aria-label="Menu"
             aria-expanded={open}
           >
-            <span className="relative block h-4 w-8" aria-hidden>
+            <span className="relative block h-3.5 w-6 sm:h-4 sm:w-8" aria-hidden>
               <span
                 className={`absolute left-0 block h-0.5 w-full bg-current transition-all duration-300 ${open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"}`}
               />
@@ -444,11 +452,11 @@ export function SiteFooter() {
       </div>
 
       {/* Main Footer Content */}
-      <div className="relative mx-auto max-w-[1600px] px-5 py-16 md:px-10 lg:py-20">
+      <div className="relative mx-auto max-w-[1600px] px-5 py-12 sm:py-16 md:px-10 lg:py-20">
         {/* Subtle ambient spotlight */}
         <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-72 w-full max-w-4xl bg-gradient-to-b from-neon/[0.04] via-transparent to-transparent blur-3xl" />
 
-        <div className="relative grid gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+        <div className="relative grid gap-10 sm:grid-cols-2 sm:gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Col 1: Studio Brand & Identity (lg:col-span-4) */}
           <div className="space-y-6 sm:col-span-2 lg:col-span-4">
             <Link
@@ -458,7 +466,7 @@ export function SiteFooter() {
               <img
                 src={logo}
                 alt="Fragrant Nature Film Creations"
-                className="w-56 sm:w-64 md:w-72"
+                className="w-48 sm:w-64 md:w-72"
               />
             </Link>
 
@@ -700,7 +708,7 @@ export function SiteFooter() {
                     aria-label="Email address"
                     autoComplete="email"
                     placeholder="your@email.com"
-                    className="w-full bg-transparent px-4 py-3 text-xs text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
+                    className="w-full min-w-0 bg-transparent px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:outline-none sm:text-xs"
                   />
                   <button
                     type="submit"
@@ -785,8 +793,8 @@ export function PageTitle({
 }) {
   // `small` tightens the display type for pages that want a lighter hero with responsive clamps.
   const size = small
-    ? "text-[clamp(2.4rem,8vw,5.5rem)] md:text-[clamp(3.5rem,6vw,6.5rem)] leading-[0.88]"
-    : "text-[clamp(3.2rem,13vw,8.5rem)] md:text-[clamp(4.5rem,9vw,11rem)] leading-[0.86]";
+    ? "text-[clamp(2.25rem,8vw,5.5rem)] md:text-[clamp(3.5rem,6vw,6.5rem)] leading-[0.88]"
+    : "text-[clamp(2.75rem,11.5vw,8.5rem)] md:text-[clamp(4.5rem,9vw,11rem)] leading-[0.86]";
   return (
     <section className="mx-auto max-w-[1600px] px-5 pb-8 pt-20 sm:pt-24 sm:pb-12 md:px-10 md:pt-44">
       <motion.p
@@ -935,11 +943,13 @@ export function FilmCard({
   index = 0,
   tall = false,
   aspect,
+  compactMobile = false,
 }: {
   film: Film;
   index?: number;
   tall?: boolean;
   aspect?: string;
+  compactMobile?: boolean;
 }) {
   const ratio = aspect ?? (tall ? "aspect-[4/5]" : "aspect-[4/3]");
   const containerIsPortrait = ratio.includes("4/5") || ratio.includes("2/3");
@@ -955,7 +965,11 @@ export function FilmCard({
   return (
     <Reveal delay={(index % 3) * 0.08}>
       <Link to={`/films/${film.slug}`} className="group block">
-        <div className={`relative overflow-hidden rounded-2xl bg-neutral-950 flex items-center justify-center ${ratio}`}>
+        <div
+          className={`relative overflow-hidden bg-neutral-950 flex items-center justify-center ${
+            compactMobile ? "rounded-xl sm:rounded-2xl" : "rounded-2xl"
+          } ${ratio}`}
+        >
           {/* Ambient blurred backdrop so any uploaded image aspect ratio blends seamlessly */}
           <img
             src={displaySrc}
@@ -974,19 +988,45 @@ export function FilmCard({
             } object-center grayscale-[20%] transition-all duration-[1.2s] ease-out group-hover:scale-105 group-hover:grayscale-0`}
           />
           <div className="absolute inset-0 scrim-b opacity-80 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
-          <div className="absolute left-4 top-4 font-sans text-[11px] font-bold uppercase tracking-tight text-white/90">
+          <div
+            className={`font-sans font-bold uppercase tracking-tight text-white/90 truncate ${
+              compactMobile
+                ? "absolute left-2 top-2 max-w-[calc(100%-1rem)] text-[7px] sm:left-4 sm:top-4 sm:text-[11px]"
+                : "absolute left-3 top-3 sm:left-4 sm:top-4 text-[10px] sm:text-[11px]"
+            }`}
+          >
             {String(index + 1).padStart(2, "0")} / {film.genre}
           </div>
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 transition-all duration-500 group-hover:opacity-100 pointer-events-none">
+          <div className="pointer-events-none absolute inset-0 hidden items-center justify-center opacity-0 transition-all duration-500 md:flex group-hover:opacity-100">
             <span className="flex h-20 w-20 scale-50 items-center justify-center rounded-full bg-neon font-sans text-xs font-bold uppercase tracking-tight text-primary-foreground transition-transform duration-500 group-hover:scale-100">
               View
             </span>
           </div>
-          <div className="absolute inset-x-4 bottom-4 pointer-events-none">
-            <h3 className="font-display text-3xl text-white transition-colors duration-300 group-hover:text-neon md:text-4xl">
+          <div
+            className={`pointer-events-none absolute ${
+              compactMobile ? "inset-x-2 bottom-2 sm:inset-x-4 sm:bottom-4" : "inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4"
+            }`}
+          >
+            <h3
+              className={`font-display text-white transition-colors duration-300 group-hover:text-neon ${
+                compactMobile
+                  ? tall
+                    ? "text-base leading-[0.95] sm:text-3xl md:text-4xl"
+                    : "text-xs leading-[0.95] sm:text-2xl md:text-4xl line-clamp-1"
+                  : "text-2xl sm:text-3xl md:text-4xl"
+              }`}
+            >
               {film.title}
             </h3>
-            <p className="mt-2 translate-y-4 font-sans text-xs font-bold uppercase tracking-tight text-white/80 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+            <p
+              className={`font-sans font-bold uppercase tracking-tight text-white/80 opacity-90 transition-all duration-500 md:translate-y-4 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 line-clamp-1 ${
+                compactMobile
+                  ? tall
+                    ? "mt-0.5 text-[8px] sm:mt-2 sm:text-xs"
+                    : "hidden sm:block sm:mt-2 sm:text-xs"
+                  : "mt-1 sm:mt-2 text-[10px] sm:text-xs"
+              }`}
+            >
               {film.director} — {film.release}
             </p>
           </div>
@@ -1108,19 +1148,31 @@ export function PlayButton({
   onClick,
   label = "Watch trailer",
   color,
+  compact = false,
 }: {
   onClick: () => void;
   label?: string;
   /** Accent color for hover/pulse states; falls back to the site neon. */
   color?: string;
+  compact?: boolean;
 }) {
   return (
     <button
       onClick={onClick}
       style={color ? ({ "--play-accent": color } as CSSProperties) : undefined}
-      className="group inline-flex items-center gap-4 font-mono text-xs uppercase tracking-[0.25em] text-foreground cursor-pointer"
+      className={`group inline-flex items-center font-mono uppercase text-foreground cursor-pointer ${
+        compact
+          ? "gap-2 text-[10px] tracking-[0.12em] sm:gap-3 sm:text-xs sm:tracking-[0.2em] md:gap-4 md:tracking-[0.25em]"
+          : "gap-3 text-[11px] tracking-[0.18em] sm:gap-4 sm:text-xs sm:tracking-[0.25em]"
+      }`}
     >
-      <span className="relative flex h-16 w-16 items-center justify-center rounded-full border border-foreground/70 transition-all duration-500 group-hover:scale-110 group-hover:border-[var(--play-accent,var(--neon))] group-hover:bg-[var(--play-accent,var(--neon))] group-hover:text-primary-foreground">
+      <span
+        className={`relative flex shrink-0 items-center justify-center rounded-full border border-foreground/70 transition-all duration-500 group-hover:scale-110 group-hover:border-[var(--play-accent,var(--neon))] group-hover:bg-[var(--play-accent,var(--neon))] group-hover:text-primary-foreground ${
+          compact
+            ? "h-8 w-8 text-[10px] sm:h-11 sm:w-11 sm:text-xs md:h-16 md:w-16 md:text-base"
+            : "h-11 w-11 sm:h-14 sm:w-14 md:h-16 md:w-16"
+        }`}
+      >
         <span className="absolute inset-0 animate-ping rounded-full border border-[var(--play-accent,var(--neon-ink))] opacity-40" />
         ▶
       </span>
@@ -1230,13 +1282,13 @@ export function ScreenRequestModal({
             role="dialog"
             aria-modal="true"
             aria-label={`Screen Request — ${film.title}`}
-            className="relative my-6 w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0a0a0d] text-white shadow-2xl"
+            className="relative my-4 sm:my-6 w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0a0a0d] text-white shadow-2xl"
           >
             {/* Ambient subtle glow */}
             <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-neon/10 blur-3xl" />
 
             {/* Modal Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-white/10 p-6 sm:p-7 shrink-0 bg-[#0a0a0d]/95 backdrop-blur-sm">
+            <div className="flex items-start justify-between gap-4 border-b border-white/10 p-4 sm:p-7 shrink-0 bg-[#0a0a0d]/95 backdrop-blur-sm">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-neon font-bold">
                   Theatrical & Festival Bureau
@@ -1259,7 +1311,7 @@ export function ScreenRequestModal({
             </div>
 
             {/* Modal Content */}
-            <div className="flex-1 overflow-y-auto p-6 sm:p-7 space-y-6">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-7 space-y-6">
               {submitted ? (
                 <div className="py-8 text-center space-y-4">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-neon/15 border border-neon/30 text-neon text-2xl font-bold">
@@ -1319,7 +1371,7 @@ export function ScreenRequestModal({
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder="e.g. Eleanor Vance"
-                          className="h-10 w-full border border-white/15 bg-white/5 px-3 font-sans text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
+                          className="h-10 w-full border border-white/15 bg-white/5 px-3 font-sans text-base sm:text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
                         />
                       </div>
 
@@ -1332,7 +1384,7 @@ export function ScreenRequestModal({
                           value={organizationName}
                           onChange={(e) => setOrganizationName(e.target.value)}
                           placeholder="e.g. Film Society / Cinema name"
-                          className="h-10 w-full border border-white/15 bg-white/5 px-3 font-sans text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
+                          className="h-10 w-full border border-white/15 bg-white/5 px-3 font-sans text-base sm:text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
                         />
                       </div>
                     </div>
@@ -1348,7 +1400,7 @@ export function ScreenRequestModal({
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="programmer@cinema.org"
-                          className="h-10 w-full border border-white/15 bg-white/5 px-3 font-sans text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
+                          className="h-10 w-full border border-white/15 bg-white/5 px-3 font-sans text-base sm:text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
                         />
                       </div>
 
@@ -1362,7 +1414,7 @@ export function ScreenRequestModal({
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+1 (555) 019-2834"
-                          className="h-10 w-full border border-white/15 bg-white/5 px-3 font-sans text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
+                          className="h-10 w-full border border-white/15 bg-white/5 px-3 font-sans text-base sm:text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
                         />
                       </div>
                     </div>
@@ -1377,7 +1429,7 @@ export function ScreenRequestModal({
                         value={cityAndCountry}
                         onChange={(e) => setCityAndCountry(e.target.value)}
                         placeholder="e.g. London, United Kingdom"
-                        className="h-10 w-full border border-white/15 bg-white/5 px-3 font-sans text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
+                        className="h-10 w-full border border-white/15 bg-white/5 px-3 font-sans text-base sm:text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -1400,7 +1452,7 @@ export function ScreenRequestModal({
                       <select
                         value={selectedFilm}
                         onChange={(e) => setSelectedFilm(e.target.value)}
-                        className="h-10 w-full border border-white/15 bg-[#141418] px-3 font-sans text-xs text-white focus:border-neon focus:outline-none cursor-pointer"
+                        className="h-10 w-full border border-white/15 bg-[#141418] px-3 font-sans text-base sm:text-xs text-white focus:border-neon focus:outline-none cursor-pointer"
                       >
                         {film.title && <option value={film.title}>{film.title} ({film.year})</option>}
                         {allFilms
@@ -1425,7 +1477,7 @@ export function ScreenRequestModal({
                             e.target.value as "public" | "educational" | "festival" | "private/corporate" | "other",
                           )
                         }
-                        className="h-10 w-full border border-white/15 bg-[#141418] px-3 font-sans text-xs text-white focus:border-neon focus:outline-none cursor-pointer"
+                        className="h-10 w-full border border-white/15 bg-[#141418] px-3 font-sans text-base sm:text-xs text-white focus:border-neon focus:outline-none cursor-pointer"
                       >
                         <option value="public">Public Screening</option>
                         <option value="educational">Educational / University</option>
@@ -1445,7 +1497,7 @@ export function ScreenRequestModal({
                           type="date"
                           value={proposedDate}
                           onChange={(e) => setProposedDate(e.target.value)}
-                          className="h-10 w-full border border-white/15 bg-white/5 px-3 font-sans text-xs text-white focus:border-neon focus:bg-white/10 focus:outline-none transition-colors [color-scheme:dark]"
+                          className="h-10 w-full border border-white/15 bg-white/5 px-3 font-sans text-base sm:text-xs text-white focus:border-neon focus:bg-white/10 focus:outline-none transition-colors [color-scheme:dark]"
                         />
                       </div>
 
@@ -1459,7 +1511,7 @@ export function ScreenRequestModal({
                           value={audienceSize}
                           onChange={(e) => setAudienceSize(e.target.value)}
                           placeholder="e.g. 150 attendees"
-                          className="h-10 w-full border border-white/15 bg-white/5 px-3 font-sans text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
+                          className="h-10 w-full border border-white/15 bg-white/5 px-3 font-sans text-base sm:text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
                         />
                       </div>
                     </div>
@@ -1474,7 +1526,7 @@ export function ScreenRequestModal({
                         value={venueAddress}
                         onChange={(e) => setVenueAddress(e.target.value)}
                         placeholder="e.g. Metrograph Cinema, 7 Ludlow St, New York, NY 10002"
-                        className="w-full border border-white/15 bg-white/5 p-3 font-sans text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
+                        className="w-full border border-white/15 bg-white/5 p-3 font-sans text-base sm:text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
                       />
                     </div>
 
@@ -1524,7 +1576,7 @@ export function ScreenRequestModal({
                               e.target.value as "DCP" | "digital file" | "Blu-ray" | "streaming link",
                             )
                           }
-                          className="h-10 w-full border border-white/15 bg-[#141418] px-3 font-sans text-xs text-white focus:border-neon focus:outline-none cursor-pointer"
+                          className="h-10 w-full border border-white/15 bg-[#141418] px-3 font-sans text-base sm:text-xs text-white focus:border-neon focus:outline-none cursor-pointer"
                         >
                           <option value="DCP">DCP (Digital Cinema Package)</option>
                           <option value="digital file">Digital File (ProRes / MP4)</option>
@@ -1552,7 +1604,7 @@ export function ScreenRequestModal({
                         value={comments}
                         onChange={(e) => setComments(e.target.value)}
                         placeholder="Any additional context, projection capabilities, discussion/Q&A plans, or technical requirements..."
-                        className="w-full border border-white/15 bg-white/5 p-3 font-sans text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
+                        className="w-full border border-white/15 bg-white/5 p-3 font-sans text-base sm:text-xs text-white placeholder:text-white/30 focus:border-neon focus:bg-white/10 focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -1586,26 +1638,26 @@ export function ScreenRequestModal({
                   </div>
 
                   {/* Submit Bar */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+                  <div className="flex flex-col-reverse items-stretch justify-between gap-3 pt-4 border-t border-white/10 sm:flex-row sm:items-center">
                     <Link
                       to="/contact"
                       onClick={onClose}
-                      className="font-sans text-xs text-white/60 hover:text-white underline"
+                      className="text-center font-sans text-xs text-white/60 hover:text-white underline sm:text-left"
                     >
                       Full Contact & Bureaus →
                     </Link>
-                    <div className="flex gap-2">
+                    <div className="flex flex-col-reverse gap-2 sm:flex-row">
                       <button
                         type="button"
                         onClick={onClose}
-                        className="border border-white/20 px-4 py-2 font-sans text-xs font-bold uppercase tracking-wider text-white hover:border-white cursor-pointer"
+                        className="border border-white/20 px-4 py-2.5 sm:py-2 font-sans text-xs font-bold uppercase tracking-wider text-white hover:border-white cursor-pointer"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
                         disabled={submitting || !chargeAdmission || !agreed}
-                        className="border border-neon bg-neon px-6 py-2 font-sans text-xs font-bold uppercase tracking-wider text-black transition-transform hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 cursor-pointer"
+                        className="border border-neon bg-neon px-6 py-2.5 sm:py-2 font-sans text-xs font-bold uppercase tracking-wider text-black transition-transform hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 cursor-pointer"
                       >
                         {submitting ? "Sending…" : "Submit Request"}
                       </button>
@@ -1625,10 +1677,12 @@ export function ScreenRequestButton({
   onClick,
   color,
   film,
+  compact = false,
 }: {
   onClick?: () => void;
   color?: string;
   film?: Film | null;
+  compact?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   // Only hide if the film explicitly disables screen requests (screenRequest === false)
@@ -1658,10 +1712,20 @@ export function ScreenRequestButton({
         type="button"
         onClick={onClick ?? (() => setOpen(true))}
         style={color ? ({ "--screen-accent": color } as CSSProperties) : undefined}
-        className="group inline-flex items-center gap-4 font-mono text-xs uppercase tracking-[0.25em] text-foreground cursor-pointer"
+        className={`group inline-flex items-center font-mono uppercase text-foreground cursor-pointer ${
+          compact
+            ? "gap-2 text-[10px] tracking-[0.12em] sm:gap-3 sm:text-xs sm:tracking-[0.2em] md:gap-4 md:tracking-[0.25em]"
+            : "gap-3 text-[11px] tracking-[0.18em] sm:gap-4 sm:text-xs sm:tracking-[0.25em]"
+        }`}
         title={`Request a screening for ${targetFilm.title}`}
       >
-        <span className="relative flex h-16 w-16 items-center justify-center rounded-full border border-foreground/70 transition-all duration-500 group-hover:scale-110 group-hover:border-[var(--screen-accent,var(--neon))] group-hover:bg-[var(--screen-accent,var(--neon))] group-hover:text-primary-foreground">
+        <span
+          className={`relative flex shrink-0 items-center justify-center rounded-full border border-foreground/70 transition-all duration-500 group-hover:scale-110 group-hover:border-[var(--screen-accent,var(--neon))] group-hover:bg-[var(--screen-accent,var(--neon))] group-hover:text-primary-foreground ${
+            compact
+              ? "h-8 w-8 sm:h-11 sm:w-11 md:h-16 md:w-16"
+              : "h-11 w-11 sm:h-14 sm:w-14 md:h-16 md:w-16"
+          }`}
+        >
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -1669,7 +1733,7 @@ export function ScreenRequestButton({
             strokeWidth="1.75"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="h-5 w-5"
+            className={compact ? "h-3.5 w-3.5 sm:h-4 sm:w-4 md:h-5 md:w-5" : "h-5 w-5"}
           >
             <rect width="18" height="12" x="3" y="4" rx="2" />
             <line x1="2" x2="22" y1="20" y2="20" />

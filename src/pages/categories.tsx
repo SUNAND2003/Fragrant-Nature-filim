@@ -112,7 +112,7 @@ export function CategoriesPage() {
         outline="Categories"
       />
 
-      <div className="mx-auto max-w-[1600px] px-5 pb-24 md:px-10">
+      <div className="mx-auto max-w-[1600px] px-5 pb-16 md:px-10 md:pb-24">
         {signedIn && (
           <Reveal className="mb-8">
             <div className="flex flex-wrap items-center justify-between gap-3 border border-neon/40 bg-neon/10 px-5 py-4">

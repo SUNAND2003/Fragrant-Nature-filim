@@ -33,7 +33,7 @@ export function UpcomingPage() {
   return (
     <>
       <PageTitle eyebrow="Release Slate" title="Coming" outline="Soon" small />
-      <div className="mx-auto max-w-[1600px] space-y-32 px-5 pb-24 md:px-10">
+      <div className="mx-auto max-w-[1600px] space-y-16 px-5 pb-16 md:space-y-32 md:px-10 md:pb-24">
         {list.length === 0 ? (
           <div className="py-20 text-center">
             <p className="font-display text-2xl uppercase tracking-wider text-muted-foreground">
@@ -63,9 +63,9 @@ export function UpcomingPage() {
                 <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
                   {f.genre} — Dir. {f.director}
                 </p>
-                <h2 className="mt-4 font-display text-4xl md:text-5xl">{f.title}</h2>
-                <p className="mt-6 max-w-lg text-lg text-muted-foreground">{f.synopsis}</p>
-                <div className="mt-10 flex flex-wrap items-center gap-8">
+                <h2 className="mt-3 font-display text-3xl sm:mt-4 sm:text-4xl md:text-5xl">{f.title}</h2>
+                <p className="mt-4 max-w-lg text-base text-muted-foreground sm:mt-6 sm:text-lg">{f.synopsis}</p>
+                <div className="mt-6 flex flex-wrap items-center gap-4 sm:mt-10 sm:gap-8">
                   <PlayButton onClick={() => setFilm(f)} label="Teaser" />
                   <ScreenRequestButton film={f} />
                   <Link

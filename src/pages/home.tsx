@@ -52,7 +52,7 @@ function HeroSlideArtwork({
         className={`absolute inset-0 h-full w-full select-none ${
           isPortrait
             ? "object-contain object-center md:object-right md:pr-16 lg:pr-28"
-            : "object-fill"
+            : "object-cover object-center md:object-fill"
         }`}
       />
     </motion.div>
@@ -127,115 +127,117 @@ function HeroCarousel() {
     <section
       ref={sectionRef}
       onClick={handleSectionClick}
-      className="theme-dark relative h-[100svh] overflow-hidden bg-background text-foreground select-none"
+      className="theme-dark bg-black pt-[52px] sm:pt-[64px] md:pt-0 select-none"
       style={{ "--hero-accent": film.accent } as CSSProperties}
     >
-      <AnimatePresence initial={false}>
-        <HeroSlideArtwork
-          key={film.slug}
-          film={film}
-          isDriftAlt={index % 2 !== 0}
-          parallaxY={parallaxY}
-        />
-      </AnimatePresence>
-      <div className="pointer-events-none absolute inset-0 scrim-b opacity-50" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-scrim/60 via-scrim/25 to-transparent" />
-
-      <div className="relative z-10 flex h-full items-center px-5 md:px-10">
-        <AnimatePresence mode="wait">
-          <motion.div
+      <div className="relative aspect-[16/10] min-h-[250px] w-full overflow-hidden bg-background text-foreground sm:aspect-[16/9] sm:min-h-[320px] md:aspect-auto md:min-h-0 md:h-[100svh]">
+        <AnimatePresence initial={false}>
+          <HeroSlideArtwork
             key={film.slug}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.3 } }}
-            className="w-full max-w-[1200px]"
-          >
-            <motion.p
+            film={film}
+            isDriftAlt={index % 2 !== 0}
+            parallaxY={parallaxY}
+          />
+        </AnimatePresence>
+        <div className="pointer-events-none absolute inset-0 scrim-b opacity-60 md:opacity-50" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent md:from-scrim/60 md:via-scrim/25 md:to-transparent" />
+
+        <div className="relative z-10 flex h-full items-end px-4 pb-8 pt-6 sm:px-6 sm:pb-10 md:items-center md:px-10 md:py-0">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={film.slug}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.3 }}
-              className="font-sans text-xs font-bold uppercase tracking-tight text-[color:var(--hero-accent)] transition-colors duration-700 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+              exit={{ opacity: 0, transition: { duration: 0.3 } }}
+              className="w-full max-w-[1200px]"
             >
-              {film.status === "now" ? "Now in theaters" : "Coming soon"} — {film.laurels[0]}
-            </motion.p>
-            <h1 className="mt-4 flex flex-wrap items-end gap-x-[0.18em] gap-y-[0.04em] pb-8 font-display text-[clamp(3rem,11vw,10rem)] uppercase leading-[0.82] text-[color:var(--hero-accent)] transition-colors duration-700 drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
-              {film.title.split(" ").map((w, i) => (
-                <span key={w} className="inline-block overflow-hidden">
-                  <motion.span
-                    className="block"
-                    initial={{ y: "110%" }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.9, delay: 0.1 + i * 0.09, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    {w}
-                  </motion.span>
-                </span>
-              ))}
-            </h1>
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4"
-            >
-              <PlayButton onClick={() => setTrailer(true)} color={film.accent} />
-              <ScreenRequestButton film={film} color={film.accent} />
-              <button
-                type="button"
-                onClick={() => toggleLike(film.slug)}
-                aria-pressed={liked}
-                aria-label={liked ? `Unlike ${film.title}` : `Like ${film.title}`}
-                className={`flex h-14 w-14 items-center justify-center rounded-full border transition-colors ${
-                  liked
-                    ? "border-[var(--hero-accent)] bg-[var(--hero-accent)] text-primary-foreground"
-                    : "border-white/70 text-white hover:border-[var(--hero-accent)] hover:bg-[var(--hero-accent)] hover:text-primary-foreground"
-                }`}
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.3 }}
+                className="line-clamp-1 font-sans text-[9px] sm:text-[11px] md:text-xs font-bold uppercase tracking-tight text-[color:var(--hero-accent)] transition-colors duration-700 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill={liked ? "currentColor" : "none"}
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-5 w-5"
-                  aria-hidden
+                {film.status === "now" ? "Now in theaters" : "Coming soon"} — {film.laurels[0]}
+              </motion.p>
+              <h1 className="mt-1 sm:mt-3 md:mt-4 flex flex-wrap items-end gap-x-[0.18em] gap-y-[0.04em] pb-1 sm:pb-3 md:pb-8 font-display text-[clamp(1.75rem,8vw,3.5rem)] md:text-[clamp(3rem,11vw,10rem)] uppercase leading-[0.88] md:leading-[0.82] text-[color:var(--hero-accent)] transition-colors duration-700 drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+                {film.title.split(" ").map((w, i) => (
+                  <span key={w} className="inline-block overflow-hidden">
+                    <motion.span
+                      className="block"
+                      initial={{ y: "110%" }}
+                      animate={{ y: 0 }}
+                      transition={{ duration: 0.9, delay: 0.1 + i * 0.09, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      {w}
+                    </motion.span>
+                  </span>
+                ))}
+              </h1>
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.45, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-2.5 sm:mt-5 md:mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-5 sm:gap-y-3 md:gap-x-8 md:gap-y-4"
+              >
+                <PlayButton onClick={() => setTrailer(true)} color={film.accent} compact />
+                <ScreenRequestButton film={film} color={film.accent} compact />
+                <button
+                  type="button"
+                  onClick={() => toggleLike(film.slug)}
+                  aria-pressed={liked}
+                  aria-label={liked ? `Unlike ${film.title}` : `Like ${film.title}`}
+                  className={`flex h-8 w-8 sm:h-11 sm:w-11 md:h-14 md:w-14 items-center justify-center rounded-full border transition-colors ${
+                    liked
+                      ? "border-[var(--hero-accent)] bg-[var(--hero-accent)] text-primary-foreground"
+                      : "border-white/70 text-white hover:border-[var(--hero-accent)] hover:bg-[var(--hero-accent)] hover:text-primary-foreground"
+                  }`}
                 >
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-              </button>
-              <span className="font-sans text-xs font-bold uppercase tracking-tight text-white/75">
-                {film.year} · {film.genre}
-              </span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill={liked ? "currentColor" : "none"}
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-3.5 w-3.5 sm:h-4 sm:w-4 md:h-5 md:w-5"
+                    aria-hidden
+                  >
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                  </svg>
+                </button>
+                <span className="w-full sm:w-auto font-sans text-[10px] sm:text-xs font-bold uppercase tracking-tight text-white/80">
+                  {film.year} · {film.genre}
+                </span>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      <div className="absolute inset-x-0 bottom-6 z-20 flex items-center justify-center px-5 pointer-events-none md:bottom-8">
-        <div className="pointer-events-auto flex items-center gap-2.5 bg-black/40 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10 shadow-lg">
-          {slides.map((f, i) => (
-            <button
-              key={f.slug}
-              type="button"
-              onClick={() => goTo(i)}
-              aria-label={`Show ${f.title}`}
-              aria-current={i === index}
-              className={`h-1.5 rounded-full border transition-all duration-300 ${
-                i === index
-                  ? "w-8 border-[var(--hero-accent)] bg-[var(--hero-accent)]"
-                  : "w-2 border-white/60 hover:bg-white/40"
-              }`}
-            />
-          ))}
+          </AnimatePresence>
         </div>
-      </div>
 
-      <div className="absolute inset-x-0 bottom-0 z-10 h-[3px] bg-white/15">
-        <div
-          className="h-full bg-[var(--hero-accent)] transition-colors duration-700"
-          style={{ width: `${progress * 100}%` }}
-        />
+        <div className="absolute inset-x-0 bottom-2 sm:bottom-3.5 z-20 flex items-center justify-center px-5 pointer-events-none md:bottom-8">
+          <div className="pointer-events-auto flex items-center gap-2 sm:gap-2.5 bg-black/45 backdrop-blur-md px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full border border-white/10 shadow-lg">
+            {slides.map((f, i) => (
+              <button
+                key={f.slug}
+                type="button"
+                onClick={() => goTo(i)}
+                aria-label={`Show ${f.title}`}
+                aria-current={i === index}
+                className={`h-1 md:h-1.5 rounded-full border transition-all duration-300 ${
+                  i === index
+                    ? "w-6 sm:w-8 border-[var(--hero-accent)] bg-[var(--hero-accent)]"
+                    : "w-1.5 sm:w-2 border-white/60 hover:bg-white/40"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="absolute inset-x-0 bottom-0 z-10 h-[2px] md:h-[3px] bg-white/15">
+          <div
+            className="h-full bg-[var(--hero-accent)] transition-colors duration-700"
+            style={{ width: `${progress * 100}%` }}
+          />
+        </div>
       </div>
 
       <TrailerModal film={film} open={trailer} onClose={() => setTrailer(false)} />
@@ -263,7 +265,7 @@ function WatchNow() {
 
   return (
     <section className="border-b border-border">
-      <div className="mx-auto mb-8 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-24 md:px-10">
+      <div className="mx-auto mb-6 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-14 md:mb-8 md:px-10 md:pt-24">
         <Reveal className="flex items-end gap-4 md:gap-6">
           <h2 className="font-display text-4xl leading-none md:text-5xl">
             Watch
@@ -303,14 +305,14 @@ function WatchNow() {
 
       <div
         ref={rowRef}
-        className="no-scrollbar flex snap-x gap-4 overflow-x-auto scroll-pl-5 px-5 pb-24 md:scroll-pl-10 md:px-10"
+        className="no-scrollbar flex snap-x gap-4 overflow-x-auto scroll-pl-5 px-5 pb-14 md:scroll-pl-10 md:px-10 md:pb-24"
       >
         {films.map((f, i) => {
           const liked = likes.includes(f.slug);
           return (
             <div
               key={f.slug}
-              className="group w-[264px] shrink-0 snap-start sm:w-[300px] md:w-[340px]"
+              className="group w-[76vw] shrink-0 snap-start sm:w-[300px] md:w-[340px]"
             >
               <div className="relative aspect-video overflow-hidden rounded-2xl bg-neutral-950 flex items-center justify-center">
                 <SmartRailImage
@@ -319,7 +321,7 @@ function WatchNow() {
                   loading={i < 4 ? "eager" : "lazy"}
                   fit="fill"
                 />
-                <div className="pointer-events-none absolute inset-0 scrim-b opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100" />
+                <div className="pointer-events-none absolute inset-0 scrim-b opacity-60 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100" />
                 {f.status === "upcoming" && (
                   <span className="absolute left-3 top-3 rounded-full border border-white/50 bg-black/45 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white backdrop-blur">
                     Coming soon
@@ -330,7 +332,7 @@ function WatchNow() {
                   aria-label={`View ${f.title}`}
                   className="absolute inset-0 rounded-2xl"
                 />
-                <div className="pointer-events-none absolute bottom-3 left-3 flex gap-2 text-white opacity-0 transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+                <div className="pointer-events-auto absolute bottom-3 left-3 flex gap-2 text-white opacity-100 transition-opacity duration-300 md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100">
                   <button
                     type="button"
                     onClick={() => toggle(f.slug)}
@@ -432,7 +434,7 @@ function AwardWinners() {
 
   return (
     <section className="border-b border-border">
-      <div className="mx-auto mb-6 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-20 md:px-10">
+      <div className="mx-auto mb-6 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-14 md:px-10 md:pt-20">
         <div className="flex items-end gap-4 md:gap-6">
           <h2 className="font-display text-4xl uppercase leading-none md:text-5xl lg:text-6xl">
             Award
@@ -473,14 +475,14 @@ function AwardWinners() {
 
       <div
         ref={rowRef}
-        className="no-scrollbar flex snap-x gap-5 overflow-x-auto scroll-pl-5 px-5 pb-20 md:scroll-pl-10 md:px-10"
+        className="no-scrollbar flex snap-x gap-4 sm:gap-5 overflow-x-auto scroll-pl-5 px-5 pb-14 md:scroll-pl-10 md:px-10 md:pb-20"
       >
         {awardFilms.map(({ award, film: f }, index) => {
           const liked = likes.includes(f.slug);
           return (
             <div
               key={`${f.slug}-${award.id ?? index}`}
-              className="group w-[75vw] shrink-0 snap-start sm:w-[320px] md:w-[350px] lg:w-[380px]"
+              className="group w-[76vw] shrink-0 snap-start sm:w-[320px] md:w-[350px] lg:w-[380px]"
             >
               <div className="relative aspect-video overflow-hidden rounded-2xl bg-neutral-950 flex items-center justify-center">
                 <SmartRailImage
@@ -489,13 +491,13 @@ function AwardWinners() {
                   loading="lazy"
                   fit="fill"
                 />
-                <div className="pointer-events-none absolute inset-0 scrim-b opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100" />
+                <div className="pointer-events-none absolute inset-0 scrim-b opacity-60 transition-opacity duration-300 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100" />
                 <Link
                   to={`/films/${f.slug}`}
                   aria-label={`View ${f.title}`}
                   className="absolute inset-0 rounded-2xl"
                 />
-                <div className="pointer-events-none absolute bottom-3.5 left-3.5 flex gap-2 text-white opacity-0 transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100">
+                <div className="pointer-events-auto absolute bottom-3.5 left-3.5 flex gap-2 text-white opacity-100 transition-opacity duration-300 md:pointer-events-none md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:opacity-100 md:group-focus-within:pointer-events-auto md:group-focus-within:opacity-100">
                   <button
                     type="button"
                     onClick={() => toggleLike(f.slug)}
@@ -597,10 +599,10 @@ export function HomePage() {
       <HeroCarousel />
 
       <section>
-        <div className="mx-auto max-w-[1600px] px-5 py-24 md:px-10">
-          <div className="mb-12 flex items-end justify-between">
+        <div className="mx-auto max-w-[1600px] px-5 py-14 md:px-10 md:py-24">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-12">
             <Reveal>
-              <h2 className="font-display text-5xl md:text-7xl">
+              <h2 className="font-display text-4xl sm:text-5xl md:text-7xl">
                 Now
                 <br />
                 <span className="text-neon-ink">Showing</span>
@@ -613,25 +615,25 @@ export function HomePage() {
               All movies →
             </Link>
           </div>
-          <div className="grid gap-5 md:grid-cols-12">
+          <div className="grid grid-cols-12 gap-2.5 sm:gap-4 md:gap-5">
             {f1 && (
-              <div className="md:col-span-7">
-                <FilmCard film={f1} index={0} tall aspect="aspect-[4/3]" />
+              <div className="col-span-7">
+                <FilmCard film={f1} index={0} tall aspect="aspect-[4/3]" compactMobile />
               </div>
             )}
             {(f2 || f3) && (
-              <div className="grid gap-5 md:col-span-5">
-                {f2 && <FilmCard film={f2} index={1} aspect="aspect-[2/1]" />}
-                {f3 && <FilmCard film={f3} index={2} aspect="aspect-[2/1]" />}
+              <div className="grid col-span-5 gap-2.5 sm:gap-4 md:gap-5">
+                {f2 && <FilmCard film={f2} index={1} aspect="aspect-[2/1]" compactMobile />}
+                {f3 && <FilmCard film={f3} index={2} aspect="aspect-[2/1]" compactMobile />}
               </div>
             )}
           </div>
         </div>
       </section>
 
-      <section className="theme-dark border-y border-border bg-background py-24 text-foreground">
+      <section className="theme-dark border-y border-border bg-background py-14 text-foreground md:py-24">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-          <p className="mb-8 font-sans text-xs font-bold uppercase tracking-tight text-accent">
+          <p className="mb-6 font-sans text-xs font-bold uppercase tracking-tight text-accent md:mb-8">
             Coming soon
           </p>
           <div className="grid items-center gap-10 md:grid-cols-2">
@@ -641,10 +643,10 @@ export function HomePage() {
                   key={f.slug}
                   to={`/films/${f.slug}`}
                   onMouseEnter={() => setActive(i)}
-                  className="group flex items-baseline justify-between border-b border-border py-6"
+                  className="group flex flex-col gap-1.5 border-b border-border py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 md:py-6"
                 >
                   <span
-                    className={`font-display text-4xl transition-all duration-500 md:text-6xl ${active === i ? "translate-x-4 text-neon-ink" : "text-outline"}`}
+                    className={`font-display text-3xl transition-all duration-500 sm:text-4xl md:text-6xl ${active === i ? "sm:translate-x-4 text-neon-ink" : "text-outline"}`}
                   >
                     {f.title}
                   </span>
@@ -682,21 +684,21 @@ export function HomePage() {
       <WatchNow />
 
       <section>
-        <div className="mx-auto max-w-[1600px] px-5 py-24 md:px-10">
+        <div className="mx-auto max-w-[1600px] px-5 py-14 md:px-10 md:py-24">
           <Reveal>
             <p className="max-w-5xl font-display text-3xl md:text-6xl">
               We make movies that <span className="text-accent">refuse</span> to be ignored.
             </p>
           </Reveal>
-          <div className="mt-16 grid gap-px bg-border md:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-px bg-border md:mt-16 md:grid-cols-4">
             {[
               ["42", "Movies released"],
               ["118", "Festival awards"],
               ["9", "Oscar noms"],
               ["∞", "Midnight screenings"],
             ].map(([n, l], i) => (
-              <Reveal key={l} delay={i * 0.08} className="bg-background p-8">
-                <p className="font-display text-6xl text-neon-ink">{n}</p>
+              <Reveal key={l} delay={i * 0.08} className="bg-background p-5 sm:p-8">
+                <p className="font-display text-4xl text-neon-ink sm:text-5xl md:text-6xl">{n}</p>
                 <p className="mt-2 font-sans text-xs font-bold uppercase tracking-tight text-muted-foreground">
                   {l}
                 </p>
@@ -708,9 +710,9 @@ export function HomePage() {
 
       <AwardWinners />
 
-      <section className="mx-auto max-w-[1600px] px-5 py-24 md:px-10">
-        <div className="mb-10 flex items-end justify-between">
-          <h2 className="font-display text-5xl">Dispatch</h2>
+      <section className="mx-auto max-w-[1600px] px-5 py-14 md:px-10 md:py-24">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
+          <h2 className="font-display text-4xl md:text-5xl">Dispatch</h2>
           <Link
             to="/news"
             className="font-sans text-xs font-bold uppercase tracking-tight hover:underline hover:text-neon-ink"

@@ -130,19 +130,19 @@ export function ContactPage() {
       <PageTitle eyebrow="Bureaus & Direct Lines" title="Get In" outline="Touch" small />
 
       {/* Atmospheric Cinematic Banner */}
-      <section className="mx-auto max-w-[1600px] px-5 pb-16 md:px-10">
-        <div className="relative aspect-[21/7] min-h-[220px] w-full overflow-hidden rounded-2xl bg-black md:aspect-[21/6]">
+      <section className="mx-auto max-w-[1600px] px-5 pb-10 sm:pb-14 md:px-10 md:pb-16">
+        <div className="relative aspect-[16/9] min-h-[210px] w-full overflow-hidden rounded-2xl bg-black sm:aspect-[21/8] md:aspect-[21/6]">
           <img
             src={contactStudioImage}
             alt="Fragrant Nature Film Creations private screening lounge"
             className="kenburns h-full w-full object-cover object-center"
           />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-background/85 via-background/35 to-transparent" />
-          <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-12">
-            <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
+          <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-6 md:p-12">
+            <p className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-tight text-neon-ink">
               Global Communications
             </p>
-            <p className="mt-2 max-w-2xl font-display text-2xl text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] md:text-4xl">
+            <p className="mt-1.5 sm:mt-2 max-w-2xl font-display text-xl text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] sm:text-2xl md:text-4xl">
               We welcome dialogue with bold storytellers, theatrical partners, and press worldwide.
             </p>
           </div>
@@ -150,12 +150,12 @@ export function ContactPage() {
       </section>
 
       {/* Main Grid: Form on Left, Direct Contact / Bureaus on Right */}
-      <section className="mx-auto max-w-[1600px] px-5 pb-24 md:px-10">
-        <div className="grid gap-16 lg:grid-cols-12">
+      <section className="mx-auto max-w-[1600px] px-5 pb-16 md:px-10 md:pb-24">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Interactive Contact Form (7 cols) */}
           <div className="lg:col-span-7">
             <Reveal>
-              <div className="rounded-3xl border border-border bg-card/60 p-6 backdrop-blur-sm sm:p-10 md:p-12">
+              <div className="rounded-3xl border border-border bg-card/60 p-5 backdrop-blur-sm sm:p-10 md:p-12">
                 <div className="mb-8">
                   <span className="inline-flex items-center gap-2 rounded-full border border-neon/30 bg-neon/10 px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-tight text-neon-ink">
                     <Sparkles className="h-3 w-3" /> Transmit Dispatch
@@ -181,7 +181,7 @@ export function ContactPage() {
                           type="button"
                           onClick={() => setCategory(cat.id)}
                           aria-pressed={selected}
-                          className={`rounded-full border px-4 py-2 font-sans text-xs font-bold uppercase tracking-tight transition-all duration-200 ${selected
+                          className={`rounded-full border px-3.5 py-1.5 sm:px-4 sm:py-2 font-sans text-xs font-bold uppercase tracking-tight transition-all duration-200 ${selected
                             ? "border-neon bg-neon text-primary-foreground shadow-sm"
                             : "border-border bg-background/50 text-foreground/80 hover:border-foreground hover:text-foreground"
                             }`}
@@ -266,7 +266,7 @@ export function ContactPage() {
                             value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="e.g. Maya Lin"
-                            className="w-full rounded-xl border border-border bg-background px-4 py-3.5 font-sans text-sm text-foreground placeholder:text-muted-foreground focus:border-neon focus:outline-none focus:ring-1 focus:ring-neon"
+                            className="w-full rounded-xl border border-border bg-background px-4 py-3 sm:py-3.5 font-sans text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus:border-neon focus:outline-none focus:ring-1 focus:ring-neon"
                           />
                         </div>
 
@@ -284,7 +284,7 @@ export function ContactPage() {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="e.g. maya@cinema.com"
-                            className="w-full rounded-xl border border-border bg-background px-4 py-3.5 font-sans text-sm text-foreground placeholder:text-muted-foreground focus:border-neon focus:outline-none focus:ring-1 focus:ring-neon"
+                            className="w-full rounded-xl border border-border bg-background px-4 py-3 sm:py-3.5 font-sans text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus:border-neon focus:outline-none focus:ring-1 focus:ring-neon"
                           />
                         </div>
                       </div>
@@ -305,7 +305,7 @@ export function ContactPage() {
                           value={company}
                           onChange={(e) => setCompany(e.target.value)}
                           placeholder="e.g. Midnight Horizon Pictures"
-                          className="w-full rounded-xl border border-border bg-background px-4 py-3.5 font-sans text-sm text-foreground placeholder:text-muted-foreground focus:border-neon focus:outline-none focus:ring-1 focus:ring-neon"
+                          className="w-full rounded-xl border border-border bg-background px-4 py-3 sm:py-3.5 font-sans text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus:border-neon focus:outline-none focus:ring-1 focus:ring-neon"
                         />
                       </div>
 
@@ -323,7 +323,7 @@ export function ContactPage() {
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
                           placeholder="Briefly state your inquiry, project title, or screening request..."
-                          className="w-full resize-y rounded-xl border border-border bg-background px-4 py-3.5 font-sans text-sm text-foreground placeholder:text-muted-foreground focus:border-neon focus:outline-none focus:ring-1 focus:ring-neon"
+                          className="w-full resize-y rounded-xl border border-border bg-background px-4 py-3 sm:py-3.5 font-sans text-base sm:text-sm text-foreground placeholder:text-muted-foreground focus:border-neon focus:outline-none focus:ring-1 focus:ring-neon"
                         />
                       </div>
 
@@ -370,7 +370,7 @@ export function ContactPage() {
                       </p>
                       <a
                         href={`mailto:${cat.email}`}
-                        className="mt-1 flex items-center gap-2 font-mono text-xs text-neon-ink hover:underline"
+                        className="mt-1 flex items-center gap-2 font-mono text-xs text-neon-ink hover:underline break-all"
                       >
                         <Mail className="h-3.5 w-3.5 shrink-0" />
                         <span>{cat.email}</span>
@@ -412,9 +412,9 @@ export function ContactPage() {
       </section>
 
       {/* Global Studio Bureaus Section */}
-      <section className="theme-dark border-t border-border bg-background py-24 text-foreground">
+      <section className="theme-dark border-t border-border bg-background py-14 text-foreground md:py-24">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-          <div className="mb-14">
+          <div className="mb-10 md:mb-14">
             <p className="font-sans text-xs font-bold uppercase tracking-tight text-accent">
               Physical Stages & Bureaus
             </p>
@@ -473,8 +473,8 @@ export function ContactPage() {
       </section>
 
       {/* Guidelines & Policies Accordion / Cards */}
-      <section className="mx-auto max-w-[1600px] px-5 py-24 md:px-10">
-        <div className="mb-12">
+      <section className="mx-auto max-w-[1600px] px-5 py-14 md:px-10 md:py-24">
+        <div className="mb-8 md:mb-12">
           <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
             Policy & Best Practices
           </p>

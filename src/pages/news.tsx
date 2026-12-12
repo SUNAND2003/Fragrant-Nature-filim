@@ -31,12 +31,12 @@ export function NewsPage() {
   return (
     <>
       <PageTitle eyebrow="Dispatch" title="News" />
-      <div className="mx-auto max-w-[1600px] px-5 pb-24 md:px-10">
+      <div className="mx-auto max-w-[1600px] px-5 pb-16 md:px-10 md:pb-24">
         <Reveal>
           <Link
             to={`/news/${lead.id}`}
             id={`news-${lead.id}`}
-            className={`group grid scroll-mt-28 gap-8 border-y border-border py-10 transition-all duration-700 md:grid-cols-2 hover:bg-black/[0.015] dark:hover:bg-white/[0.015] cursor-pointer ${
+            className={`group grid scroll-mt-28 gap-6 border-y border-border py-7 md:py-10 md:gap-8 transition-all duration-700 md:grid-cols-2 hover:bg-black/[0.015] dark:hover:bg-white/[0.015] cursor-pointer ${
               hash === `#news-${lead.id}`
                 ? "rounded-2xl bg-neon-ink/5 p-4 ring-1 ring-neon-ink/50"
                 : ""
@@ -54,10 +54,10 @@ export function NewsPage() {
               <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
                 {lead.tag} — {lead.date}
               </p>
-              <h2 className="mt-4 font-display text-4xl transition-colors duration-300 group-hover:text-neon-ink md:text-6xl">
+              <h2 className="mt-3 sm:mt-4 font-display text-3xl sm:text-4xl transition-colors duration-300 group-hover:text-neon-ink md:text-6xl">
                 {lead.title}
               </h2>
-              <p className="mt-6 text-lg text-muted-foreground">{lead.excerpt}</p>
+              <p className="mt-4 sm:mt-6 text-base sm:text-lg text-muted-foreground">{lead.excerpt}</p>
               <span className="mt-6 inline-flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-tight text-foreground transition-colors group-hover:text-neon-ink">
                 Read story →
               </span>
@@ -81,7 +81,7 @@ export function NewsPage() {
               <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink md:col-span-2">
                 {n.tag}
               </p>
-              <h3 className="text-2xl font-bold uppercase tracking-tight transition-transform duration-500 group-hover:translate-x-4 group-hover:text-neon-ink md:col-span-6 md:text-3xl">
+              <h3 className="text-xl sm:text-2xl font-bold uppercase tracking-tight transition-transform duration-500 md:group-hover:translate-x-4 group-hover:text-neon-ink md:col-span-6 md:text-3xl">
                 {n.title}
               </h3>
               <div className="hidden md:col-span-2 md:block md:justify-self-end">

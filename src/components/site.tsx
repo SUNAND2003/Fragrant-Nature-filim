@@ -509,8 +509,8 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Col 2: Slate Navigation (lg:col-span-3) */}
-          <div className="lg:col-span-3">
+          {/* Col 2: Slate Navigation (lg:col-span-2) */}
+          <div className="min-w-0 lg:col-span-2">
             <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-neon-ink">
               Cinema Slate
             </p>
@@ -596,8 +596,8 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Col 3: Direct Department Contacts (lg:col-span-2) */}
-          <div className="space-y-4 lg:col-span-2">
+          {/* Col 3: Direct Department Contacts (lg:col-span-3) */}
+          <div className="min-w-0 space-y-4 lg:col-span-3">
             <div>
               <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-neon-ink">
                 Direct Lines
@@ -614,7 +614,7 @@ export function SiteFooter() {
                 </p>
                 <a
                   href={`mailto:${settings.email || "hello@fragrantnaturefilms.com"}`}
-                  className="mt-0.5 block font-mono text-[11px] transition-colors hover:text-neon-ink"
+                  className="mt-0.5 block break-all font-mono text-[11px] transition-colors hover:text-neon-ink"
                 >
                   {settings.email || "hello@fragrantnaturefilms.com"}
                 </a>
@@ -626,7 +626,7 @@ export function SiteFooter() {
                 </p>
                 <a
                   href="mailto:press@fragrantnaturefilms.com"
-                  className="mt-0.5 block font-mono text-[11px] transition-colors hover:text-neon-ink"
+                  className="mt-0.5 block break-all font-mono text-[11px] transition-colors hover:text-neon-ink"
                 >
                   press@fragrantnaturefilms.com
                 </a>
@@ -638,7 +638,7 @@ export function SiteFooter() {
                 </p>
                 <a
                   href="mailto:distribution@fragrantnaturefilms.com"
-                  className="mt-0.5 block font-mono text-[11px] transition-colors hover:text-neon-ink"
+                  className="mt-0.5 block break-all font-mono text-[11px] transition-colors hover:text-neon-ink"
                 >
                   distribution@fragrantnaturefilms.com
                 </a>
@@ -659,7 +659,7 @@ export function SiteFooter() {
           </div>
 
           {/* Col 4: Newsletter / The Dispatch (lg:col-span-3) */}
-          <div className="space-y-4 lg:col-span-3">
+          <div className="min-w-0 space-y-4 lg:col-span-3">
             <div>
               <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-neon-ink">
                 Screening Wire

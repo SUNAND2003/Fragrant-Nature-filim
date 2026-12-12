@@ -402,7 +402,7 @@ function DynamicTile({
       onClick={onClick}
       aria-label={`Open ${filmTitle} photo ${frame.no}`}
       style={style}
-      className={`group relative flex w-full items-center justify-center overflow-hidden rounded-2xl bg-neutral-950 ${className}`}
+      className={`group relative flex w-full items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl bg-neutral-950 ${className}`}
     >
       {!loaded && (
         <div className="absolute inset-0 bg-neutral-900/60 animate-pulse pointer-events-none" />
@@ -429,17 +429,21 @@ function FilmInfoFillerCard({
   film,
   flexWeight,
   colSpanClass = "",
+  compactMobile = false,
 }: {
   film: ShotFilm;
   flexWeight: number;
   colSpanClass?: string;
+  compactMobile?: boolean;
 }) {
   const castPreview = film.cast && film.cast.length > 0 ? film.cast.slice(0, 3).join(" · ") : null;
 
   return (
     <div
       style={{ flex: `${flexWeight} 1 0%` }}
-      className={`relative flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800/80 bg-neutral-950 p-5 sm:p-6 text-white shadow-sm md:p-8 ${colSpanClass}`}
+      className={`relative flex min-w-0 flex-col justify-between overflow-hidden rounded-xl sm:rounded-2xl border border-neutral-800/80 bg-neutral-950 text-white shadow-sm ${
+        compactMobile ? "p-3 sm:p-6 md:p-8" : "p-5 sm:p-6 md:p-8"
+      } ${colSpanClass}`}
     >
       <div
         aria-hidden
@@ -447,52 +451,83 @@ function FilmInfoFillerCard({
         style={{ backgroundColor: film.accent || "#84cc16" }}
       />
 
-      <div className="relative z-10 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-neon-ink">
+      <div className={compactMobile ? "relative z-10 space-y-1.5 sm:space-y-3" : "relative z-10 space-y-3"}>
+        <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+          <span className={compactMobile ? "font-sans text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-neon-ink" : "font-sans text-[11px] font-bold uppercase tracking-wider text-neon-ink"}>
             {film.genre} · {film.year}
           </span>
           {film.runtime && (
-            <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-neutral-300">
+            <span className={compactMobile ? "rounded-full border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[9px] sm:text-[10px] font-semibold text-neutral-300" : "rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-neutral-300"}>
               {film.runtime}
             </span>
           )}
         </div>
 
-        <p className="font-display text-2xl uppercase leading-tight text-white lg:text-3xl">
+        <p className={compactMobile ? "font-display text-sm uppercase leading-tight text-white line-clamp-2 sm:line-clamp-none sm:text-2xl lg:text-3xl" : "font-display text-2xl uppercase leading-tight text-white lg:text-3xl"}>
           {film.tagline ? `“${film.tagline}”` : `About ${film.title}`}
         </p>
 
-        <p className="font-sans text-xs leading-relaxed text-neutral-300 line-clamp-4 md:text-sm">
+        <p className={compactMobile ? "font-sans text-[10px] leading-snug text-neutral-300 line-clamp-2 sm:line-clamp-4 sm:text-xs md:text-sm" : "font-sans text-xs leading-relaxed text-neutral-300 line-clamp-4 md:text-sm"}>
           {film.synopsis ||
             `Explore production stills, full cast & crew credits, and screening availability for ${film.title}.`}
         </p>
       </div>
 
-      <div className="relative z-10 mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-white/10 pt-4">
+      <div className={compactMobile ? "relative z-10 mt-2.5 flex flex-wrap items-end justify-between gap-2 border-t border-white/10 pt-2 sm:mt-5 sm:gap-4 sm:pt-4" : "relative z-10 mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-white/10 pt-4"}>
         <div className="min-w-0 space-y-0.5">
           {film.director && (
-            <p className="truncate font-sans text-xs font-semibold text-neutral-200">
+            <p className={compactMobile ? "truncate font-sans text-[10px] font-semibold text-neutral-200 sm:text-xs" : "truncate font-sans text-xs font-semibold text-neutral-200"}>
               Dir. {film.director}
             </p>
           )}
           {castPreview && (
-            <p className="truncate font-sans text-[11px] text-neutral-400">{castPreview}</p>
+            <p className={compactMobile ? "hidden truncate font-sans text-[11px] text-neutral-400 sm:block" : "truncate font-sans text-[11px] text-neutral-400"}>{castPreview}</p>
           )}
           {!film.director && film.release && (
-            <p className="truncate font-sans text-xs text-neutral-400">{film.release}</p>
+            <p className={compactMobile ? "truncate font-sans text-[10px] text-neutral-400 sm:text-xs" : "truncate font-sans text-xs text-neutral-400"}>{film.release}</p>
           )}
         </div>
 
         <Link
           to={`/films/${film.slug}`}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-neon-ink px-4 py-2 font-sans text-xs font-bold uppercase tracking-wider text-black transition-opacity hover:opacity-90"
+          className={compactMobile ? "inline-flex shrink-0 items-center gap-1 rounded-full bg-neon-ink px-2.5 py-1 font-sans text-[10px] font-bold uppercase tracking-wider text-black transition-opacity hover:opacity-90 sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs" : "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-neon-ink px-4 py-2 font-sans text-xs font-bold uppercase tracking-wider text-black transition-opacity hover:opacity-90"}
         >
           View Film →
         </Link>
       </div>
     </div>
   );
+}
+
+function useIsMobileGrid() {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth < 640 : false,
+  );
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return isMobile;
+}
+
+function buildMobilePairRows(
+  frames: Frame[],
+  measured: Record<string, RatioDims>,
+): { items: ClassifiedFrame[]; sum: number }[] {
+  const rows: { items: ClassifiedFrame[]; sum: number }[] = [];
+  for (let i = 0; i < frames.length; i += 2) {
+    const slice = frames.slice(i, i + 2).map((frame) => ({
+      frame,
+      ratio: getFrameRatio(frame, measured),
+    }));
+    const sum = slice.reduce((acc, item) => acc + item.ratio, 0);
+    rows.push({ items: slice, sum });
+  }
+  return rows;
 }
 
 function JustifiedRowsView({
@@ -508,23 +543,25 @@ function JustifiedRowsView({
   onMeasure: (src: string, w: number, h: number) => void;
   onOpen: (index: number) => void;
 }) {
-  const rows = useMemo(() => buildJustifiedRows(frames, measured), [frames, measured]);
+  const isMobile = useIsMobileGrid();
+  const rows = useMemo(
+    () => (isMobile ? buildMobilePairRows(frames, measured) : buildJustifiedRows(frames, measured)),
+    [isMobile, frames, measured],
+  );
 
   return (
-    <div className="space-y-4 md:space-y-5">
+    <div className="space-y-2.5 sm:space-y-4 md:space-y-5">
       {rows.map((row, rowIdx) => {
-        const isTrailingPartial = rowIdx === rows.length - 1 && row.sum < 2.6;
+        const isTrailingPartial =
+          rowIdx === rows.length - 1 && (isMobile ? row.items.length === 1 : row.sum < 2.6);
 
         if (isTrailingPartial) {
-          const remainingFlex = Math.max(1.25, 3.8 - row.sum);
-          const mobileCols = row.items.length >= 2 ? "grid-cols-2" : "grid-cols-1";
-          const cardSpan = row.items.length >= 2 ? "col-span-2" : "col-span-1";
+          const remainingFlex = isMobile
+            ? Math.max(1.2, 2.6 - row.sum)
+            : Math.max(1.25, 3.8 - row.sum);
 
           return (
-            <div
-              key={rowIdx}
-              className={`grid ${mobileCols} gap-4 sm:flex sm:items-stretch md:gap-5`}
-            >
+            <div key={rowIdx} className="flex items-stretch gap-2.5 sm:gap-4 md:gap-5">
               {row.items.map((item) => (
                 <DynamicTile
                   key={item.frame.no}
@@ -543,14 +580,14 @@ function JustifiedRowsView({
               <FilmInfoFillerCard
                 film={film}
                 flexWeight={remainingFlex}
-                colSpanClass={cardSpan}
+                compactMobile={isMobile}
               />
             </div>
           );
         }
 
         return (
-          <div key={rowIdx} className="grid grid-cols-1 gap-4 sm:flex sm:items-stretch md:gap-5">
+          <div key={rowIdx} className="flex items-stretch gap-2.5 sm:gap-4 md:gap-5">
             {row.items.map((item) => (
               <DynamicTile
                 key={item.frame.no}

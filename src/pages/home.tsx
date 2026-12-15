@@ -142,7 +142,7 @@ function HeroCarousel() {
         <div className="pointer-events-none absolute inset-0 scrim-b opacity-60 md:opacity-50" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent md:from-scrim/60 md:via-scrim/25 md:to-transparent" />
 
-        <div className="relative z-10 flex h-full items-end px-4 pb-8 pt-6 sm:px-6 sm:pb-10 md:items-center md:px-10 md:py-0">
+        <div className="relative z-10 flex h-full items-end px-4 pb-8 pt-6 sm:px-6 sm:pb-10 md:items-end md:px-10 md:pb-24 md:pt-28">
           <AnimatePresence mode="wait">
             <motion.div
               key={film.slug}

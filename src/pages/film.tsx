@@ -77,8 +77,8 @@ export function FilmPage() {
       <section className="theme-dark bg-black pt-[52px] sm:pt-[56px] md:pt-0">
         <div className="relative aspect-[16/10] min-h-[240px] w-full overflow-hidden bg-background text-foreground sm:aspect-[16/9] sm:min-h-[320px] md:aspect-auto md:min-h-0 md:h-[100svh]">
           <FilmHeroArtwork film={film} />
-          <div className="pointer-events-none absolute inset-0 scrim-b opacity-60 md:opacity-50" />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent md:from-scrim/60 md:via-scrim/25 md:to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[55%] bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-black/75 via-black/35 to-transparent md:from-scrim/60 md:via-scrim/25 md:to-transparent" />
           <div className="relative z-10 flex h-full flex-col justify-end px-4 pb-5 pt-4 sm:px-6 sm:pb-8 md:px-10 md:pb-14">
             <p className="font-sans text-[10px] sm:text-xs font-bold uppercase tracking-tight text-neon-ink drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
               {film.genre} · {film.year} · {film.runtime} · {film.rating}

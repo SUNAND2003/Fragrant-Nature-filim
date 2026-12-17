@@ -183,7 +183,7 @@ export function NewsArticlePage() {
       </article>
 
       {/* More Dispatches Section */}
-      <section className="mx-auto max-w-[1200px] border-t border-border px-5 py-14 md:px-10 md:py-20">
+      <section className="mx-auto max-w-[1200px] border-t border-border px-5 py-8 sm:py-12 md:px-10 md:py-20">
         <h2 className="font-display text-3xl sm:text-4xl uppercase md:text-5xl">
           More <span className="text-outline">Dispatches</span>
         </h2>

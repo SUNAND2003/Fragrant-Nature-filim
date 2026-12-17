@@ -265,7 +265,7 @@ function WatchNow() {
 
   return (
     <section className="border-b border-border">
-      <div className="mx-auto mb-6 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-14 md:mb-8 md:px-10 md:pt-24">
+      <div className="mx-auto mb-4 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-6 sm:mb-6 sm:pt-12 md:mb-8 md:px-10 md:pt-24">
         <Reveal className="flex items-end gap-4 md:gap-6">
           <h2 className="font-display text-4xl leading-none md:text-5xl">
             Watch
@@ -305,7 +305,7 @@ function WatchNow() {
 
       <div
         ref={rowRef}
-        className="no-scrollbar flex snap-x gap-4 overflow-x-auto scroll-pl-5 px-5 pb-14 md:scroll-pl-10 md:px-10 md:pb-24"
+        className="no-scrollbar flex snap-x gap-4 overflow-x-auto scroll-pl-5 px-5 pb-6 sm:pb-12 md:scroll-pl-10 md:px-10 md:pb-24"
       >
         {films.map((f, i) => {
           const liked = likes.includes(f.slug);
@@ -434,7 +434,7 @@ function AwardWinners() {
 
   return (
     <section className="border-b border-border">
-      <div className="mx-auto mb-6 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-14 md:px-10 md:pt-20">
+      <div className="mx-auto mb-4 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-6 sm:mb-6 sm:pt-12 md:px-10 md:pt-20">
         <div className="flex items-end gap-4 md:gap-6">
           <h2 className="font-display text-4xl uppercase leading-none md:text-5xl lg:text-6xl">
             Award
@@ -475,7 +475,7 @@ function AwardWinners() {
 
       <div
         ref={rowRef}
-        className="no-scrollbar flex snap-x gap-4 sm:gap-5 overflow-x-auto scroll-pl-5 px-5 pb-14 md:scroll-pl-10 md:px-10 md:pb-20"
+        className="no-scrollbar flex snap-x gap-4 sm:gap-5 overflow-x-auto scroll-pl-5 px-5 pb-6 sm:pb-12 md:scroll-pl-10 md:px-10 md:pb-20"
       >
         {awardFilms.map(({ award, film: f }, index) => {
           const liked = likes.includes(f.slug);
@@ -599,8 +599,8 @@ export function HomePage() {
       <HeroCarousel />
 
       <section>
-        <div className="mx-auto max-w-[1600px] px-5 py-14 md:px-10 md:py-24">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-12">
+        <div className="mx-auto max-w-[1600px] px-5 py-6 sm:py-12 md:px-10 md:py-24">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-4 sm:mb-8 md:mb-12">
             <Reveal>
               <h2 className="font-display text-4xl sm:text-5xl md:text-7xl">
                 Now
@@ -631,9 +631,9 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="theme-dark border-y border-border bg-background py-14 text-foreground md:py-24">
+      <section className="theme-dark border-y border-border bg-background py-6 text-foreground sm:py-12 md:py-24">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-          <p className="mb-6 font-sans text-xs font-bold uppercase tracking-tight text-accent md:mb-8">
+          <p className="mb-3 font-sans text-xs font-bold uppercase tracking-tight text-accent sm:mb-6 md:mb-8">
             Coming soon
           </p>
           <div className="grid grid-cols-12 items-center gap-4 sm:gap-6 md:grid-cols-2 md:gap-10">
@@ -648,11 +648,11 @@ export function HomePage() {
                   className="group flex flex-col gap-1 border-b border-border py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:py-4 md:py-6"
                 >
                   <span
-                    className={`font-display text-xl transition-all duration-500 sm:text-4xl md:text-6xl ${active === i ? "translate-x-1.5 sm:translate-x-4 text-neon-ink" : "text-outline"}`}
+                    className={`font-display text-2xl leading-[0.95] tracking-[-0.015em] transition-all duration-500 sm:text-4xl sm:leading-[0.82] sm:tracking-[-0.035em] md:text-6xl ${active === i ? "translate-x-1.5 sm:translate-x-4 text-neon-ink" : "text-white/85 sm:text-outline"}`}
                   >
                     {f.title}
                   </span>
-                  <span className="font-sans text-[9px] sm:text-xs font-bold uppercase tracking-tight text-muted-foreground">
+                  <span className="font-sans text-[10px] leading-snug sm:text-xs font-bold uppercase tracking-tight text-white/60 sm:text-muted-foreground">
                     {f.release}
                   </span>
                 </Link>
@@ -688,20 +688,20 @@ export function HomePage() {
       <WatchNow />
 
       <section>
-        <div className="mx-auto max-w-[1600px] px-5 py-14 md:px-10 md:py-24">
+        <div className="mx-auto max-w-[1600px] px-5 py-6 sm:py-12 md:px-10 md:py-24">
           <Reveal>
             <p className="max-w-5xl font-display text-3xl md:text-6xl">
               We make movies that <span className="text-accent">refuse</span> to be ignored.
             </p>
           </Reveal>
-          <div className="mt-10 grid grid-cols-2 gap-px bg-border md:mt-16 md:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-px bg-border sm:mt-10 md:mt-16 md:grid-cols-4">
             {[
               ["42", "Movies released"],
               ["118", "Festival awards"],
               ["9", "Oscar noms"],
               ["∞", "Midnight screenings"],
             ].map(([n, l], i) => (
-              <Reveal key={l} delay={i * 0.08} className="bg-background p-5 sm:p-8">
+              <Reveal key={l} delay={i * 0.08} className="bg-background p-4 sm:p-8">
                 <p className="font-display text-4xl text-neon-ink sm:text-5xl md:text-6xl">{n}</p>
                 <p className="mt-2 font-sans text-xs font-bold uppercase tracking-tight text-muted-foreground">
                   {l}
@@ -714,8 +714,8 @@ export function HomePage() {
 
       <AwardWinners />
 
-      <section className="mx-auto max-w-[1600px] px-5 py-14 md:px-10 md:py-24">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-10">
+      <section className="mx-auto max-w-[1600px] px-5 py-6 sm:py-12 md:px-10 md:py-24">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-4 sm:mb-8 md:mb-10">
           <h2 className="font-display text-4xl md:text-5xl">Dispatch</h2>
           <Link
             to="/news"

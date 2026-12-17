@@ -127,7 +127,7 @@ export function FilmPage() {
       </section>
       <TrailerModal film={film} open={open} onClose={() => setOpen(false)} />
 
-      <section className="mx-auto grid max-w-[1600px] gap-10 px-5 py-14 md:grid-cols-12 md:gap-16 md:px-10 md:py-24">
+      <section className="mx-auto grid max-w-[1600px] gap-8 px-5 py-8 sm:py-12 md:grid-cols-12 md:gap-16 md:px-10 md:py-24">
         <Reveal className="md:col-span-7">
           <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
             Synopsis
@@ -161,7 +161,7 @@ export function FilmPage() {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-[1600px] px-5 pb-14 md:px-10 md:pb-24">
+      <section className="mx-auto max-w-[1600px] px-5 pb-8 sm:pb-12 md:px-10 md:pb-24">
         <h2 className="mb-6 font-display text-3xl sm:text-4xl md:mb-10 md:text-6xl">
           More <span className="text-outline">to watch</span>
         </h2>

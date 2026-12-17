@@ -31,7 +31,7 @@ export function NewsPage() {
   return (
     <>
       <PageTitle eyebrow="Dispatch" title="News" />
-      <div className="mx-auto max-w-[1600px] px-5 pb-16 md:px-10 md:pb-24">
+      <div className="mx-auto max-w-[1600px] px-5 pb-10 sm:pb-16 md:px-10 md:pb-24">
         <Reveal>
           <Link
             to={`/news/${lead.id}`}

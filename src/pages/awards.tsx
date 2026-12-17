@@ -211,7 +211,7 @@ export function AwardsPage() {
 
       {/* Dark awards band: count-up milestones + a marquee of the festivals */}
       <section className="theme-dark border-y border-border bg-background text-foreground">
-        <div className="mx-auto max-w-[1600px] px-5 pt-12 md:px-10">
+        <div className="mx-auto max-w-[1600px] px-5 pt-8 sm:pt-12 md:px-10">
           <div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-4">
             {stats.map((s, i) => (
               <StatBlock key={s.label} stat={s} index={i} />
@@ -233,7 +233,7 @@ export function AwardsPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1600px] px-5 pb-16 pt-10 md:px-10 md:pb-24 md:pt-14">
+      <div className="mx-auto max-w-[1600px] px-5 pb-10 pt-8 sm:pb-16 sm:pt-10 md:px-10 md:pb-24 md:pt-14">
         {/* Filter pills + live result count */}
         <Reveal className="mb-8 md:mb-10">
           <div className="flex flex-wrap items-center justify-between gap-4">

@@ -185,7 +185,10 @@
 
 @utility text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--foreground);
+  -webkit-text-stroke: 0.75px var(--foreground);
+  @media (min-width: 640px) {
+    -webkit-text-stroke: 1.5px var(--foreground);
+  }
 }
 
 /* Restores the original dark palette (light text/borders, bright neon) on the

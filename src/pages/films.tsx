@@ -152,7 +152,7 @@ export function FilmsPage() {
 
         <motion.div
           layout
-          className="grid grid-cols-2 gap-3.5 pb-16 sm:gap-5 sm:pb-24 md:grid-cols-3 lg:grid-cols-4"
+          className="grid grid-cols-2 gap-3.5 pb-10 sm:gap-5 sm:pb-16 md:grid-cols-3 md:pb-24 lg:grid-cols-4"
         >
           <AnimatePresence mode="popLayout">
             {list.map((f, i) => (

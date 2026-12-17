@@ -130,7 +130,7 @@ export function ContactPage() {
       <PageTitle eyebrow="Bureaus & Direct Lines" title="Get In" outline="Touch" small />
 
       {/* Atmospheric Cinematic Banner */}
-      <section className="mx-auto max-w-[1600px] px-5 pb-10 sm:pb-14 md:px-10 md:pb-16">
+      <section className="mx-auto max-w-[1600px] px-5 pb-6 sm:pb-12 md:px-10 md:pb-16">
         <div className="relative aspect-[16/9] min-h-[210px] w-full overflow-hidden rounded-2xl bg-black sm:aspect-[21/8] md:aspect-[21/6]">
           <img
             src={contactStudioImage}
@@ -150,7 +150,7 @@ export function ContactPage() {
       </section>
 
       {/* Main Grid: Form on Left, Direct Contact / Bureaus on Right */}
-      <section className="mx-auto max-w-[1600px] px-5 pb-16 md:px-10 md:pb-24">
+      <section className="mx-auto max-w-[1600px] px-5 pb-10 sm:pb-14 md:px-10 md:pb-24">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Interactive Contact Form (7 cols) */}
           <div className="lg:col-span-7">
@@ -412,9 +412,9 @@ export function ContactPage() {
       </section>
 
       {/* Global Studio Bureaus Section */}
-      <section className="theme-dark border-t border-border bg-background py-14 text-foreground md:py-24">
+      <section className="theme-dark border-t border-border bg-background py-8 text-foreground sm:py-12 md:py-24">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-          <div className="mb-10 md:mb-14">
+          <div className="mb-6 sm:mb-10 md:mb-14">
             <p className="font-sans text-xs font-bold uppercase tracking-tight text-accent">
               Physical Stages & Bureaus
             </p>
@@ -473,8 +473,8 @@ export function ContactPage() {
       </section>
 
       {/* Guidelines & Policies Accordion / Cards */}
-      <section className="mx-auto max-w-[1600px] px-5 py-14 md:px-10 md:py-24">
-        <div className="mb-8 md:mb-12">
+      <section className="mx-auto max-w-[1600px] px-5 py-8 sm:py-12 md:px-10 md:py-24">
+        <div className="mb-6 md:mb-12">
           <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
             Policy & Best Practices
           </p>

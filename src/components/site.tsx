@@ -452,7 +452,7 @@ export function SiteFooter() {
       </div>
 
       {/* Main Footer Content */}
-      <div className="relative mx-auto max-w-[1600px] px-5 py-12 sm:py-16 md:px-10 lg:py-20">
+      <div className="relative mx-auto max-w-[1600px] px-5 py-8 sm:py-14 md:px-10 lg:py-20">
         {/* Subtle ambient spotlight */}
         <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-72 w-full max-w-4xl bg-gradient-to-b from-neon/[0.04] via-transparent to-transparent blur-3xl" />
 
@@ -796,7 +796,7 @@ export function PageTitle({
     ? "text-[clamp(2.25rem,8vw,5.5rem)] md:text-[clamp(3.5rem,6vw,6.5rem)] leading-[0.88]"
     : "text-[clamp(2.75rem,11.5vw,8.5rem)] md:text-[clamp(4.5rem,9vw,11rem)] leading-[0.86]";
   return (
-    <section className="mx-auto max-w-[1600px] px-5 pb-8 pt-20 sm:pt-24 sm:pb-12 md:px-10 md:pt-44">
+    <section className="mx-auto max-w-[1600px] px-5 pb-5 pt-20 sm:pt-24 sm:pb-12 md:px-10 md:pt-44">
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

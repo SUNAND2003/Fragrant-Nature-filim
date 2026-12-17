@@ -23,7 +23,7 @@ export function AboutPage() {
           className="kenburns h-full w-full object-cover object-center"
         />
       </div>
-      <section className="mx-auto grid max-w-[1600px] gap-10 px-5 py-14 md:grid-cols-2 md:gap-16 md:px-10 md:py-24">
+      <section className="mx-auto grid max-w-[1600px] gap-6 px-5 py-8 sm:gap-10 sm:py-12 md:grid-cols-2 md:gap-16 md:px-10 md:py-24">
         <Reveal>
           <p className="font-display text-3xl md:text-5xl">
             Independent. Uncompromising. <span className="text-neon-ink">Loud.</span>
@@ -40,7 +40,7 @@ export function AboutPage() {
           </p>
         </Reveal>
       </section>
-      <section className="mx-auto max-w-[1600px] px-5 pb-14 md:px-10 md:pb-24">
+      <section className="mx-auto max-w-[1600px] px-5 pb-8 sm:pb-12 md:px-10 md:pb-24">
         <p className="mb-6 font-sans text-xs font-bold uppercase tracking-tight text-neon-ink md:mb-8">
           What we believe
         </p>
@@ -61,7 +61,7 @@ export function AboutPage() {
             </div>
           </Reveal>
         ))}
-        <div className="mt-14 grid grid-cols-3 gap-2 sm:grid-cols-4 md:mt-24 md:grid-cols-7">
+        <div className="mt-8 grid grid-cols-3 gap-2 sm:mt-14 sm:grid-cols-4 md:mt-24 md:grid-cols-7">
           {films.map((f) => (
             <div key={f.slug} className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl bg-neutral-950 flex items-center justify-center">
               <SmartRailImage
@@ -77,7 +77,7 @@ export function AboutPage() {
       </section>
 
       {/* Subcategory: News & Dispatches Desk */}
-      <section className="mx-auto max-w-[1600px] border-t border-border px-5 py-14 md:px-10 md:py-24">
+      <section className="mx-auto max-w-[1600px] border-t border-border px-5 py-8 sm:py-12 md:px-10 md:py-24">
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">

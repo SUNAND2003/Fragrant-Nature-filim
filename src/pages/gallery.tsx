@@ -223,7 +223,7 @@ export function GalleryPage() {
     <>
       <PageTitle eyebrow={`${sets.length} photo sets`} title="The" outline="Gallery" />
 
-      <div className="mx-auto max-w-[1600px] space-y-14 px-5 pb-16 md:space-y-28 md:px-10 md:pb-24">
+      <div className="mx-auto max-w-[1600px] space-y-10 px-5 pb-10 sm:space-y-14 sm:pb-16 md:space-y-28 md:px-10 md:pb-24">
         {sets.map((s, si) => (
           <Reveal key={s.film.slug}>
             {/* Film heading */}

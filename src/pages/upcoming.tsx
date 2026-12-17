@@ -33,7 +33,7 @@ export function UpcomingPage() {
   return (
     <>
       <PageTitle eyebrow="Release Slate" title="Coming" outline="Soon" small />
-      <div className="mx-auto max-w-[1600px] space-y-16 px-5 pb-16 md:space-y-32 md:px-10 md:pb-24">
+      <div className="mx-auto max-w-[1600px] space-y-10 px-5 pb-10 sm:space-y-16 sm:pb-16 md:space-y-32 md:px-10 md:pb-24">
         {list.length === 0 ? (
           <div className="py-20 text-center">
             <p className="font-display text-2xl uppercase tracking-wider text-muted-foreground">

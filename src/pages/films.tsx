@@ -228,7 +228,7 @@ function CatalogFillerCard({
 
   return (
     <div
-      className={`${gridClasses} relative min-w-0 self-stretch flex-col justify-between overflow-hidden rounded-xl border border-neutral-800/80 bg-neutral-950 p-3.5 text-white shadow-sm sm:rounded-2xl sm:p-6 md:p-7`}
+      className={`${gridClasses} relative min-w-0 self-stretch flex-col justify-between overflow-hidden rounded-2xl border border-neutral-800/80 bg-neutral-950 p-3.5 text-white shadow-sm sm:p-6 md:p-7`}
     >
       <div
         aria-hidden

@@ -273,7 +273,7 @@ function WatchNow() {
 
   return (
     <section className="border-b border-border">
-      <div className="mx-auto mb-4 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-6 sm:mb-6 sm:pt-12 md:mb-8 md:px-10 md:pt-24">
+      <div className="mx-auto mb-5 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-8 sm:mb-6 sm:pt-12 md:mb-8 md:px-10 md:pt-24">
         <Reveal className="flex items-end gap-4 md:gap-6">
           <h2 className="font-display text-4xl leading-none md:text-5xl">
             Watch
@@ -313,7 +313,7 @@ function WatchNow() {
 
       <div
         ref={rowRef}
-        className="no-scrollbar flex snap-x gap-4 overflow-x-auto scroll-pl-5 px-5 pb-6 sm:pb-12 md:scroll-pl-10 md:px-10 md:pb-24"
+        className="no-scrollbar flex snap-x gap-4 overflow-x-auto scroll-pl-5 px-5 pb-8 sm:pb-12 md:scroll-pl-10 md:px-10 md:pb-24"
       >
         {films.map((f, i) => {
           const liked = likes.includes(f.slug);
@@ -442,7 +442,7 @@ function AwardWinners() {
 
   return (
     <section className="border-b border-border">
-      <div className="mx-auto mb-4 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-6 sm:mb-6 sm:pt-12 md:px-10 md:pt-20">
+      <div className="mx-auto mb-5 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-8 sm:mb-6 sm:pt-12 md:px-10 md:pt-20">
         <div className="flex items-end gap-4 md:gap-6">
           <h2 className="font-display text-4xl uppercase leading-none md:text-5xl lg:text-6xl">
             Award
@@ -483,7 +483,7 @@ function AwardWinners() {
 
       <div
         ref={rowRef}
-        className="no-scrollbar flex snap-x gap-4 sm:gap-5 overflow-x-auto scroll-pl-5 px-5 pb-6 sm:pb-12 md:scroll-pl-10 md:px-10 md:pb-20"
+        className="no-scrollbar flex snap-x gap-4 sm:gap-5 overflow-x-auto scroll-pl-5 px-5 pb-8 sm:pb-12 md:scroll-pl-10 md:px-10 md:pb-20"
       >
         {awardFilms.map(({ award, film: f }, index) => {
           const liked = likes.includes(f.slug);
@@ -607,8 +607,8 @@ export function HomePage() {
       <HeroCarousel />
 
       <section>
-        <div className="mx-auto max-w-[1600px] px-5 py-6 sm:py-12 md:px-10 md:py-24">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-4 sm:mb-8 md:mb-12">
+        <div className="mx-auto max-w-[1600px] px-5 py-8 sm:py-12 md:px-10 md:py-24">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-4 sm:mb-8 md:mb-12">
             <Reveal>
               <h2 className="font-display text-4xl sm:text-5xl md:text-7xl">
                 Now
@@ -623,14 +623,14 @@ export function HomePage() {
               All movies →
             </Link>
           </div>
-          <div className="grid grid-cols-12 gap-2.5 sm:gap-4 md:gap-5">
+          <div className="grid grid-cols-12 gap-3 sm:gap-4 md:gap-5">
             {f1 && (
               <div className="col-span-7">
                 <FilmCard film={f1} index={0} tall aspect="aspect-[4/3]" compactMobile />
               </div>
             )}
             {(f2 || f3) && (
-              <div className="grid col-span-5 gap-2.5 sm:gap-4 md:gap-5">
+              <div className="grid col-span-5 gap-3 sm:gap-4 md:gap-5">
                 {f2 && <FilmCard film={f2} index={1} aspect="aspect-[2/1]" compactMobile />}
                 {f3 && <FilmCard film={f3} index={2} aspect="aspect-[2/1]" compactMobile />}
               </div>
@@ -639,9 +639,9 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="theme-dark border-y border-border bg-background py-6 text-foreground sm:py-12 md:py-24">
+      <section className="theme-dark border-y border-border bg-background py-8 text-foreground sm:py-12 md:py-24">
         <div className="mx-auto max-w-[1600px] px-5 md:px-10">
-          <p className="mb-3 font-sans text-xs font-bold uppercase tracking-tight text-accent sm:mb-6 md:mb-8">
+          <p className="mb-4 font-sans text-xs font-bold uppercase tracking-tight text-accent sm:mb-6 md:mb-8">
             Coming soon
           </p>
           <div className="grid grid-cols-12 items-center gap-4 sm:gap-6 md:grid-cols-2 md:gap-10">
@@ -696,7 +696,7 @@ export function HomePage() {
       <WatchNow />
 
       <section>
-        <div className="mx-auto max-w-[1600px] px-5 py-6 sm:py-12 md:px-10 md:py-24">
+        <div className="mx-auto max-w-[1600px] px-5 py-8 sm:py-12 md:px-10 md:py-24">
           <Reveal>
             <p className="max-w-5xl font-display text-3xl md:text-6xl">
               We make movies that <span className="text-accent">refuse</span> to be ignored.
@@ -722,8 +722,8 @@ export function HomePage() {
 
       <AwardWinners />
 
-      <section className="mx-auto max-w-[1600px] px-5 py-6 sm:py-12 md:px-10 md:py-24">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-4 sm:mb-8 md:mb-10">
+      <section className="mx-auto max-w-[1600px] px-5 py-8 sm:py-12 md:px-10 md:py-24">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-4 sm:mb-8 md:mb-10">
           <h2 className="font-display text-4xl md:text-5xl">Dispatch</h2>
           <Link
             to="/news"

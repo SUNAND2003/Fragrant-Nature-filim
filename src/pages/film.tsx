@@ -8,33 +8,40 @@ import { usePageMeta } from "@/lib/use-page-meta";
 import { FilmCard, PlayButton, Reveal, ScreenRequestButton, TrailerModal, useImageRatio } from "@/components/site";
 
 function FilmHeroArtwork({ film }: { film: Film }) {
-  const imageSrc = film.banner || film.poster;
-  const { isPortrait } = useImageRatio(imageSrc);
+  const desktopSrc = film.banner || film.poster;
+  const mobileSrc = film.poster || film.banner;
+  const { isPortrait } = useImageRatio(desktopSrc);
 
   return (
     <>
-      <img
-        src={imageSrc}
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover object-center scale-110 blur-3xl opacity-35 select-none pointer-events-none"
-      />
-      {/* Main hero image: fills edge-to-edge with stretched height to eliminate top & bottom gaps */}
-      <motion.img
-        key={film.slug}
-        src={imageSrc}
-        alt={film.title}
-        fetchPriority="high"
-        decoding="async"
-        initial={{ scale: 1.05, filter: "blur(10px)" }}
-        animate={{ scale: 1.0, filter: "blur(0px)" }}
-        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        className={`absolute inset-0 h-full w-full z-[1] select-none ${
-          isPortrait
-            ? "object-contain object-center md:object-right md:pr-16 lg:pr-28"
-            : "object-fill"
-        }`}
-      />
+      <picture className="pointer-events-none select-none">
+        {desktopSrc && <source media="(min-width: 768px)" srcSet={desktopSrc} />}
+        <img
+          src={mobileSrc}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-center scale-110 blur-3xl opacity-35"
+        />
+      </picture>
+      {/* Main hero image: portrait poster full-screen on mobile, widescreen banner full-screen on desktop */}
+      <picture className="select-none">
+        {desktopSrc && <source media="(min-width: 768px)" srcSet={desktopSrc} />}
+        <motion.img
+          key={film.slug}
+          src={mobileSrc}
+          alt={film.title}
+          fetchPriority="high"
+          decoding="async"
+          initial={{ scale: 1.05, filter: "blur(10px)" }}
+          animate={{ scale: 1.0, filter: "blur(0px)" }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          className={`absolute inset-0 h-full w-full z-[1] select-none object-cover object-center ${
+            isPortrait
+              ? "md:object-contain md:object-right md:pr-16 lg:pr-28"
+              : "md:object-fill"
+          }`}
+        />
+      </picture>
     </>
   );
 }
@@ -74,21 +81,21 @@ export function FilmPage() {
   const more = films.filter((f) => f.slug !== film.slug).slice(0, 3);
   return (
     <>
-      <section className="theme-dark bg-black pt-[52px] sm:pt-[56px] md:pt-0">
-        <div className="relative aspect-[16/10] min-h-[240px] w-full overflow-hidden bg-background text-foreground sm:aspect-[16/9] sm:min-h-[320px] md:aspect-auto md:min-h-0 md:h-[100svh]">
+      <section className="theme-dark">
+        <div className="relative h-[100svh] w-full overflow-hidden bg-background text-foreground">
           <FilmHeroArtwork film={film} />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[55%] bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[55%] bg-gradient-to-t from-black/85 via-black/45 to-transparent" />
           <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-black/75 via-black/35 to-transparent md:from-scrim/60 md:via-scrim/25 md:to-transparent" />
-          <div className="relative z-10 flex h-full flex-col justify-end px-4 pb-5 pt-4 sm:px-6 sm:pb-8 md:px-10 md:pb-14">
-            <p className="font-sans text-[10px] sm:text-xs font-bold uppercase tracking-tight text-neon-ink drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+          <div className="relative z-10 flex h-full flex-col justify-end px-5 pb-12 pt-24 sm:px-6 sm:pb-14 md:px-10">
+            <p className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-tight text-neon-ink drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
               {film.genre} · {film.year} · {film.runtime} · {film.rating}
             </p>
             {(film.category || (film.subcategories?.length ?? 0) > 0) && (
-              <div className="mt-1.5 sm:mt-3 flex flex-wrap gap-1.5 sm:gap-2">
+              <div className="mt-2 sm:mt-3 flex flex-wrap gap-1.5 sm:gap-2">
                 {film.category && (
                   <Link
                     to={`/films?category=${encodeURIComponent(film.category.slug)}`}
-                    className="rounded-full border border-white/40 px-2.5 py-0.5 sm:px-3 sm:py-1 font-sans text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-white/85 backdrop-blur transition-colors hover:border-neon hover:text-neon"
+                    className="rounded-full border border-white/40 px-2.5 py-0.5 sm:px-3 sm:py-1 font-sans text-[10px] font-bold uppercase tracking-widest text-white/85 backdrop-blur transition-colors hover:border-neon hover:text-neon"
                   >
                     {film.category.name}
                   </Link>
@@ -97,14 +104,14 @@ export function FilmPage() {
                   <Link
                     key={sub._id}
                     to={`/films?subcategory=${encodeURIComponent(sub.slug)}`}
-                    className="rounded-full border border-white/25 px-2.5 py-0.5 sm:px-3 sm:py-1 font-sans text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-white/70 backdrop-blur transition-colors hover:border-neon hover:text-neon"
+                    className="rounded-full border border-white/25 px-2.5 py-0.5 sm:px-3 sm:py-1 font-sans text-[10px] font-bold uppercase tracking-widest text-white/70 backdrop-blur transition-colors hover:border-neon hover:text-neon"
                   >
                     {sub.name}
                   </Link>
                 ))}
               </div>
             )}
-            <h1 className="mt-2 sm:mt-4 overflow-hidden font-display text-[clamp(1.75rem,8vw,3.5rem)] text-white md:text-[clamp(4.5rem,10vw,10.5rem)] leading-[0.88] md:leading-[0.84] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+            <h1 className="mt-3 sm:mt-4 overflow-hidden font-display text-[clamp(2.5rem,11vw,4.5rem)] text-white md:text-[clamp(4.5rem,10vw,10.5rem)] leading-[0.86] md:leading-[0.84] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
               <motion.span
                 className="block"
                 initial={{ y: "100%" }}
@@ -114,11 +121,11 @@ export function FilmPage() {
                 {film.title}
               </motion.span>
             </h1>
-            <p className="mt-1 line-clamp-1 sm:mt-2 text-xs italic text-white/80 sm:text-xl md:text-2xl">"{film.tagline}"</p>
-            <div className="mt-3 sm:mt-6 md:mt-8 flex flex-wrap items-center gap-3 sm:gap-6 md:gap-8">
+            <p className="mt-2 line-clamp-2 sm:line-clamp-none text-base italic text-white/80 sm:text-xl md:text-2xl">"{film.tagline}"</p>
+            <div className="mt-5 sm:mt-6 md:mt-8 flex flex-wrap items-center gap-4 sm:gap-6 md:gap-8">
               <PlayButton onClick={() => setOpen(true)} compact />
               <ScreenRequestButton film={film} compact />
-              <span className="rounded-full border border-neon-ink/50 bg-black/40 px-3 py-1 sm:px-6 sm:py-3 font-sans text-[10px] sm:text-xs font-bold uppercase tracking-tight text-neon-ink backdrop-blur">
+              <span className="rounded-full border border-neon-ink/50 bg-black/40 px-4 py-1.5 sm:px-6 sm:py-3 font-sans text-[10px] sm:text-xs font-bold uppercase tracking-tight text-neon-ink backdrop-blur">
                 {film.release}
               </span>
             </div>

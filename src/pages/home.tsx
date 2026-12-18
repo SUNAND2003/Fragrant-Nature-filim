@@ -23,8 +23,9 @@ function HeroSlideArtwork({
   isDriftAlt?: boolean;
   parallaxY?: any;
 }) {
-  const imageSrc = film.banner || film.poster;
-  const { isPortrait } = useImageRatio(imageSrc);
+  const desktopSrc = film.banner || film.poster;
+  const mobileSrc = film.poster || film.banner;
+  const { isPortrait } = useImageRatio(desktopSrc);
 
   return (
     <motion.div
@@ -36,25 +37,31 @@ function HeroSlideArtwork({
       transition={{ duration: 0.8 }}
     >
       {/* Ambient background glow for seamless depth */}
-      <img
-        src={imageSrc}
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 h-full w-full object-cover object-center scale-110 blur-3xl opacity-35 select-none pointer-events-none"
-      />
+      <picture className="pointer-events-none select-none">
+        {desktopSrc && <source media="(min-width: 768px)" srcSet={desktopSrc} />}
+        <img
+          src={mobileSrc}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-center scale-110 blur-3xl opacity-35"
+        />
+      </picture>
 
-      {/* Main hero image: fills edge-to-edge with stretched height to eliminate top & bottom gaps */}
-      <img
-        src={imageSrc}
-        alt={film.title}
-        fetchPriority="high"
-        decoding="async"
-        className={`absolute inset-0 h-full w-full select-none ${
-          isPortrait
-            ? "object-contain object-center md:object-right md:pr-16 lg:pr-28"
-            : "object-fill"
-        }`}
-      />
+      {/* Main hero image: portrait poster full-screen on mobile, 16:9 banner full-screen on desktop */}
+      <picture className="select-none">
+        {desktopSrc && <source media="(min-width: 768px)" srcSet={desktopSrc} />}
+        <img
+          src={mobileSrc}
+          alt={film.title}
+          fetchPriority="high"
+          decoding="async"
+          className={`absolute inset-0 h-full w-full select-none object-cover object-center ${
+            isPortrait
+              ? "md:object-contain md:object-right md:pr-16 lg:pr-28"
+              : "md:object-fill"
+          }`}
+        />
+      </picture>
     </motion.div>
   );
 }
@@ -127,10 +134,10 @@ function HeroCarousel() {
     <section
       ref={sectionRef}
       onClick={handleSectionClick}
-      className="theme-dark bg-black pt-[52px] sm:pt-[56px] md:pt-0 select-none"
+      className="theme-dark select-none"
       style={{ "--hero-accent": film.accent } as CSSProperties}
     >
-      <div className="relative aspect-[16/10] min-h-[240px] w-full overflow-hidden bg-background text-foreground sm:aspect-[16/9] sm:min-h-[320px] md:aspect-auto md:min-h-0 md:h-[100svh]">
+      <div className="relative h-[100svh] w-full overflow-hidden bg-background text-foreground">
         <AnimatePresence initial={false}>
           <HeroSlideArtwork
             key={film.slug}
@@ -139,10 +146,11 @@ function HeroCarousel() {
             parallaxY={parallaxY}
           />
         </AnimatePresence>
-        <div className="pointer-events-none absolute inset-0 scrim-b opacity-60 md:opacity-50" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent md:from-scrim/60 md:via-scrim/25 md:to-transparent" />
+        <div className="pointer-events-none absolute inset-0 scrim-b opacity-50" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent md:hidden" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-scrim/60 via-scrim/25 to-transparent" />
 
-        <div className="relative z-10 flex h-full items-end px-4 pb-8 pt-6 sm:px-6 sm:pb-10 md:items-end md:px-10 md:pb-24 md:pt-28">
+        <div className="relative z-10 flex h-full items-end px-5 pb-16 pt-24 md:items-end md:px-10 md:pb-24 md:pt-28">
           <AnimatePresence mode="wait">
             <motion.div
               key={film.slug}
@@ -155,11 +163,11 @@ function HeroCarousel() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3 }}
-                className="line-clamp-1 font-sans text-[9px] sm:text-[11px] md:text-xs font-bold uppercase tracking-tight text-[color:var(--hero-accent)] transition-colors duration-700 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+                className="line-clamp-1 font-sans text-[11px] md:text-xs font-bold uppercase tracking-tight text-[color:var(--hero-accent)] transition-colors duration-700 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
               >
                 {film.status === "now" ? "Now in theaters" : "Coming soon"} — {film.laurels[0]}
               </motion.p>
-              <h1 className="mt-1 sm:mt-3 md:mt-4 flex flex-wrap items-end gap-x-[0.18em] gap-y-[0.04em] pb-1 sm:pb-3 md:pb-8 font-display text-[clamp(1.75rem,8vw,3.5rem)] md:text-[clamp(3rem,11vw,10rem)] uppercase leading-[0.88] md:leading-[0.82] text-[color:var(--hero-accent)] transition-colors duration-700 drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+              <h1 className="mt-2 sm:mt-3 md:mt-4 flex flex-wrap items-end gap-x-[0.18em] gap-y-[0.04em] pb-3 sm:pb-4 md:pb-8 font-display text-[clamp(2.5rem,11vw,4.5rem)] md:text-[clamp(3rem,11vw,10rem)] uppercase leading-[0.84] md:leading-[0.82] text-[color:var(--hero-accent)] transition-colors duration-700 drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
                 {film.title.split(" ").map((w, i) => (
                   <span key={w} className="inline-block overflow-hidden">
                     <motion.span
@@ -177,7 +185,7 @@ function HeroCarousel() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.45, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-2.5 sm:mt-5 md:mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-5 sm:gap-y-3 md:gap-x-8 md:gap-y-4"
+                className="mt-4 sm:mt-6 md:mt-10 flex flex-wrap items-center gap-x-4 gap-y-3 sm:gap-x-6 sm:gap-y-3 md:gap-x-8 md:gap-y-4"
               >
                 <PlayButton onClick={() => setTrailer(true)} color={film.accent} compact />
                 <ScreenRequestButton film={film} color={film.accent} compact />
@@ -186,7 +194,7 @@ function HeroCarousel() {
                   onClick={() => toggleLike(film.slug)}
                   aria-pressed={liked}
                   aria-label={liked ? `Unlike ${film.title}` : `Like ${film.title}`}
-                  className={`flex h-8 w-8 sm:h-11 sm:w-11 md:h-14 md:w-14 items-center justify-center rounded-full border transition-colors ${
+                  className={`flex h-9 w-9 sm:h-11 sm:w-11 md:h-14 md:w-14 items-center justify-center rounded-full border transition-colors ${
                     liked
                       ? "border-[var(--hero-accent)] bg-[var(--hero-accent)] text-primary-foreground"
                       : "border-white/70 text-white hover:border-[var(--hero-accent)] hover:bg-[var(--hero-accent)] hover:text-primary-foreground"
@@ -199,13 +207,13 @@ function HeroCarousel() {
                     strokeWidth={2}
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-3.5 w-3.5 sm:h-4 sm:w-4 md:h-5 md:w-5"
+                    className="h-4 w-4 md:h-5 md:w-5"
                     aria-hidden
                   >
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                   </svg>
                 </button>
-                <span className="w-full sm:w-auto font-sans text-[10px] sm:text-xs font-bold uppercase tracking-tight text-white/80">
+                <span className="w-full sm:w-auto font-sans text-[11px] sm:text-xs font-bold uppercase tracking-tight text-white/80">
                   {film.year} · {film.genre}
                 </span>
               </motion.div>
@@ -213,7 +221,7 @@ function HeroCarousel() {
           </AnimatePresence>
         </div>
 
-        <div className="absolute inset-x-0 bottom-2 sm:bottom-3.5 z-20 flex items-center justify-center px-5 pointer-events-none md:bottom-8">
+        <div className="absolute inset-x-0 bottom-5 z-20 flex items-center justify-center px-5 pointer-events-none md:bottom-8">
           <div className="pointer-events-auto flex items-center gap-2 sm:gap-2.5 bg-black/45 backdrop-blur-md px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full border border-white/10 shadow-lg">
             {slides.map((f, i) => (
               <button

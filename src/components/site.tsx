@@ -117,7 +117,7 @@ export function SiteHeader() {
     <header
       className={`theme-dark fixed inset-x-0 top-0 z-50 text-foreground pt-[env(safe-area-inset-top)] transition-colors duration-500 ${
         overHero
-          ? "bg-black md:bg-transparent md:bg-gradient-to-b md:from-black/75 md:via-black/35 md:to-transparent"
+          ? "bg-gradient-to-b from-black/80 via-black/40 to-transparent"
           : "bg-black"
       }`}
     >
@@ -944,21 +944,24 @@ export function FilmCard({
   tall = false,
   aspect,
   compactMobile = false,
+  natural = false,
 }: {
   film: Film;
   index?: number;
   tall?: boolean;
   aspect?: string;
   compactMobile?: boolean;
+  natural?: boolean;
 }) {
-  const ratio = aspect ?? (tall ? "aspect-[4/5]" : "aspect-[4/3]");
-  const containerIsPortrait = ratio.includes("4/5") || ratio.includes("2/3");
+  const ratio = natural ? "" : (aspect ?? (tall ? "aspect-[4/5]" : "aspect-[4/3]"));
+  const containerIsPortrait = natural || ratio.includes("4/5") || ratio.includes("2/3");
   const displaySrc = containerIsPortrait
     ? film.poster || film.banner || film.still
     : film.still || film.banner || film.poster;
   const { ratio: imgRatio, isPortrait } = useImageRatio(displaySrc);
-  const useContain =
-    imgRatio === null
+  const useContain = natural
+    ? false
+    : imgRatio === null
       ? !containerIsPortrait && !film.still && !film.banner
       : (containerIsPortrait && !isPortrait) || (!containerIsPortrait && isPortrait);
 
@@ -966,26 +969,32 @@ export function FilmCard({
     <Reveal delay={(index % 3) * 0.08}>
       <Link to={`/films/${film.slug}`} className="group block">
         <div
-          className={`relative overflow-hidden bg-neutral-950 flex items-center justify-center ${
-            compactMobile ? "rounded-xl sm:rounded-2xl" : "rounded-2xl"
-          } ${ratio}`}
+          className={`relative overflow-hidden bg-neutral-950 ${
+            natural ? "" : "flex items-center justify-center"
+          } ${compactMobile ? "rounded-xl sm:rounded-2xl" : "rounded-2xl"} ${ratio}`}
         >
           {/* Ambient blurred backdrop so any uploaded image aspect ratio blends seamlessly */}
-          <img
-            src={displaySrc}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover object-center blur-2xl opacity-40 scale-110 pointer-events-none select-none"
-          />
-          {/* Crisp foreground image: automatically adapts between fill and contain without distortion */}
+          {!natural && (
+            <img
+              src={displaySrc}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover object-center blur-2xl opacity-40 scale-110 pointer-events-none select-none"
+            />
+          )}
+          {/* Crisp foreground image: renders at uploaded natural aspect ratio when natural=true */}
           <img
             src={displaySrc}
             alt={film.title}
             loading="lazy"
             decoding="async"
-            className={`relative z-0 h-full w-full max-h-full max-w-full ${
-              useContain ? "object-contain" : "object-fill"
-            } object-center grayscale-[20%] transition-all duration-[1.2s] ease-out group-hover:scale-105 group-hover:grayscale-0`}
+            className={
+              natural
+                ? "relative z-0 block h-auto w-full grayscale-[20%] transition-all duration-[1.2s] ease-out group-hover:scale-105 group-hover:grayscale-0"
+                : `relative z-0 h-full w-full max-h-full max-w-full ${
+                    useContain ? "object-contain" : "object-fill"
+                  } object-center grayscale-[20%] transition-all duration-[1.2s] ease-out group-hover:scale-105 group-hover:grayscale-0`
+            }
           />
           <div className="absolute inset-0 scrim-b opacity-80 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
           <div
@@ -995,7 +1004,7 @@ export function FilmCard({
                 : "absolute left-3 top-3 sm:left-4 sm:top-4 text-[10px] sm:text-[11px]"
             }`}
           >
-            {String(index + 1).padStart(2, "0")} / {film.genre}
+            {natural ? film.genre : `${String(index + 1).padStart(2, "0")} / ${film.genre}`}
           </div>
           <div className="pointer-events-none absolute inset-0 hidden items-center justify-center opacity-0 transition-all duration-500 md:flex group-hover:opacity-100">
             <span className="flex h-20 w-20 scale-50 items-center justify-center rounded-full bg-neon font-sans text-xs font-bold uppercase tracking-tight text-primary-foreground transition-transform duration-500 group-hover:scale-100">

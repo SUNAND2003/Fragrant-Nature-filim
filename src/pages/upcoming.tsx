@@ -4,7 +4,14 @@ import { useMemo, useState } from "react";
 import { useFilms } from "@/lib/content";
 import type { Film } from "@/lib/films";
 import { usePageMeta } from "@/lib/use-page-meta";
-import { PageTitle, PlayButton, Reveal, ScreenRequestButton, SmartRailImage, TrailerModal } from "@/components/site";
+import {
+  PageTitle,
+  PlayButton,
+  Reveal,
+  ScreenRequestButton,
+  SmartRailImage,
+  TrailerModal,
+} from "@/components/site";
 
 export function UpcomingPage() {
   usePageMeta({
@@ -54,7 +61,7 @@ export function UpcomingPage() {
                     loading={i === 0 ? "eager" : "lazy"}
                     orientation="portrait"
                   />
-                  <div className="absolute left-4 top-4 rounded-full bg-neon-ink px-3.5 py-1.5 font-sans text-[11px] font-bold uppercase tracking-tight text-white shadow-lg z-10">
+                  <div className="absolute left-4 top-4 rounded-full bg-neon-ink px-3.5 py-1.5 font-sans text-[11px] font-bold uppercase tracking-tight text-primary-foreground shadow-lg z-10">
                     {f.release || "Coming Soon"}
                   </div>
                 </div>
@@ -63,8 +70,12 @@ export function UpcomingPage() {
                 <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
                   {f.genre} — Dir. {f.director}
                 </p>
-                <h2 className="mt-3 font-display text-3xl sm:mt-4 sm:text-4xl md:text-5xl">{f.title}</h2>
-                <p className="mt-4 max-w-lg text-base text-muted-foreground sm:mt-6 sm:text-lg">{f.synopsis}</p>
+                <h2 className="mt-3 font-display text-3xl sm:mt-4 sm:text-4xl md:text-5xl">
+                  {f.title}
+                </h2>
+                <p className="mt-4 max-w-lg text-base text-muted-foreground sm:mt-6 sm:text-lg">
+                  {f.synopsis}
+                </p>
                 <div className="mt-6 flex flex-wrap items-center gap-4 sm:mt-10 sm:gap-8">
                   <PlayButton onClick={() => setFilm(f)} label="Teaser" />
                   <ScreenRequestButton film={f} />

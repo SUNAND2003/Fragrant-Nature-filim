@@ -39,8 +39,7 @@ type ImageFormState = {
 };
 
 const IMAGE_EXT_RX = /\.(jpe?g|png|webp|gif|avif|svg|bmp|ico|heic|heif)$/i;
-const isImageFile = (file: File) =>
-  file.type.startsWith("image/") || IMAGE_EXT_RX.test(file.name);
+const isImageFile = (file: File) => file.type.startsWith("image/") || IMAGE_EXT_RX.test(file.name);
 
 const emptyImage: ImageFormState = { url: "", caption: "", width: null, height: null };
 
@@ -473,7 +472,7 @@ export function GallerySection() {
             <Button
               asChild
               variant="outline"
-              className="rounded-none border-neutral-300 text-neutral-800 hover:bg-neutral-100 font-semibold"
+              className="rounded-none border-border text-foreground hover:bg-secondary font-semibold"
             >
               <Link to="/gallery" target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="h-4 w-4" /> Visit Gallery
@@ -481,7 +480,7 @@ export function GallerySection() {
             </Button>
             <Button
               type="button"
-              className="rounded-none bg-neutral-900 text-white hover:bg-neutral-800 shadow-sm font-semibold"
+              className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm font-semibold"
               onClick={startCreate}
             >
               <Plus className="h-4 w-4" /> New photo set
@@ -501,7 +500,7 @@ export function GallerySection() {
               {editingId ? "Edit Photo Set" : "New Photo Set"}
             </p>
             {editingId && (
-              <span className="rounded bg-neutral-900 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+              <span className="rounded bg-primary px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
                 Editing
               </span>
             )}
@@ -601,7 +600,7 @@ export function GallerySection() {
                     size="sm"
                     disabled={posterUploading}
                     onClick={() => posterFileRef.current?.click()}
-                    className="rounded-none border-neutral-300 text-xs px-3 h-10 shrink-0 cursor-pointer hover:bg-neutral-100"
+                    className="rounded-none border-border text-xs px-3 h-10 shrink-0 cursor-pointer hover:bg-secondary"
                     title="Upload poster image from computer"
                   >
                     {posterUploading ? (
@@ -613,7 +612,7 @@ export function GallerySection() {
                   </Button>
                 </div>
                 {form.poster && (
-                  <div className="flex items-center gap-3 rounded border border-neutral-300 bg-neutral-100 p-2">
+                  <div className="flex items-center gap-3 rounded border border-border bg-secondary p-2">
                     <div className="relative aspect-[2/3] h-14 overflow-hidden rounded bg-black shrink-0">
                       <img
                         src={form.poster}
@@ -622,7 +621,7 @@ export function GallerySection() {
                       />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-mono text-[11px] text-neutral-800">
+                      <p className="truncate font-mono text-[11px] text-foreground">
                         {form.poster}
                       </p>
                       <p className="font-sans text-[10px] text-muted-foreground">
@@ -632,8 +631,10 @@ export function GallerySection() {
                   </div>
                 )}
                 <div className="flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
-                  <span className="font-semibold uppercase tracking-wider text-[10px]">Perfect size:</span>
-                  <span className="rounded border border-neutral-300 bg-neutral-100 px-1.5 py-0.5 font-bold text-neutral-800">
+                  <span className="font-semibold uppercase tracking-wider text-[10px]">
+                    Perfect size:
+                  </span>
+                  <span className="rounded border border-border bg-secondary px-1.5 py-0.5 font-bold text-foreground">
                     1200 × 1800 px (2:3 portrait)
                   </span>
                 </div>
@@ -655,17 +656,17 @@ export function GallerySection() {
             }}
             className={`space-y-3 rounded-none border p-4 transition-colors ${
               isDragging
-                ? "border-neutral-900 bg-neutral-100/90 ring-2 ring-neutral-900/10"
-                : "border-neutral-300 bg-background/80"
+                ? "border-primary bg-secondary ring-2 ring-primary/20"
+                : "border-border bg-background/80"
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <ImageIcon className="h-4 w-4 text-neutral-900" />
-                <span className="font-sans text-xs font-bold uppercase tracking-widest text-neutral-900">
+                <ImageIcon className="h-4 w-4 text-foreground" />
+                <span className="font-sans text-xs font-bold uppercase tracking-widest text-foreground">
                   Still Photos in Set ({form.images.length})
                 </span>
-                <span className="rounded border border-neutral-300 bg-neutral-100 px-2 py-0.5 font-mono text-[10px] font-bold text-neutral-800">
+                <span className="rounded border border-border bg-secondary px-2 py-0.5 font-mono text-[10px] font-bold text-foreground">
                   Auto-Ratio (2:3 · 16:9 · 1:1 · 21:9)
                 </span>
               </div>
@@ -682,7 +683,7 @@ export function GallerySection() {
                   type="button"
                   disabled={multiUploading}
                   onClick={() => multiFileRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 rounded-none border border-neutral-900 bg-neutral-900 px-2.5 py-1 font-mono text-[10px] font-bold text-white hover:bg-neutral-800 disabled:opacity-50 cursor-pointer shadow-2xs"
+                  className="inline-flex items-center gap-1.5 rounded-none border border-primary bg-primary px-2.5 py-1 font-mono text-[10px] font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-50 cursor-pointer shadow-2xs"
                   title="Upload image files directly to this photo set"
                 >
                   {multiUploading ? (
@@ -704,12 +705,12 @@ export function GallerySection() {
               Supports mixed aspect ratios — <strong>2:3 posters</strong>,{" "}
               <strong>16:9 banners</strong>, and <strong>1:1 stills</strong> automatically arrange
               in the public gallery. Drag &amp; drop image files anywhere in this box or click{" "}
-              <strong className="text-neutral-900 font-semibold">Upload Photos</strong>.
+              <strong className="text-foreground font-semibold">Upload Photos</strong>.
             </p>
 
             {isDragging && (
-              <div className="flex items-center justify-center rounded border-2 border-dashed border-neutral-900 bg-neutral-100 py-3 text-center">
-                <p className="font-sans text-xs font-bold text-neutral-900">
+              <div className="flex items-center justify-center rounded border-2 border-dashed border-primary bg-secondary py-3 text-center">
+                <p className="font-sans text-xs font-bold text-foreground">
                   Drop image files here to upload instantly to this set
                 </p>
               </div>
@@ -723,7 +724,7 @@ export function GallerySection() {
                   return (
                     <div
                       key={index}
-                      className="group relative aspect-[4/5] overflow-hidden rounded-md border border-neutral-300 bg-neutral-950 shadow-2xs"
+                      className="group relative aspect-[4/5] overflow-hidden rounded-md border border-border bg-neutral-950 shadow-2xs"
                     >
                       <img
                         src={img.url}
@@ -756,19 +757,19 @@ export function GallerySection() {
             ) : (
               <div
                 onClick={() => multiFileRef.current?.click()}
-                className="cursor-pointer border border-dashed border-neutral-300 p-4 text-center font-sans text-xs text-neutral-600 hover:border-neutral-900 hover:bg-neutral-50 transition-colors"
+                className="cursor-pointer border border-dashed border-border p-4 text-center font-sans text-xs text-muted-foreground hover:border-primary hover:bg-secondary/50 transition-colors"
               >
-                <Upload className="mx-auto h-5 w-5 text-neutral-400 mb-1" />
-                <p className="font-medium text-neutral-800">No photos in this set yet</p>
-                <p className="text-[11px] text-neutral-500">
+                <Upload className="mx-auto h-5 w-5 text-muted-foreground mb-1" />
+                <p className="font-medium text-foreground">No photos in this set yet</p>
+                <p className="text-[11px] text-muted-foreground">
                   Click to upload from device, or paste a URL below
                 </p>
               </div>
             )}
 
             {/* Optional: Add by external URL */}
-            <div className="space-y-2 border-t border-neutral-300 pt-3">
-              <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-neutral-700">
+            <div className="space-y-2 border-t border-border pt-3">
+              <p className="font-sans text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                 Or Paste Image URL
               </p>
 
@@ -785,7 +786,7 @@ export function GallerySection() {
                       void handleAddImage();
                     }
                   }}
-                  className="h-9 text-xs border-neutral-300"
+                  className="h-9 text-xs border-border"
                 />
                 <TextInput
                   placeholder="Caption (optional)"
@@ -797,13 +798,13 @@ export function GallerySection() {
                       void handleAddImage();
                     }
                   }}
-                  className="h-9 text-xs border-neutral-300"
+                  className="h-9 text-xs border-border"
                 />
                 <Button
                   type="button"
                   size="sm"
                   onClick={() => void handleAddImage()}
-                  className="rounded-none bg-neutral-900 text-white hover:bg-neutral-800 text-xs font-semibold h-9 px-3 shadow-xs cursor-pointer"
+                  className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold h-9 px-3 shadow-xs cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" /> Add URL
                 </Button>
@@ -814,7 +815,7 @@ export function GallerySection() {
           <div className="flex gap-2 pt-2">
             <Button
               type="submit"
-              className="flex-1 rounded-none bg-neutral-900 text-white hover:bg-neutral-800 font-semibold py-2.5 shadow-xs cursor-pointer"
+              className="flex-1 rounded-none bg-primary text-primary-foreground hover:bg-primary/90 font-semibold py-2.5 shadow-xs cursor-pointer"
               disabled={busy}
             >
               {busy && <Loader2 className="h-4 w-4 animate-spin" />}
@@ -824,7 +825,7 @@ export function GallerySection() {
               <Button
                 type="button"
                 variant="ghost"
-                className="rounded-none border border-neutral-300 text-neutral-800 hover:bg-neutral-100"
+                className="rounded-none border border-border text-foreground hover:bg-secondary"
                 onClick={startCreate}
               >
                 Cancel
@@ -865,7 +866,7 @@ export function GallerySection() {
                           size="sm"
                           variant="ghost"
                           aria-label={`Move ${item.filmTitle} up`}
-                          className="h-6 w-7 rounded-none px-0 hover:bg-neutral-200"
+                          className="h-6 w-7 rounded-none px-0 hover:bg-secondary"
                           disabled={index === 0}
                           onClick={() => void move(index, -1)}
                         >
@@ -876,7 +877,7 @@ export function GallerySection() {
                           size="sm"
                           variant="ghost"
                           aria-label={`Move ${item.filmTitle} down`}
-                          className="h-6 w-7 rounded-none px-0 hover:bg-neutral-200"
+                          className="h-6 w-7 rounded-none px-0 hover:bg-secondary"
                           disabled={index === items.length - 1}
                           onClick={() => void move(index, 1)}
                         >
@@ -886,10 +887,10 @@ export function GallerySection() {
 
                       <div>
                         <div className="flex items-center gap-2">
-                          <p className="font-sans text-base font-bold uppercase tracking-tight text-neutral-900">
+                          <p className="font-sans text-base font-bold uppercase tracking-tight text-foreground">
                             {item.filmTitle}
                           </p>
-                          <span className="inline-flex items-center gap-1 rounded bg-neutral-900 px-2 py-0.5 font-mono text-[10px] uppercase font-bold text-white shadow-2xs">
+                          <span className="inline-flex items-center gap-1 rounded bg-primary px-2 py-0.5 font-mono text-[10px] uppercase font-bold text-primary-foreground shadow-2xs">
                             <ImageIcon className="h-2.5 w-2.5" /> {photoCount} Photo
                             {photoCount !== 1 ? "s" : ""}
                           </span>
@@ -907,7 +908,7 @@ export function GallerySection() {
                         type="button"
                         size="sm"
                         variant="outline"
-                        className="rounded-none border-neutral-300 text-neutral-800 hover:bg-neutral-100"
+                        className="rounded-none border-border text-foreground hover:bg-secondary"
                         aria-label={`${item.visible ? "Hide" : "Show"} ${item.filmTitle}`}
                         onClick={() => void toggleVisibility(item)}
                       >
@@ -922,7 +923,7 @@ export function GallerySection() {
                         type="button"
                         size="sm"
                         variant="outline"
-                        className="rounded-none border-neutral-300 text-neutral-800 hover:bg-neutral-100"
+                        className="rounded-none border-border text-foreground hover:bg-secondary"
                         onClick={() => startEdit(item)}
                       >
                         <Pencil className="h-3.5 w-3.5" /> Edit
@@ -930,7 +931,7 @@ export function GallerySection() {
                       <Button
                         type="button"
                         size="sm"
-                        className="rounded-none bg-neutral-900 text-white hover:bg-neutral-800 text-xs font-semibold"
+                        className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold"
                         onClick={() => {
                           setQuickAddId(isQuickAdding ? null : item._id);
                           setQuickImageUrl("");
@@ -943,7 +944,7 @@ export function GallerySection() {
                         asChild
                         size="sm"
                         variant="outline"
-                        className="rounded-none border-neutral-300 text-neutral-800 hover:bg-neutral-100"
+                        className="rounded-none border-border text-foreground hover:bg-secondary"
                       >
                         <Link
                           to={`/films/${item.filmSlug}`}
@@ -962,20 +963,20 @@ export function GallerySection() {
 
                   {/* Inline Quick Add Image Box */}
                   {isQuickAdding && (
-                    <div className="mt-3 rounded border border-neutral-300 bg-neutral-50 p-3 space-y-2 shadow-inner">
+                    <div className="mt-3 rounded border border-border bg-secondary/70 p-3 space-y-2 shadow-inner">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="font-sans text-xs font-bold uppercase tracking-wider text-neutral-900">
+                          <span className="font-sans text-xs font-bold uppercase tracking-wider text-foreground">
                             Quick Add Photo to {item.filmTitle}
                           </span>
-                          <span className="rounded border border-neutral-300 bg-neutral-200/70 px-1.5 py-0.5 font-mono text-[10px] font-bold text-neutral-700">
+                          <span className="rounded border border-border bg-secondary px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground">
                             Auto-Ratio (2:3 · 16:9 · 1:1)
                           </span>
                         </div>
                         <button
                           type="button"
                           onClick={() => setQuickAddId(null)}
-                          className="text-xs text-neutral-500 hover:text-black font-semibold cursor-pointer"
+                          className="text-xs text-muted-foreground hover:text-foreground font-semibold cursor-pointer"
                         >
                           ✕ Close
                         </button>
@@ -994,7 +995,7 @@ export function GallerySection() {
                               void handleQuickAddImage(item);
                             }
                           }}
-                          className="h-8 text-xs bg-white border-neutral-300"
+                          className="h-8 text-xs bg-background border-border"
                         />
                         <input
                           ref={quickFileRef}
@@ -1009,7 +1010,7 @@ export function GallerySection() {
                           size="sm"
                           disabled={quickUploading}
                           onClick={() => quickFileRef.current?.click()}
-                          className="rounded-none border-neutral-300 text-xs h-8 px-2.5 cursor-pointer bg-white hover:bg-neutral-100"
+                          className="rounded-none border-border text-xs h-8 px-2.5 cursor-pointer bg-background hover:bg-secondary"
                           title="Upload image file from computer"
                         >
                           {quickUploading ? (
@@ -1028,14 +1029,14 @@ export function GallerySection() {
                               void handleQuickAddImage(item);
                             }
                           }}
-                          className="h-8 text-xs bg-white border-neutral-300"
+                          className="h-8 text-xs bg-background border-border"
                         />
                         <Button
                           type="button"
                           size="sm"
                           disabled={quickBusy}
                           onClick={() => void handleQuickAddImage(item)}
-                          className="rounded-none bg-neutral-900 text-white hover:bg-neutral-800 text-xs h-8 px-3 font-semibold cursor-pointer"
+                          className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs h-8 px-3 font-semibold cursor-pointer"
                         >
                           {quickBusy ? (
                             <Loader2 className="h-3 w-3 animate-spin" />
@@ -1056,7 +1057,7 @@ export function GallerySection() {
                         return (
                           <div
                             key={imgIdx}
-                            className="group relative aspect-[4/5] overflow-hidden rounded-md border border-neutral-300 bg-neutral-950 shadow-2xs"
+                            className="group relative aspect-[4/5] overflow-hidden rounded-md border border-border bg-neutral-950 shadow-2xs"
                           >
                             <img
                               src={img.url}

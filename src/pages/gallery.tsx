@@ -141,12 +141,7 @@ export function GalleryPage() {
             release: matchedFilm?.release,
             accent: matchedFilm?.accent,
           },
-          frames:
-            frames.length > 0
-              ? frames
-              : poster
-                ? [{ src: poster, no: "01", index: 0 }]
-                : [],
+          frames: frames.length > 0 ? frames : poster ? [{ src: poster, no: "01", index: 0 }] : [],
         };
       });
     }
@@ -215,8 +210,8 @@ export function GalleryPage() {
     };
   }, [open, sets]);
 
-  const active = open ? sets[open.set] ?? null : null;
-  const frame = open && active ? active.frames[open.frame] ?? null : null;
+  const active = open ? (sets[open.set] ?? null) : null;
+  const frame = open && active ? (active.frames[open.frame] ?? null) : null;
   const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
@@ -421,6 +416,10 @@ function DynamicTile({
         }}
         className="h-full w-full object-cover object-center transition-transform duration-[1.2s] ease-out group-hover:scale-105"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 img-shade opacity-85 transition-opacity duration-500 group-hover:opacity-65"
+      />
     </button>
   );
 }
@@ -451,46 +450,106 @@ function FilmInfoFillerCard({
         style={{ backgroundColor: film.accent || "#84cc16" }}
       />
 
-      <div className={compactMobile ? "relative z-10 space-y-1.5 sm:space-y-3" : "relative z-10 space-y-3"}>
+      <div
+        className={
+          compactMobile ? "relative z-10 space-y-1.5 sm:space-y-3" : "relative z-10 space-y-3"
+        }
+      >
         <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
-          <span className={compactMobile ? "font-sans text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-neon-ink" : "font-sans text-[11px] font-bold uppercase tracking-wider text-neon-ink"}>
+          <span
+            className={
+              compactMobile
+                ? "font-sans text-[9px] sm:text-[11px] font-bold uppercase tracking-wider text-neon-ink"
+                : "font-sans text-[11px] font-bold uppercase tracking-wider text-neon-ink"
+            }
+          >
             {film.genre} · {film.year}
           </span>
           {film.runtime && (
-            <span className={compactMobile ? "rounded-full border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[9px] sm:text-[10px] font-semibold text-neutral-300" : "rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-neutral-300"}>
+            <span
+              className={
+                compactMobile
+                  ? "rounded-full border border-white/15 bg-white/5 px-2 py-0.5 font-mono text-[9px] sm:text-[10px] font-semibold text-neutral-300"
+                  : "rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-neutral-300"
+              }
+            >
               {film.runtime}
             </span>
           )}
         </div>
 
-        <p className={compactMobile ? "font-display text-sm uppercase leading-tight text-white line-clamp-2 sm:line-clamp-none sm:text-2xl lg:text-3xl" : "font-display text-2xl uppercase leading-tight text-white lg:text-3xl"}>
+        <p
+          className={
+            compactMobile
+              ? "font-display text-sm uppercase leading-tight text-white line-clamp-2 sm:line-clamp-none sm:text-2xl lg:text-3xl"
+              : "font-display text-2xl uppercase leading-tight text-white lg:text-3xl"
+          }
+        >
           {film.tagline ? `“${film.tagline}”` : `About ${film.title}`}
         </p>
 
-        <p className={compactMobile ? "font-sans text-[10px] leading-snug text-neutral-300 line-clamp-2 sm:line-clamp-4 sm:text-xs md:text-sm" : "font-sans text-xs leading-relaxed text-neutral-300 line-clamp-4 md:text-sm"}>
+        <p
+          className={
+            compactMobile
+              ? "font-sans text-[10px] leading-snug text-neutral-300 line-clamp-2 sm:line-clamp-4 sm:text-xs md:text-sm"
+              : "font-sans text-xs leading-relaxed text-neutral-300 line-clamp-4 md:text-sm"
+          }
+        >
           {film.synopsis ||
             `Explore production stills, full cast & crew credits, and screening availability for ${film.title}.`}
         </p>
       </div>
 
-      <div className={compactMobile ? "relative z-10 mt-2.5 flex flex-wrap items-end justify-between gap-2 border-t border-white/10 pt-2 sm:mt-5 sm:gap-4 sm:pt-4" : "relative z-10 mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-white/10 pt-4"}>
+      <div
+        className={
+          compactMobile
+            ? "relative z-10 mt-2.5 flex flex-wrap items-end justify-between gap-2 border-t border-white/10 pt-2 sm:mt-5 sm:gap-4 sm:pt-4"
+            : "relative z-10 mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-white/10 pt-4"
+        }
+      >
         <div className="min-w-0 space-y-0.5">
           {film.director && (
-            <p className={compactMobile ? "truncate font-sans text-[10px] font-semibold text-neutral-200 sm:text-xs" : "truncate font-sans text-xs font-semibold text-neutral-200"}>
+            <p
+              className={
+                compactMobile
+                  ? "truncate font-sans text-[10px] font-semibold text-neutral-200 sm:text-xs"
+                  : "truncate font-sans text-xs font-semibold text-neutral-200"
+              }
+            >
               Dir. {film.director}
             </p>
           )}
           {castPreview && (
-            <p className={compactMobile ? "hidden truncate font-sans text-[11px] text-neutral-400 sm:block" : "truncate font-sans text-[11px] text-neutral-400"}>{castPreview}</p>
+            <p
+              className={
+                compactMobile
+                  ? "hidden truncate font-sans text-[11px] text-neutral-400 sm:block"
+                  : "truncate font-sans text-[11px] text-neutral-400"
+              }
+            >
+              {castPreview}
+            </p>
           )}
           {!film.director && film.release && (
-            <p className={compactMobile ? "truncate font-sans text-[10px] text-neutral-400 sm:text-xs" : "truncate font-sans text-xs text-neutral-400"}>{film.release}</p>
+            <p
+              className={
+                compactMobile
+                  ? "truncate font-sans text-[10px] text-neutral-400 sm:text-xs"
+                  : "truncate font-sans text-xs text-neutral-400"
+              }
+            >
+              {film.release}
+            </p>
           )}
         </div>
 
         <Link
           to={`/films/${film.slug}`}
-          className={compactMobile ? "inline-flex shrink-0 items-center gap-1 rounded-full bg-neon-ink px-2.5 py-1 font-sans text-[10px] font-bold uppercase tracking-wider text-black transition-opacity hover:opacity-90 sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs" : "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-neon-ink px-4 py-2 font-sans text-xs font-bold uppercase tracking-wider text-black transition-opacity hover:opacity-90"}
+          className={
+            compactMobile
+              ? "inline-flex shrink-0 items-center gap-1 rounded-full bg-neon-ink px-2.5 py-1 font-sans text-[10px] font-bold uppercase tracking-wider text-black transition-opacity hover:opacity-90 sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs"
+              : "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-neon-ink px-4 py-2 font-sans text-xs font-bold uppercase tracking-wider text-black transition-opacity hover:opacity-90"
+          }
         >
           View Film →
         </Link>
@@ -577,11 +636,7 @@ function JustifiedRowsView({
                   onClick={() => onOpen(item.frame.index)}
                 />
               ))}
-              <FilmInfoFillerCard
-                film={film}
-                flexWeight={remainingFlex}
-                compactMobile={isMobile}
-              />
+              <FilmInfoFillerCard film={film} flexWeight={remainingFlex} compactMobile={isMobile} />
             </div>
           );
         }

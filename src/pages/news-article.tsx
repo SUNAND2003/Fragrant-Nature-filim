@@ -13,7 +13,7 @@ function NewsNotFound() {
       <p className="text-lg text-muted-foreground">The requested dispatch could not be found.</p>
       <Link
         to="/news"
-        className="rounded-full bg-neon-ink px-6 py-3 font-sans text-xs font-bold uppercase tracking-tight text-white hover:opacity-90"
+        className="rounded-full bg-neon-ink px-6 py-3 font-sans text-xs font-bold uppercase tracking-tight text-primary-foreground hover:opacity-90"
       >
         ← Back to Dispatches
       </Link>
@@ -61,7 +61,7 @@ export function NewsArticlePage() {
       <article className="mx-auto max-w-[1200px] px-5 py-8 md:px-10 md:py-12">
         {/* Header Metadata */}
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full bg-neon-ink px-3 py-1 font-sans text-xs font-bold uppercase tracking-tight text-white shadow-sm">
+          <span className="rounded-full bg-neon-ink px-3 py-1 font-sans text-xs font-bold uppercase tracking-tight text-primary-foreground shadow-sm">
             {article.tag}
           </span>
           <span className="font-sans text-xs font-bold uppercase tracking-tight text-muted-foreground">
@@ -144,7 +144,7 @@ export function NewsArticlePage() {
               </div>
               <Link
                 to={`/films/${connectedFilm.slug}`}
-                className="inline-flex items-center justify-center rounded-full bg-neon-ink px-6 py-3 font-sans text-xs font-bold uppercase tracking-tight text-white transition-opacity hover:opacity-90"
+                className="inline-flex items-center justify-center rounded-full bg-neon-ink px-6 py-3 font-sans text-xs font-bold uppercase tracking-tight text-primary-foreground transition-opacity hover:opacity-90"
               >
                 Explore Movie →
               </Link>

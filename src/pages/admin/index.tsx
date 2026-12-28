@@ -30,11 +30,10 @@ function AdminShell() {
   const { admin, signOut } = useAdminAuth();
 
   return (
-    <div className="admin-shell min-h-screen bg-background text-foreground">
-      <Toaster position="top-center" richColors closeButton theme="light" />
+    <div className="admin-shell dark min-h-screen bg-black text-foreground">
+      <Toaster position="top-center" richColors closeButton theme="dark" />
 
-      {/* Black sidebar: the wordmark is white artwork, so it needs the dark plate.
-          `theme-dark` scopes the palette so every label/border stays legible on it. */}
+      {/* Black sidebar matching the full-black admin panel. */}
       <aside className="theme-dark fixed inset-y-0 left-0 z-30 hidden w-72 flex-col border-r border-border bg-black text-foreground lg:flex">
         <div className="flex flex-col gap-3.5 border-b border-border px-6 py-6">
           <img
@@ -66,7 +65,7 @@ function AdminShell() {
           ))}
         </nav>
 
-        <div className="space-y-2 border-t border-border p-4">
+        <div className="space-y-2 border-t border-border bg-black p-4">
           <NavLink
             to="/"
             className="flex items-center gap-2 px-4 py-2.5 font-sans text-xs font-bold uppercase tracking-wide text-muted-foreground hover:text-foreground"
@@ -134,11 +133,20 @@ function AdminShell() {
             <Route path="categories" element={<CategoriesSection />} />
             <Route path="category/*" element={<Navigate to="/admin/categories" replace />} />
             <Route path="category" element={<Navigate to="/admin/categories" replace />} />
-            <Route path="create-category" element={<Navigate to="/admin/categories?create=true" replace />} />
+            <Route
+              path="create-category"
+              element={<Navigate to="/admin/categories?create=true" replace />}
+            />
             <Route path="gallery/*" element={<GallerySection />} />
             <Route path="gallery" element={<GallerySection />} />
-            <Route path="subcategories/*" element={<Navigate to="/admin/categories?tab=subcategories" replace />} />
-            <Route path="subcategories" element={<Navigate to="/admin/categories?tab=subcategories" replace />} />
+            <Route
+              path="subcategories/*"
+              element={<Navigate to="/admin/categories?tab=subcategories" replace />}
+            />
+            <Route
+              path="subcategories"
+              element={<Navigate to="/admin/categories?tab=subcategories" replace />}
+            />
             <Route path="navigation/*" element={<NavigationSection />} />
             <Route path="navigation" element={<NavigationSection />} />
             <Route path="news/*" element={<NewsSection />} />

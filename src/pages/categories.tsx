@@ -96,9 +96,7 @@ export function CategoriesPage() {
   const filmCount = (categorySlug: string) => {
     const norm = categorySlug.toLowerCase();
     return films.filter(
-      (film) =>
-        film.category?.slug?.toLowerCase() === norm ||
-        film.category?._id === categorySlug,
+      (film) => film.category?.slug?.toLowerCase() === norm || film.category?._id === categorySlug,
     ).length;
   };
 
@@ -182,10 +180,10 @@ export function CategoriesPage() {
             {categories.map((category, index) => {
               const subs = subcategories.filter((sub) => {
                 const catId = typeof sub.category === "object" ? sub.category?._id : sub.category;
-                const catSlug = typeof sub.category === "object" ? sub.category?.slug?.toLowerCase() : undefined;
+                const catSlug =
+                  typeof sub.category === "object" ? sub.category?.slug?.toLowerCase() : undefined;
                 return (
-                  catId === category._id ||
-                  (catSlug && catSlug === category.slug?.toLowerCase())
+                  catId === category._id || (catSlug && catSlug === category.slug?.toLowerCase())
                 );
               });
               return (

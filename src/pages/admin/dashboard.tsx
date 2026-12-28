@@ -90,12 +90,16 @@ export function DashboardSection() {
         description="Catalogue counts, the last films touched, and the state of the API behind this panel."
         action={
           <div className="flex flex-wrap items-center gap-2">
-            <Button type="button" asChild className="rounded-none bg-neutral-900 text-white hover:bg-neutral-800">
+            <Button
+              type="button"
+              asChild
+              className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90"
+            >
               <Link to="/admin/films">
                 <Plus className="h-4 w-4" /> New film
               </Link>
             </Button>
-            <Button type="button" variant="outline" asChild className="rounded-none border-neutral-300 text-neutral-800 hover:bg-neutral-100">
+            <Button type="button" variant="outline" asChild className="rounded-none">
               <Link to="/admin/categories?create=true">
                 <Plus className="h-4 w-4" /> New category
               </Link>
@@ -111,7 +115,7 @@ export function DashboardSection() {
             <Link
               key={stat.label}
               to={stat.to}
-              className="group flex items-center justify-between gap-4 border border-border bg-card p-5 transition-colors hover:border-neon-ink"
+              className="group flex items-center justify-between gap-4 border border-border bg-card p-5 transition-colors hover:border-white/50"
             >
               <div>
                 <p className="font-display text-4xl leading-none">{stat.value}</p>
@@ -119,7 +123,7 @@ export function DashboardSection() {
                   {stat.label}
                 </p>
               </div>
-              <Icon className="h-6 w-6 shrink-0 text-muted-foreground transition-colors group-hover:text-neon-ink" />
+              <Icon className="h-6 w-6 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
             </Link>
           );
         })}

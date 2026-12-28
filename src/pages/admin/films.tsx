@@ -511,7 +511,8 @@ export function FilmsSection() {
                 Artwork by Display Section
               </p>
               <p className="mt-0.5 font-sans text-[11px] text-muted-foreground">
-                Each slot feeds a specific section of the website. Slots 1, 2, and 3 fall back to Slot 4 (Theatrical Poster) if left empty.
+                Each slot feeds a specific section of the website. Slots 1, 2, and 3 fall back to
+                Slot 4 (Theatrical Poster) if left empty.
               </p>
             </div>
 

@@ -5,7 +5,14 @@ import { useState } from "react";
 import { useFilmBySlug, useFilms } from "@/lib/content";
 import type { Film } from "@/lib/films";
 import { usePageMeta } from "@/lib/use-page-meta";
-import { FilmCard, PlayButton, Reveal, ScreenRequestButton, TrailerModal, useImageRatio } from "@/components/site";
+import {
+  FilmCard,
+  PlayButton,
+  Reveal,
+  ScreenRequestButton,
+  TrailerModal,
+  useImageRatio,
+} from "@/components/site";
 
 function FilmHeroArtwork({ film }: { film: Film }) {
   const desktopSrc = film.banner || film.poster;
@@ -36,9 +43,7 @@ function FilmHeroArtwork({ film }: { film: Film }) {
           animate={{ scale: 1.0, filter: "blur(0px)" }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           className={`absolute inset-0 h-full w-full z-[1] select-none object-cover object-center ${
-            isPortrait
-              ? "md:object-contain md:object-right md:pr-16 lg:pr-28"
-              : "md:object-fill"
+            isPortrait ? "md:object-contain md:object-right md:pr-16 lg:pr-28" : "md:object-fill"
           }`}
         />
       </picture>
@@ -84,6 +89,11 @@ export function FilmPage() {
       <section className="theme-dark">
         <div className="relative h-[100svh] w-full overflow-hidden bg-background text-foreground">
           <FilmHeroArtwork film={film} />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[2] img-shade"
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] img-shade" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[55%] bg-gradient-to-t from-black/85 via-black/45 to-transparent" />
           <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-black/75 via-black/35 to-transparent md:from-scrim/60 md:via-scrim/25 md:to-transparent" />
           <div className="relative z-10 flex h-full flex-col justify-end px-5 pb-12 pt-24 sm:px-6 sm:pb-14 md:px-10">
@@ -121,7 +131,9 @@ export function FilmPage() {
                 {film.title}
               </motion.span>
             </h1>
-            <p className="mt-2 line-clamp-2 sm:line-clamp-none text-base italic text-white/80 sm:text-xl md:text-2xl">"{film.tagline}"</p>
+            <p className="mt-2 line-clamp-2 sm:line-clamp-none text-base italic text-white/80 sm:text-xl md:text-2xl">
+              "{film.tagline}"
+            </p>
             <div className="mt-5 sm:mt-6 md:mt-8 flex flex-wrap items-center gap-4 sm:gap-6 md:gap-8">
               <PlayButton onClick={() => setOpen(true)} compact />
               <ScreenRequestButton film={film} compact />
@@ -139,7 +151,9 @@ export function FilmPage() {
           <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
             Synopsis
           </p>
-          <p className="mt-4 sm:mt-6 text-xl leading-snug sm:text-3xl md:text-5xl">{film.synopsis}</p>
+          <p className="mt-4 sm:mt-6 text-base leading-relaxed sm:text-xl md:text-2xl">
+            {film.synopsis}
+          </p>
         </Reveal>
         <Reveal delay={0.1} className="space-y-6 md:space-y-8 md:col-span-4 md:col-start-9">
           {[
@@ -172,9 +186,9 @@ export function FilmPage() {
         <h2 className="mb-6 font-display text-3xl sm:text-4xl md:mb-10 md:text-6xl">
           More <span className="text-outline">to watch</span>
         </h2>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           {more.map((f, i) => (
-            <FilmCard key={f.slug} film={f} index={i} />
+            <FilmCard key={f.slug} film={f} index={i} aspect="aspect-video" />
           ))}
         </div>
       </section>

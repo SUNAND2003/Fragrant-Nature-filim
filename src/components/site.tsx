@@ -116,9 +116,7 @@ export function SiteHeader() {
   return (
     <header
       className={`theme-dark fixed inset-x-0 top-0 z-50 text-foreground pt-[env(safe-area-inset-top)] transition-colors duration-500 ${
-        overHero
-          ? "bg-gradient-to-b from-black/80 via-black/40 to-transparent"
-          : "bg-black"
+        overHero ? "bg-gradient-to-b from-black/80 via-black/40 to-transparent" : "bg-black"
       }`}
     >
       <a
@@ -134,11 +132,7 @@ export function SiteHeader() {
           className="col-start-2 flex items-center justify-self-center"
           aria-label="Fragrant Nature — home"
         >
-          <img
-            src={logo}
-            alt="Fragrant Nature Film Productions"
-            className="w-28 sm:w-40 md:w-56"
-          />
+          <img src={logo} alt="Fragrant Nature Film Productions" className="w-28 sm:w-40 md:w-56" />
         </Link>
         <div className="col-start-3 flex items-center justify-self-end gap-0.5 sm:gap-1">
           <button
@@ -429,20 +423,28 @@ export function SiteFooter() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const addressParts = (settings.address || "Brooklyn · London · Kochi")
+    .split("·")
+    .map((part) => part.trim())
+    .filter(Boolean);
+
   return (
-    <footer className="theme-dark relative border-t border-border/80 bg-background text-foreground">
+    <footer className="theme-dark relative overflow-hidden border-t border-border/80 bg-[#050506] text-foreground">
+      {/* Subtle studio spotlight */}
+      <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-80 w-full max-w-5xl bg-gradient-to-b from-neon/[0.06] via-transparent to-transparent blur-3xl" />
+
       {/* Top Cinema Marquee Ribbon */}
-      <div className="relative overflow-hidden border-b border-border/60 bg-black/60 py-4.5 backdrop-blur-sm">
-        <div className="marquee flex w-max gap-8 whitespace-nowrap font-display text-2xl tracking-[0.04em] uppercase sm:text-3xl md:text-4xl text-foreground/90">
+      <div className="relative overflow-hidden border-b border-border/60 bg-black/70 py-4 backdrop-blur-sm">
+        <div className="marquee flex w-max gap-8 whitespace-nowrap font-display text-xl tracking-[0.04em] uppercase sm:text-3xl md:text-4xl text-foreground/90">
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex items-center gap-8">
               <span>Stories Worth The Dark</span>
               <span className="text-neon-ink text-sm sm:text-base">✦</span>
               <span className="text-outline">Cinema Without Compromise</span>
               <span className="text-accent text-sm sm:text-base">✦</span>
-              <span>Independent & Loud</span>
+              <span>Independent &amp; Loud</span>
               <span className="text-neon-ink text-sm sm:text-base">✦</span>
-              <span className="text-outline">Cannes · Sundance · Venice</span>
+              <span className="text-outline">Fragrant Nature Film Creations</span>
               <span className="text-accent text-sm sm:text-base">✦</span>
               <span>See It Big</span>
               <span className="text-neon-ink text-sm sm:text-base">✦</span>
@@ -452,13 +454,50 @@ export function SiteFooter() {
       </div>
 
       {/* Main Footer Content */}
-      <div className="relative mx-auto max-w-[1600px] px-5 py-8 sm:py-14 md:px-10 lg:py-20">
-        {/* Subtle ambient spotlight */}
-        <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-72 w-full max-w-4xl bg-gradient-to-b from-neon/[0.04] via-transparent to-transparent blur-3xl" />
+      <div className="relative mx-auto max-w-[1600px] px-5 pt-10 pb-8 sm:pt-14 sm:pb-10 md:px-10 lg:pt-20">
+        {/* Top Editorial Callout Band */}
+        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-border/70 pb-8 sm:mb-12 sm:pb-10 lg:flex-row lg:items-end">
+          <div className="space-y-3">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-white/[0.03] px-3.5 py-1.5 backdrop-blur-sm">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-neon" />
+              </span>
+              <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-foreground/90">
+                {addressParts.map((part, i) => (
+                  <span key={part}>
+                    {part}
+                    {i < addressParts.length - 1 && <span className="text-neon-ink"> · </span>}
+                  </span>
+                ))}
+              </span>
+            </div>
+            <h3 className="font-display text-3xl uppercase leading-[0.9] sm:text-5xl md:text-6xl">
+              {settings.tagline || "Stories Worth The Dark"}
+            </h3>
+          </div>
 
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              to="/films"
+              className="inline-flex items-center gap-2 rounded-full bg-neon px-5 py-2.5 font-sans text-xs font-bold uppercase tracking-wider text-primary-foreground transition-transform duration-300 hover:scale-[1.03]"
+            >
+              <span>Browse Slate</span>
+              <span>→</span>
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.03] px-5 py-2.5 font-sans text-xs font-bold uppercase tracking-wider text-foreground transition-colors duration-300 hover:border-neon hover:text-neon-ink"
+            >
+              <span>Screenings &amp; Press</span>
+            </Link>
+          </div>
+        </div>
+
+        {/* 4-Column Studio Grid */}
         <div className="relative grid gap-10 sm:grid-cols-2 sm:gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Col 1: Studio Brand & Identity (lg:col-span-4) */}
-          <div className="space-y-6 sm:col-span-2 lg:col-span-4">
+          <div className="min-w-0 space-y-5 sm:col-span-2 lg:col-span-4">
             <Link
               to="/"
               className="inline-block transition-transform duration-300 hover:scale-[1.02]"
@@ -466,7 +505,7 @@ export function SiteFooter() {
               <img
                 src={logo}
                 alt="Fragrant Nature Film Creations"
-                className="w-48 sm:w-64 md:w-72"
+                className="w-48 sm:w-60 md:w-68"
               />
             </Link>
 
@@ -475,23 +514,17 @@ export function SiteFooter() {
               unforgettable theatrical experiences built for the dark.
             </p>
 
-            {/* Studio Hubs Status Badge */}
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-border/80 bg-white/[0.03] px-3.5 py-1.5 backdrop-blur-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-neon" />
-              </span>
-              <span className="font-sans text-[11px] font-bold uppercase tracking-tight text-foreground/90">
-                {(settings.address || "Brooklyn · London · Kochi")
-                  .split("·")
-                  .map((part, i, parts) => (
-                    <span key={part}>
-                      {part.trim()}
-                      {i < parts.length - 1 && <span className="text-neon-ink"> · </span>}
-                    </span>
-                  ))}
-              </span>
-            </div>
+            {settings.phone && (
+              <p className="font-mono text-xs text-foreground/75">
+                Desk:{" "}
+                <a
+                  href={`tel:${settings.phone.replace(/[^+\d]/g, "")}`}
+                  className="text-foreground transition-colors hover:text-neon-ink"
+                >
+                  {settings.phone}
+                </a>
+              </p>
+            )}
 
             {/* Social Links */}
             <div className="flex items-center gap-2.5 pt-1">
@@ -502,7 +535,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label={s.label}
-                  className="group flex h-10 w-10 items-center justify-center rounded-full border border-border/80 bg-white/[0.02] text-muted-foreground transition-all duration-300 hover:border-neon hover:bg-neon hover:text-primary-foreground hover:shadow-lg hover:shadow-neon/20"
+                  className="group flex h-10 w-10 items-center justify-center rounded-full border border-border/80 bg-white/[0.03] text-muted-foreground transition-all duration-300 hover:border-neon hover:bg-neon hover:text-primary-foreground hover:shadow-lg hover:shadow-neon/20"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -615,10 +648,10 @@ export function SiteFooter() {
               </h4>
             </div>
 
-            <div className="space-y-3.5 text-xs text-muted-foreground">
-              <div>
-                <p className="font-sans text-[10px] font-bold uppercase tracking-tight text-foreground/80">
-                  Studio & Development
+            <div className="space-y-3 rounded-2xl border border-border/70 bg-white/[0.02] p-4 text-xs text-muted-foreground">
+              <div className="border-b border-border/50 pb-2.5">
+                <p className="font-sans text-[10px] font-bold uppercase tracking-tight text-foreground/85">
+                  Studio &amp; Development
                 </p>
                 <a
                   href={`mailto:${settings.email || "hello@fragrantnaturefilms.com"}`}
@@ -628,9 +661,9 @@ export function SiteFooter() {
                 </a>
               </div>
 
-              <div>
-                <p className="font-sans text-[10px] font-bold uppercase tracking-tight text-foreground/80">
-                  Press & Festivals
+              <div className="border-b border-border/50 pb-2.5">
+                <p className="font-sans text-[10px] font-bold uppercase tracking-tight text-foreground/85">
+                  Press &amp; Festivals
                 </p>
                 <a
                   href="mailto:press@fragrantnaturefilms.com"
@@ -641,8 +674,8 @@ export function SiteFooter() {
               </div>
 
               <div>
-                <p className="font-sans text-[10px] font-bold uppercase tracking-tight text-foreground/80">
-                  Theatrical & DCP
+                <p className="font-sans text-[10px] font-bold uppercase tracking-tight text-foreground/85">
+                  Theatrical &amp; DCP
                 </p>
                 <a
                   href="mailto:distribution@fragrantnaturefilms.com"
@@ -652,7 +685,7 @@ export function SiteFooter() {
                 </a>
               </div>
 
-              <div className="pt-2">
+              <div className="pt-1">
                 <Link
                   to="/contact"
                   className="group inline-flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-tight text-neon-ink hover:underline"
@@ -677,57 +710,69 @@ export function SiteFooter() {
               </h4>
             </div>
 
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              Secret advance screenings, festival premiere tickets, 35mm prints, and director
-              dispatches delivered direct.
-            </p>
+            <div className="rounded-2xl border border-border/70 bg-white/[0.025] p-4 space-y-3.5">
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Secret advance screenings, festival premiere tickets, 35mm prints, and director
+                dispatches delivered direct.
+              </p>
 
-            {newsletterSubmitted ? (
-              <div className="rounded-2xl border border-neon/40 bg-neon/10 p-4 text-xs">
-                <p className="font-sans font-bold uppercase tracking-tight text-neon-ink">
-                  ✦ You're On The List
-                </p>
-                <p className="mt-1 text-foreground/80">
-                  We’ve reserved your screening updates. Look for our first dispatch soon.
-                </p>
-              </div>
-            ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (newsletterEmail.trim()) setNewsletterSubmitted(true);
-                }}
-                className="space-y-3"
-              >
-                <div className="relative flex items-center rounded-xl border border-border/80 bg-black/40 transition-colors focus-within:border-neon focus-within:ring-1 focus-within:ring-neon/40">
-                  <input
-                    type="email"
-                    required
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    aria-label="Email address"
-                    autoComplete="email"
-                    placeholder="your@email.com"
-                    className="w-full min-w-0 bg-transparent px-4 py-3 text-base text-foreground placeholder:text-muted-foreground/70 focus:outline-none sm:text-xs"
-                  />
-                  <button
-                    type="submit"
-                    className="mr-1.5 shrink-0 rounded-lg bg-neon px-3.5 py-1.5 font-sans text-xs font-bold uppercase tracking-tight text-primary-foreground transition-all duration-300 hover:opacity-90 hover:shadow-sm hover:shadow-neon/30"
-                  >
-                    Join →
-                  </button>
+              {newsletterSubmitted ? (
+                <div className="rounded-xl border border-neon/40 bg-neon/10 p-3.5 text-xs">
+                  <p className="font-sans font-bold uppercase tracking-tight text-neon-ink">
+                    ✦ You&apos;re On The List
+                  </p>
+                  <p className="mt-1 text-foreground/80">
+                    We’ve reserved your screening updates. Look for our first dispatch soon.
+                  </p>
                 </div>
-                <p className="text-[10px] uppercase tracking-wider text-muted-foreground/75">
-                  Zero noise · Direct invitations · Unsubscribe anytime
-                </p>
-              </form>
-            )}
+              ) : (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (newsletterEmail.trim()) setNewsletterSubmitted(true);
+                  }}
+                  className="space-y-2.5"
+                >
+                  <div className="relative flex items-center rounded-xl border border-border/80 bg-black/50 transition-colors focus-within:border-neon focus-within:ring-1 focus-within:ring-neon/40">
+                    <input
+                      type="email"
+                      required
+                      value={newsletterEmail}
+                      onChange={(e) => setNewsletterEmail(e.target.value)}
+                      aria-label="Email address"
+                      autoComplete="email"
+                      placeholder="your@email.com"
+                      className="w-full min-w-0 bg-transparent px-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground/70 focus:outline-none sm:text-xs"
+                    />
+                    <button
+                      type="submit"
+                      className="mr-1.5 shrink-0 rounded-lg bg-neon px-3.5 py-1.5 font-sans text-xs font-bold uppercase tracking-tight text-primary-foreground transition-all duration-300 hover:opacity-90 hover:shadow-sm hover:shadow-neon/30 cursor-pointer"
+                    >
+                      Join →
+                    </button>
+                  </div>
+                  <p className="text-[10px] uppercase tracking-wider text-muted-foreground/70">
+                    Zero noise · Direct invitations · Unsubscribe anytime
+                  </p>
+                </form>
+              )}
+            </div>
           </div>
+        </div>
+
+        {/* Monumental Subtle Studio Wordmark */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none mt-10 select-none overflow-hidden border-t border-border/40 pt-6 text-center sm:mt-14 sm:pt-8"
+        >
+          <p className="whitespace-nowrap font-display text-[clamp(2.25rem,10vw,9.5rem)] uppercase leading-[0.82] tracking-[0.04em] text-white/[0.045]">
+            Fragrant Nature
+          </p>
         </div>
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-border/40 bg-black/40 px-5 py-6 md:px-10">
+      <div className="border-t border-border/50 bg-black/60 px-5 py-5 md:px-10">
         <div className="mx-auto flex max-w-[1600px] flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
             <p className="font-sans text-[11px] font-medium uppercase tracking-tight text-muted-foreground">
@@ -740,11 +785,22 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+            <div className="flex items-center gap-4 font-sans text-[11px] font-bold uppercase tracking-tight text-muted-foreground">
+              <Link to="/categories" className="transition-colors hover:text-neon-ink">
+                Categories
+              </Link>
+              <Link to="/awards" className="transition-colors hover:text-neon-ink">
+                Awards
+              </Link>
+              <Link to="/gallery" className="transition-colors hover:text-neon-ink">
+                Gallery
+              </Link>
+            </div>
             <button
               type="button"
               onClick={scrollToTop}
-              className="group inline-flex items-center gap-1.5 font-sans text-[11px] font-bold uppercase tracking-tight text-muted-foreground transition-colors hover:text-neon-ink"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-white/[0.03] px-3.5 py-1.5 font-sans text-[11px] font-bold uppercase tracking-tight text-foreground transition-colors hover:border-neon hover:text-neon-ink cursor-pointer"
             >
               <span>Back To Top</span>
               <span className="transition-transform duration-300 group-hover:-translate-y-0.5">
@@ -893,11 +949,7 @@ export function SmartRailImage({
   const [loaded, setLoaded] = useState(false);
   const { ratio, isPortrait } = useImageRatio(src);
   const useContain =
-    ratio === null
-      ? false
-      : orientation === "landscape"
-      ? isPortrait
-      : !isPortrait;
+    ratio === null ? false : orientation === "landscape" ? isPortrait : !isPortrait;
 
   const resolvedFit =
     fit === "fill"
@@ -905,12 +957,12 @@ export function SmartRailImage({
         ? "object-contain"
         : "object-fill"
       : fit === "contain"
-      ? "object-contain"
-      : fit === "cover"
-      ? "object-cover"
-      : useContain
-      ? "object-contain"
-      : "object-cover";
+        ? "object-contain"
+        : fit === "cover"
+          ? "object-cover"
+          : useContain
+            ? "object-contain"
+            : "object-cover";
 
   return (
     <>
@@ -934,6 +986,7 @@ export function SmartRailImage({
         onLoad={() => setLoaded(true)}
         className={`relative z-0 h-full w-full max-h-full max-w-full ${resolvedFit} object-center transition-transform duration-[1.2s] ease-out group-hover:scale-105 ${className}`}
       />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 img-shade" />
     </>
   );
 }
@@ -945,6 +998,7 @@ export function FilmCard({
   aspect,
   compactMobile = false,
   natural = false,
+  fit = "fill",
 }: {
   film: Film;
   index?: number;
@@ -952,9 +1006,11 @@ export function FilmCard({
   aspect?: string;
   compactMobile?: boolean;
   natural?: boolean;
+  fit?: "fill" | "cover" | "contain";
 }) {
   const ratio = natural ? "" : (aspect ?? (tall ? "aspect-[4/5]" : "aspect-[4/3]"));
-  const containerIsPortrait = natural || ratio.includes("4/5") || ratio.includes("2/3");
+  const containerIsPortrait =
+    natural || ratio.includes("4/5") || ratio.includes("3/4") || ratio.includes("2/3");
   const displaySrc = containerIsPortrait
     ? film.poster || film.banner || film.still
     : film.still || film.banner || film.poster;
@@ -964,6 +1020,12 @@ export function FilmCard({
     : imgRatio === null
       ? !containerIsPortrait && !film.still && !film.banner
       : (containerIsPortrait && !isPortrait) || (!containerIsPortrait && isPortrait);
+  const resolvedFitClass =
+    fit === "contain" || useContain
+      ? "object-contain"
+      : fit === "cover"
+        ? "object-cover"
+        : "object-fill";
 
   return (
     <Reveal delay={(index % 3) * 0.08}>
@@ -991,12 +1053,13 @@ export function FilmCard({
             className={
               natural
                 ? "relative z-0 block h-auto w-full grayscale-[20%] transition-all duration-[1.2s] ease-out group-hover:scale-105 group-hover:grayscale-0"
-                : `relative z-0 h-full w-full max-h-full max-w-full ${
-                    useContain ? "object-contain" : "object-fill"
-                  } object-center grayscale-[20%] transition-all duration-[1.2s] ease-out group-hover:scale-105 group-hover:grayscale-0`
+                : `relative z-0 h-full w-full max-h-full max-w-full ${resolvedFitClass} object-center grayscale-[20%] transition-all duration-[1.2s] ease-out group-hover:scale-105 group-hover:grayscale-0`
             }
           />
-          <div className="absolute inset-0 scrim-b opacity-80 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 img-shade opacity-90 transition-opacity duration-500 group-hover:opacity-100"
+          />
           <div
             className={`font-sans font-bold uppercase tracking-tight text-white/90 truncate ${
               compactMobile
@@ -1013,7 +1076,9 @@ export function FilmCard({
           </div>
           <div
             className={`pointer-events-none absolute ${
-              compactMobile ? "inset-x-2 bottom-2 sm:inset-x-4 sm:bottom-4" : "inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4"
+              compactMobile
+                ? "inset-x-2 bottom-2 sm:inset-x-4 sm:bottom-4"
+                : "inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4"
             }`}
           >
             <h3
@@ -1130,10 +1195,16 @@ export function TrailerModal({
                   transition={{ duration: 1.2 }}
                   className="absolute inset-0 flex items-center justify-center p-4 text-center font-display text-2xl sm:text-4xl md:text-6xl lg:text-8xl"
                 >
-                  {[film.tagline, film.title, film.laurels[0], film.release][Math.floor(t / 25) % 4]}
+                  {
+                    [film.tagline, film.title, film.laurels[0], film.release][
+                      Math.floor(t / 25) % 4
+                    ]
+                  }
                 </motion.p>
                 <div className="absolute inset-x-4 bottom-3 flex items-center gap-2 font-mono text-[9px] uppercase tracking-wider text-white sm:inset-x-6 sm:bottom-[3%] sm:gap-4 sm:text-[10px] sm:tracking-widest">
-                  <span className="truncate max-w-[160px] sm:max-w-none">Trailer — {film.title}</span>
+                  <span className="truncate max-w-[160px] sm:max-w-none">
+                    Trailer — {film.title}
+                  </span>
                   <div className="h-px flex-1 bg-white/25">
                     <div className="h-px bg-neon" style={{ width: `${t}%` }} />
                   </div>
@@ -1306,7 +1377,9 @@ export function ScreenRequestModal({
                   Screen Request
                 </h3>
                 <p className="mt-1 font-sans text-xs text-white/70">
-                  Request a screening for <strong className="text-white font-bold">{film.title}</strong> or any title from the studio catalogue.
+                  Request a screening for{" "}
+                  <strong className="text-white font-bold">{film.title}</strong> or any title from
+                  the studio catalogue.
                 </p>
               </div>
               <button
@@ -1333,18 +1406,42 @@ export function ScreenRequestModal({
                     Screening Request Dispatched
                   </h4>
                   <div className="mx-auto max-w-md rounded-lg border border-white/10 bg-white/5 p-4 text-left font-sans text-xs text-white/80 space-y-1.5">
-                    <p><strong className="text-white">Film Requested:</strong> {selectedFilm}</p>
-                    <p><strong className="text-white">Screening Type:</strong> {screeningType.toUpperCase()}</p>
-                    <p><strong className="text-white">Proposed Date:</strong> {proposedDate}</p>
-                    <p><strong className="text-white">Venue:</strong> {venueAddress}</p>
-                    <p><strong className="text-white">Expected Audience:</strong> {audienceSize}</p>
-                    <p><strong className="text-white">Admission Charged:</strong> {chargeAdmission}</p>
-                    <p><strong className="text-white">Preferred Format:</strong> {preferredFormat.toUpperCase()}</p>
-                    <p><strong className="text-white">Applicant:</strong> {fullName} ({email})</p>
-                    {organizationName && <p><strong className="text-white">Organization:</strong> {organizationName}</p>}
+                    <p>
+                      <strong className="text-white">Film Requested:</strong> {selectedFilm}
+                    </p>
+                    <p>
+                      <strong className="text-white">Screening Type:</strong>{" "}
+                      {screeningType.toUpperCase()}
+                    </p>
+                    <p>
+                      <strong className="text-white">Proposed Date:</strong> {proposedDate}
+                    </p>
+                    <p>
+                      <strong className="text-white">Venue:</strong> {venueAddress}
+                    </p>
+                    <p>
+                      <strong className="text-white">Expected Audience:</strong> {audienceSize}
+                    </p>
+                    <p>
+                      <strong className="text-white">Admission Charged:</strong> {chargeAdmission}
+                    </p>
+                    <p>
+                      <strong className="text-white">Preferred Format:</strong>{" "}
+                      {preferredFormat.toUpperCase()}
+                    </p>
+                    <p>
+                      <strong className="text-white">Applicant:</strong> {fullName} ({email})
+                    </p>
+                    {organizationName && (
+                      <p>
+                        <strong className="text-white">Organization:</strong> {organizationName}
+                      </p>
+                    )}
                   </div>
                   <p className="mx-auto max-w-md font-sans text-xs text-white/70 leading-relaxed">
-                    Thank you, <strong>{fullName}</strong>. Your screening request has been logged with our theatrical bureau. We will review print availability and reach out to <strong>{email}</strong> within 24–48 business hours.
+                    Thank you, <strong>{fullName}</strong>. Your screening request has been logged
+                    with our theatrical bureau. We will review print availability and reach out to{" "}
+                    <strong>{email}</strong> within 24–48 business hours.
                   </p>
                   <div className="pt-2">
                     <button
@@ -1463,7 +1560,11 @@ export function ScreenRequestModal({
                         onChange={(e) => setSelectedFilm(e.target.value)}
                         className="h-10 w-full border border-white/15 bg-[#141418] px-3 font-sans text-base sm:text-xs text-white focus:border-neon focus:outline-none cursor-pointer"
                       >
-                        {film.title && <option value={film.title}>{film.title} ({film.year})</option>}
+                        {film.title && (
+                          <option value={film.title}>
+                            {film.title} ({film.year})
+                          </option>
+                        )}
                         {allFilms
                           .filter((f) => f.title !== film.title)
                           .map((f) => (
@@ -1483,7 +1584,8 @@ export function ScreenRequestModal({
                         value={screeningType}
                         onChange={(e) =>
                           setScreeningType(
-                            e.target.value as "public" | "educational" | "festival" | "private/corporate" | "other",
+                            e.target.value as
+                              "public" | "educational" | "festival" | "private/corporate" | "other",
                           )
                         }
                         className="h-10 w-full border border-white/15 bg-[#141418] px-3 font-sans text-base sm:text-xs text-white focus:border-neon focus:outline-none cursor-pointer"
@@ -1569,7 +1671,9 @@ export function ScreenRequestModal({
                           </button>
                         </div>
                         {!chargeAdmission && (
-                          <p className="font-sans text-[10px] text-white/50">Please select Yes or No.</p>
+                          <p className="font-sans text-[10px] text-white/50">
+                            Please select Yes or No.
+                          </p>
                         )}
                       </div>
 
@@ -1582,7 +1686,8 @@ export function ScreenRequestModal({
                           value={preferredFormat}
                           onChange={(e) =>
                             setPreferredFormat(
-                              e.target.value as "DCP" | "digital file" | "Blu-ray" | "streaming link",
+                              e.target.value as
+                                "DCP" | "digital file" | "Blu-ray" | "streaming link",
                             )
                           }
                           className="h-10 w-full border border-white/15 bg-[#141418] px-3 font-sans text-base sm:text-xs text-white focus:border-neon focus:outline-none cursor-pointer"
@@ -1639,8 +1744,8 @@ export function ScreenRequestModal({
                           className="mt-0.5 h-4 w-4 shrink-0 rounded-none border border-white/30 bg-white/5 text-neon focus:ring-0 cursor-pointer accent-[#7CFF3D]"
                         />
                         <span className="font-sans text-xs text-white/90 leading-relaxed">
-                          I understand this is a request only and is not confirmed until approved in writing.{" "}
-                          <span className="text-neon font-bold">*</span>
+                          I understand this is a request only and is not confirmed until approved in
+                          writing. <span className="text-neon font-bold">*</span>
                         </span>
                       </label>
                     </div>
@@ -1756,11 +1861,7 @@ export function ScreenRequestButton({
       </button>
 
       {!onClick && (
-        <ScreenRequestModal
-          film={targetFilm}
-          open={open}
-          onClose={() => setOpen(false)}
-        />
+        <ScreenRequestModal film={targetFilm} open={open} onClose={() => setOpen(false)} />
       )}
     </>
   );

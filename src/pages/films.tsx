@@ -47,7 +47,8 @@ export function FilmsPage() {
       const normCat = category.toLowerCase();
       if (normCat === "all") return [];
       const scoped = subcategories.filter((s) => {
-        const catSlug = typeof s.category === "object" ? s.category?.slug?.toLowerCase() : undefined;
+        const catSlug =
+          typeof s.category === "object" ? s.category?.slug?.toLowerCase() : undefined;
         const catId = typeof s.category === "object" ? s.category?._id : s.category;
         return catSlug === normCat || catId === category;
       });
@@ -152,7 +153,7 @@ export function FilmsPage() {
 
         <motion.div
           layout
-          className="grid grid-cols-2 items-start gap-3.5 pb-10 sm:gap-5 sm:pb-16 md:grid-cols-3 md:pb-24 lg:grid-cols-4"
+          className="grid grid-cols-2 items-stretch gap-3.5 pb-10 sm:gap-5 sm:pb-16 md:grid-cols-3 md:pb-24 lg:grid-cols-4"
         >
           <AnimatePresence mode="popLayout">
             {list.map((f, i) => (
@@ -162,8 +163,9 @@ export function FilmsPage() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
+                className="h-full"
               >
-                <FilmCard film={f} index={i} natural />
+                <FilmCard film={f} index={i} aspect="aspect-[3/4]" fit="cover" />
               </motion.div>
             ))}
           </AnimatePresence>
@@ -244,7 +246,7 @@ function CatalogFillerCard({
           Stories built to outlive the screen.
         </p>
 
-        <p className="line-clamp-3 font-sans text-[10px] leading-snug text-neutral-300 sm:line-clamp-none sm:text-xs sm:leading-relaxed md:text-sm">
+        <p className="line-clamp-2 font-sans text-[10px] leading-snug text-neutral-300 sm:line-clamp-none sm:text-xs sm:leading-relaxed md:text-sm">
           Explore production stills from every release, discover our upcoming slate, or connect with
           our distribution desk for theatrical and festival screenings.
         </p>

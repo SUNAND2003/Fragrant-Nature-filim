@@ -133,7 +133,7 @@ export function SwitchInput({
       className={cn(
         "group flex cursor-pointer items-center justify-between gap-4 rounded-none border px-4 py-3.5 transition-all select-none",
         checked
-          ? "border-neutral-900 bg-neutral-900/[0.04] text-foreground shadow-2xs"
+          ? "border-primary bg-primary/[0.06] text-foreground shadow-2xs"
           : "border-border bg-background text-muted-foreground hover:border-foreground/40",
         className,
       )}
@@ -150,9 +150,7 @@ export function SwitchInput({
         <span
           className={cn(
             "rounded px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors",
-            checked
-              ? "bg-neutral-900 text-white dark:bg-white dark:text-black"
-              : "bg-neutral-200 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400",
+            checked ? "bg-primary text-primary-foreground" : "bg-secondary text-muted-foreground",
           )}
         >
           {checked ? "ON" : "OFF"}
@@ -162,15 +160,13 @@ export function SwitchInput({
       <div
         className={cn(
           "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors duration-200 ease-in-out",
-          checked
-            ? "bg-neutral-900 dark:bg-white"
-            : "bg-neutral-300 dark:bg-neutral-700",
+          checked ? "bg-primary" : "bg-white/20",
         )}
       >
         <span
           className={cn(
-            "pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow-md ring-0 transition-transform duration-200 ease-in-out dark:bg-black",
-            checked ? "translate-x-5" : "translate-x-0",
+            "pointer-events-none inline-block h-5 w-5 rounded-full shadow-md ring-0 transition-transform duration-200 ease-in-out",
+            checked ? "translate-x-5 bg-primary-foreground" : "translate-x-0 bg-foreground/80",
           )}
         />
       </div>
@@ -223,27 +219,27 @@ export function ImagePicker({
     (kind === "poster"
       ? "1000 × 1500 px (2:3 portrait)"
       : kind === "banner"
-      ? "1920 × 1080 px (16:9) or 2048 × 930 px (21:9)"
-      : kind === "still"
-      ? "1280 × 720 px (16:9 widescreen)"
-      : kind === "coming-soon"
-      ? "1000 × 1500 px (2:3 poster)"
-      : kind === "news"
-      ? "1600 × 900 px (16:9 widescreen)"
-      : kind === "gallery"
-      ? "1920 × 1200 px (16:10 cinema)"
-      : "1920 × 1080 px");
+        ? "1920 × 1080 px (16:9) or 2048 × 930 px (21:9)"
+        : kind === "still"
+          ? "1280 × 720 px (16:9 widescreen)"
+          : kind === "coming-soon"
+            ? "1000 × 1500 px (2:3 poster)"
+            : kind === "news"
+              ? "1600 × 900 px (16:9 widescreen)"
+              : kind === "gallery"
+                ? "1920 × 1200 px (16:10 cinema)"
+                : "1920 × 1080 px");
 
   const containerRatio =
     kind === "poster" || kind === "coming-soon"
       ? "h-44 w-32 aspect-[2/3]"
       : kind === "banner"
-      ? "h-24 w-52 aspect-[21/9]"
-      : kind === "still" || kind === "news"
-      ? "h-28 w-52 aspect-video"
-      : kind === "gallery"
-      ? "h-28 w-44 aspect-[16/10]"
-      : "h-32 w-44 aspect-video";
+        ? "h-24 w-52 aspect-[21/9]"
+        : kind === "still" || kind === "news"
+          ? "h-28 w-52 aspect-video"
+          : kind === "gallery"
+            ? "h-28 w-44 aspect-[16/10]"
+            : "h-32 w-44 aspect-video";
 
   const evaluateSize = (w: number, h: number) => {
     const ratio = w / h;
@@ -417,12 +413,12 @@ export function ImagePicker({
                 {kind === "poster"
                   ? "2:3 Portrait"
                   : kind === "banner"
-                  ? "16:9 / 21:9 Wide"
-                  : kind === "still" || kind === "news"
-                  ? "16:9 Widescreen"
-                  : kind === "coming-soon"
-                  ? "2:3 Poster"
-                  : "16:10 Cinema"}
+                    ? "16:9 / 21:9 Wide"
+                    : kind === "still" || kind === "news"
+                      ? "16:9 Widescreen"
+                      : kind === "coming-soon"
+                        ? "2:3 Poster"
+                        : "16:10 Cinema"}
               </span>
             </div>
           )}
@@ -495,7 +491,9 @@ export function ImagePicker({
             </div>
           )}
 
-          <p className="font-sans text-xs text-muted-foreground">…or paste a direct image URL below</p>
+          <p className="font-sans text-xs text-muted-foreground">
+            …or paste a direct image URL below
+          </p>
         </div>
       </div>
 
@@ -563,8 +561,8 @@ export function VideoPicker({
       ? meta.w < meta.h
         ? `Portrait video (${meta.w}×${meta.h}). Trailers play inside a 16:9 widescreen player (recommended 1920 × 1080 px).`
         : meta.w < 720
-        ? `Low resolution (${meta.w}×${meta.h}). Recommended 1920 × 1080 px (Full HD) MP4.`
-        : null
+          ? `Low resolution (${meta.w}×${meta.h}). Recommended 1920 × 1080 px (Full HD) MP4.`
+          : null
       : null;
 
   return (
@@ -595,7 +593,11 @@ export function VideoPicker({
           disabled={busy}
           onClick={() => fileRef.current?.click()}
         >
-          {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
+          {busy ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          ) : (
+            <Upload className="h-3.5 w-3.5" />
+          )}
           {busy ? "Uploading…" : "Upload MP4"}
         </Button>
         {value && (
@@ -714,7 +716,8 @@ export function VideoPicker({
           )}
           <div>
             <p className="font-mono text-[10px] font-bold uppercase tracking-wider">
-              Video: {meta.w} × {meta.h} px{meta.duration ? ` · ${formatDuration(meta.duration)}` : ""}
+              Video: {meta.w} × {meta.h} px
+              {meta.duration ? ` · ${formatDuration(meta.duration)}` : ""}
             </p>
             <p className="mt-0.5 text-[11px]">
               {videoWarning ?? "Ideal widescreen MP4 trailer fit."}

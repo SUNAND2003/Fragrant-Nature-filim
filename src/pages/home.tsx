@@ -1,10 +1,5 @@
 import { Link } from "react-router";
-import {
-  AnimatePresence,
-  motion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 import type { Award, Film } from "@/lib/films";
@@ -12,17 +7,19 @@ import laurelImg from "@/assets/laurel.png";
 import { useAwards, useContent, useFilmLookup, useFilms } from "@/lib/content";
 import { useLikes } from "@/lib/likes";
 import { usePageMeta } from "@/lib/use-page-meta";
-import { FilmCard, PlayButton, Reveal, ScreenRequestButton, SmartRailImage, TrailerModal, useImageRatio } from "@/components/site";
+import {
+  FilmCard,
+  PlayButton,
+  Reveal,
+  ScreenRequestButton,
+  SmartRailImage,
+  TrailerModal,
+  useImageRatio,
+} from "@/components/site";
 
 const SLIDE_DURATION = 7000;
 
-function HeroSlideArtwork({
-  film,
-}: {
-  film: Film;
-  isDriftAlt?: boolean;
-  parallaxY?: any;
-}) {
+function HeroSlideArtwork({ film }: { film: Film; isDriftAlt?: boolean; parallaxY?: any }) {
   const desktopSrc = film.banner || film.poster;
   const mobileSrc = film.poster || film.banner;
   const { isPortrait } = useImageRatio(desktopSrc);
@@ -56,12 +53,11 @@ function HeroSlideArtwork({
           fetchPriority="high"
           decoding="async"
           className={`absolute inset-0 h-full w-full select-none object-cover object-center ${
-            isPortrait
-              ? "md:object-contain md:object-right md:pr-16 lg:pr-28"
-              : "md:object-fill"
+            isPortrait ? "md:object-contain md:object-right md:pr-16 lg:pr-28" : "md:object-fill"
           }`}
         />
       </picture>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 img-shade" />
     </motion.div>
   );
 }
@@ -656,7 +652,7 @@ export function HomePage() {
                   className="group flex flex-col gap-1 border-b border-border py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4 sm:py-4 md:py-6"
                 >
                   <span
-                    className={`font-display text-2xl leading-[0.95] tracking-[-0.015em] transition-all duration-500 sm:text-4xl sm:leading-[0.82] sm:tracking-[-0.035em] md:text-6xl ${active === i ? "translate-x-1.5 sm:translate-x-4 text-neon-ink" : "text-white/85 sm:text-outline"}`}
+                    className={`font-display text-2xl leading-[0.95] tracking-[0.02em] transition-all duration-500 sm:text-4xl sm:leading-[0.86] sm:tracking-[0.03em] md:text-6xl ${active === i ? "translate-x-1.5 sm:translate-x-4 text-neon-ink" : "text-white/85 sm:text-outline"}`}
                   >
                     {f.title}
                   </span>
@@ -741,12 +737,7 @@ export function HomePage() {
               <Reveal key={n.id} delay={i * 0.1}>
                 <Link to={`/news/${n.id}`} className="group block">
                   <div className="relative aspect-video overflow-hidden rounded-2xl bg-neutral-950 flex items-center justify-center">
-                    <SmartRailImage
-                      src={dispatchImage}
-                      alt={n.title}
-                      loading="lazy"
-                      fit="fill"
-                    />
+                    <SmartRailImage src={dispatchImage} alt={n.title} loading="lazy" fit="fill" />
                   </div>
                   <p className="mt-4 font-sans text-[11px] font-bold uppercase tracking-tight text-neon-ink">
                     {n.tag} — {n.date}

@@ -332,7 +332,8 @@ export function CategoriesSection() {
     const catSlug = typeof cat === "string" ? cat : cat.slug?.toLowerCase();
     return subcategories.filter((sub) => {
       const subCatId = typeof sub.category === "object" ? sub.category?._id : sub.category;
-      const subCatSlug = typeof sub.category === "object" ? sub.category?.slug?.toLowerCase() : undefined;
+      const subCatSlug =
+        typeof sub.category === "object" ? sub.category?.slug?.toLowerCase() : undefined;
       return (catId && subCatId === catId) || (catSlug && subCatSlug === catSlug);
     });
   };
@@ -342,7 +343,8 @@ export function CategoriesSection() {
     const norm = subFilter.toLowerCase();
     return subcategories.filter((sub) => {
       const subCatId = typeof sub.category === "object" ? sub.category?._id : sub.category;
-      const subCatSlug = typeof sub.category === "object" ? sub.category?.slug?.toLowerCase() : undefined;
+      const subCatSlug =
+        typeof sub.category === "object" ? sub.category?.slug?.toLowerCase() : undefined;
       return subCatId === subFilter || (subCatSlug && subCatSlug === norm);
     });
   }, [subcategories, subFilter]);
@@ -356,7 +358,7 @@ export function CategoriesSection() {
           <div className="flex items-center gap-2">
             <Button
               type="button"
-              className="rounded-none bg-neutral-900 text-white hover:bg-neutral-800"
+              className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90"
               onClick={startCreateCategory}
             >
               <Plus className="h-4 w-4" /> New Category
@@ -364,7 +366,7 @@ export function CategoriesSection() {
             <Button
               type="button"
               variant="outline"
-              className="rounded-none border-neutral-300 text-neutral-800 hover:bg-neutral-100"
+              className="rounded-none border-border text-foreground hover:bg-secondary"
               onClick={() => startCreateSubcategory()}
             >
               <Plus className="h-4 w-4" /> New Subcategory
@@ -385,7 +387,7 @@ export function CategoriesSection() {
             aria-pressed={activeTab === "categories"}
             className={`cursor-pointer px-3.5 py-1.5 font-sans text-xs font-bold uppercase tracking-wider transition-colors ${
               activeTab === "categories"
-                ? "border-b-2 border-neutral-900 text-neutral-900 font-extrabold"
+                ? "border-b-2 border-primary text-foreground font-extrabold"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -400,7 +402,7 @@ export function CategoriesSection() {
             aria-pressed={activeTab === "subcategories"}
             className={`cursor-pointer px-3.5 py-1.5 font-sans text-xs font-bold uppercase tracking-wider transition-colors ${
               activeTab === "subcategories"
-                ? "border-b-2 border-neutral-900 text-neutral-900 font-extrabold"
+                ? "border-b-2 border-primary text-foreground font-extrabold"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -412,7 +414,7 @@ export function CategoriesSection() {
           to="/categories"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-xs text-neutral-600 hover:text-black underline"
+          className="font-mono text-xs text-muted-foreground hover:text-foreground underline"
         >
           View Public Categories →
         </Link>
@@ -421,7 +423,7 @@ export function CategoriesSection() {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,22rem)_1fr]">
         {/* Left Form: Toggle between Category and Subcategory Form */}
         <div className="space-y-4">
-          <div className="flex items-center justify-between border border-border bg-neutral-100 p-1 rounded-none">
+          <div className="flex items-center justify-between border border-border bg-secondary p-1 rounded-none">
             <button
               type="button"
               onClick={() => {
@@ -430,8 +432,8 @@ export function CategoriesSection() {
               }}
               className={`flex-1 py-1 font-sans text-xs font-bold uppercase tracking-wider text-center transition-colors cursor-pointer ${
                 formMode === "category"
-                  ? "bg-neutral-900 text-white shadow-xs"
-                  : "text-neutral-700 hover:text-black"
+                  ? "bg-primary text-primary-foreground shadow-xs"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Category Form
@@ -448,8 +450,8 @@ export function CategoriesSection() {
               }}
               className={`flex-1 py-1 font-sans text-xs font-bold uppercase tracking-wider text-center transition-colors cursor-pointer ${
                 formMode === "subcategory"
-                  ? "bg-neutral-900 text-white shadow-xs"
-                  : "text-neutral-700 hover:text-black"
+                  ? "bg-primary text-primary-foreground shadow-xs"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               Subcategory Form
@@ -545,7 +547,7 @@ export function CategoriesSection() {
               <div className="flex gap-2 pt-1">
                 <Button
                   type="submit"
-                  className="flex-1 rounded-none bg-neutral-900 text-white hover:bg-neutral-800"
+                  className="flex-1 rounded-none bg-primary text-primary-foreground hover:bg-primary/90"
                   disabled={categoryBusy}
                 >
                   {categoryBusy && <Loader2 className="animate-spin" />}
@@ -555,7 +557,7 @@ export function CategoriesSection() {
                   <Button
                     type="button"
                     variant="ghost"
-                    className="rounded-none border border-neutral-300 text-neutral-800 hover:bg-neutral-100"
+                    className="rounded-none border border-border text-foreground hover:bg-secondary"
                     onClick={startCreateCategory}
                   >
                     Cancel
@@ -631,7 +633,7 @@ export function CategoriesSection() {
               <div className="flex gap-2 pt-1">
                 <Button
                   type="submit"
-                  className="flex-1 rounded-none bg-neutral-900 text-white hover:bg-neutral-800"
+                  className="flex-1 rounded-none bg-primary text-primary-foreground hover:bg-primary/90"
                   disabled={subBusy || items.length === 0}
                 >
                   {subBusy && <Loader2 className="animate-spin" />}
@@ -641,7 +643,7 @@ export function CategoriesSection() {
                   <Button
                     type="button"
                     variant="ghost"
-                    className="rounded-none border border-neutral-300 text-neutral-800 hover:bg-neutral-100"
+                    className="rounded-none border border-border text-foreground hover:bg-secondary"
                     onClick={() => startCreateSubcategory()}
                   >
                     Cancel
@@ -684,7 +686,7 @@ export function CategoriesSection() {
                             <p className="font-sans text-base font-bold uppercase tracking-tight text-foreground">
                               {category.name}
                             </p>
-                            <span className="font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-neutral-900 text-white shadow-2xs">
+                            <span className="font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-primary text-primary-foreground shadow-2xs">
                               {catSubs.length} Subcategor{catSubs.length !== 1 ? "ies" : "y"}
                             </span>
                           </div>
@@ -698,7 +700,7 @@ export function CategoriesSection() {
                         <Button
                           type="button"
                           size="sm"
-                          className="rounded-none bg-neutral-900 text-white hover:bg-neutral-800 text-xs font-semibold cursor-pointer"
+                          className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold cursor-pointer"
                           onClick={() => {
                             if (quickCatId === category._id) {
                               setQuickCatId(null);
@@ -715,7 +717,7 @@ export function CategoriesSection() {
                           type="button"
                           size="sm"
                           variant="outline"
-                          className="rounded-none border-neutral-300 text-neutral-800 hover:bg-neutral-100"
+                          className="rounded-none border-border text-foreground hover:bg-secondary"
                           onClick={() => startEditCategory(category)}
                         >
                           <Pencil className="h-3.5 w-3.5" /> Edit
@@ -729,15 +731,15 @@ export function CategoriesSection() {
 
                     {/* Quick inline subcategory creator under this category card */}
                     {isQuickAdding && (
-                      <div className="rounded border border-neutral-300 bg-neutral-50 p-3 space-y-2 shadow-inner">
+                      <div className="rounded border border-border bg-secondary/70 p-3 space-y-2 shadow-inner">
                         <div className="flex items-center justify-between">
-                          <span className="font-sans text-xs font-bold uppercase tracking-wider text-neutral-900">
+                          <span className="font-sans text-xs font-bold uppercase tracking-wider text-foreground">
                             Create Subcategory under "{category.name}"
                           </span>
                           <button
                             type="button"
                             onClick={() => setQuickCatId(null)}
-                            className="text-xs text-neutral-500 hover:text-black font-semibold cursor-pointer"
+                            className="text-xs text-muted-foreground hover:text-foreground font-semibold cursor-pointer"
                           >
                             ✕ Close
                           </button>
@@ -753,14 +755,14 @@ export function CategoriesSection() {
                                 void handleQuickAddSubcategory(category);
                               }
                             }}
-                            className="h-8 text-xs bg-white border-neutral-300 flex-1"
+                            className="h-8 text-xs bg-background border-border flex-1"
                           />
                           <Button
                             type="button"
                             size="sm"
                             disabled={quickSubBusy}
                             onClick={() => void handleQuickAddSubcategory(category)}
-                            className="rounded-none bg-neutral-900 text-white hover:bg-neutral-800 text-xs h-8 px-3 font-semibold cursor-pointer"
+                            className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs h-8 px-3 font-semibold cursor-pointer"
                           >
                             {quickSubBusy ? (
                               <Loader2 className="h-3 w-3 animate-spin" />
@@ -777,17 +779,17 @@ export function CategoriesSection() {
                     <div className="border-t border-border/80 pt-2.5">
                       {catSubs.length > 0 ? (
                         <div className="flex flex-wrap gap-2 items-center">
-                          <span className="font-mono text-[10px] uppercase font-semibold text-neutral-500 mr-1">
+                          <span className="font-mono text-[10px] uppercase font-semibold text-muted-foreground mr-1">
                             Subcategories:
                           </span>
                           {catSubs.map((sub) => (
                             <div
                               key={sub._id}
-                              className="inline-flex items-center gap-1.5 rounded border border-neutral-300 bg-neutral-100 px-2.5 py-1 text-xs shadow-2xs"
+                              className="inline-flex items-center gap-1.5 rounded border border-border bg-secondary px-2.5 py-1 text-xs shadow-2xs"
                             >
-                              <Tag className="h-3 w-3 text-neutral-600" />
-                              <span className="font-bold text-neutral-900">{sub.name}</span>
-                              <span className="font-mono text-[10px] text-neutral-500">
+                              <Tag className="h-3 w-3 text-muted-foreground" />
+                              <span className="font-bold text-foreground">{sub.name}</span>
+                              <span className="font-mono text-[10px] text-muted-foreground">
                                 ({sub.slug})
                               </span>
                               <button
@@ -795,7 +797,7 @@ export function CategoriesSection() {
                                 onClick={() => {
                                   startEditSubcategory(sub);
                                 }}
-                                className="ml-1 rounded p-0.5 text-neutral-500 hover:bg-neutral-200 hover:text-black cursor-pointer"
+                                className="ml-1 rounded p-0.5 text-muted-foreground hover:bg-white/10 hover:text-foreground cursor-pointer"
                                 title={`Edit subcategory ${sub.name}`}
                                 aria-label={`Edit subcategory ${sub.name}`}
                               >
@@ -814,7 +816,7 @@ export function CategoriesSection() {
                           <button
                             type="button"
                             onClick={() => setQuickCatId(category._id)}
-                            className="font-semibold text-neutral-900 hover:underline cursor-pointer"
+                            className="font-semibold text-foreground hover:underline cursor-pointer"
                           >
                             + Add first subcategory
                           </button>
@@ -836,7 +838,7 @@ export function CategoriesSection() {
                 aria-pressed={subFilter === ""}
                 className={`border px-3 py-1 font-sans text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors ${
                   subFilter === ""
-                    ? "border-neutral-900 bg-neutral-900 text-white"
+                    ? "border-primary bg-primary text-primary-foreground"
                     : "border-border text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -850,7 +852,7 @@ export function CategoriesSection() {
                   aria-pressed={subFilter === category.slug}
                   className={`border px-3 py-1 font-sans text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors ${
                     subFilter === category.slug
-                      ? "border-neutral-900 bg-neutral-900 text-white"
+                      ? "border-primary bg-primary text-primary-foreground"
                       : "border-border text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -876,10 +878,10 @@ export function CategoriesSection() {
                     className="flex flex-wrap items-center justify-between gap-4 border border-border bg-card p-3 shadow-2xs"
                   >
                     <div className="flex items-center gap-3">
-                      <Tag className="h-4 w-4 text-neutral-700" />
+                      <Tag className="h-4 w-4 text-muted-foreground" />
                       <div>
                         <div className="flex items-center gap-2">
-                          <p className="font-sans text-sm font-bold uppercase tracking-tight text-neutral-900">
+                          <p className="font-sans text-sm font-bold uppercase tracking-tight text-foreground">
                             {sub.name}
                           </p>
                           <span className="font-mono text-[10px] text-muted-foreground">
@@ -888,7 +890,7 @@ export function CategoriesSection() {
                         </div>
                         <p className="font-sans text-xs text-muted-foreground">
                           Parent:{" "}
-                          <span className="font-semibold text-neutral-900">
+                          <span className="font-semibold text-foreground">
                             {sub.category?.name || "Unassigned"}
                           </span>
                         </p>
@@ -899,7 +901,7 @@ export function CategoriesSection() {
                         type="button"
                         size="sm"
                         variant="outline"
-                        className="rounded-none border-neutral-300 text-neutral-800 hover:bg-neutral-100"
+                        className="rounded-none border-border text-foreground hover:bg-secondary"
                         onClick={() => startEditSubcategory(sub)}
                       >
                         <Pencil className="h-3 w-3" /> Edit

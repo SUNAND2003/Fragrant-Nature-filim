@@ -81,30 +81,29 @@
 
 :root {
   --radius: 0rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.18 0 0);
-  --card: oklch(0.96 0 0);
-  --card-foreground: oklch(0.18 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0 0);
+  --background: oklch(0.11 0 0);
+  --foreground: oklch(0.97 0.01 100);
+  --card: oklch(0.15 0 0);
+  --card-foreground: oklch(0.97 0.01 100);
+  --popover: oklch(0.15 0 0);
+  --popover-foreground: oklch(0.97 0.01 100);
   --primary: oklch(0.93 0.22 125);
   --primary-foreground: oklch(0.15 0 0);
-  --secondary: oklch(0.94 0 0);
-  --secondary-foreground: oklch(0.18 0 0);
-  --muted: oklch(0.95 0 0);
-  --muted-foreground: oklch(0.45 0.01 100);
-  --accent: oklch(0.55 0.24 350);
+  --secondary: oklch(0.2 0 0);
+  --secondary-foreground: oklch(0.97 0.01 100);
+  --muted: oklch(0.19 0 0);
+  --muted-foreground: oklch(0.65 0.01 100);
+  --accent: oklch(0.65 0.27 350);
   --accent-foreground: oklch(0.98 0 0);
   --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0 0 0 / 12%);
-  --input: oklch(0 0 0 / 15%);
-  --ring: oklch(0.55 0.19 140);
-  /* Bright neon — fills, hovers, and text over dark imagery. */
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.93 0.22 125);
+  /* Bright neon — fills, hovers, and accent text on dark surfaces. */
   --neon: oklch(0.93 0.22 125);
-  /* Deepened neon — accent text on the white page (AA-legible). */
-  --neon-ink: oklch(0.55 0.19 140);
-  --neon-pink: oklch(0.55 0.24 350);
+  --neon-ink: oklch(0.93 0.22 125);
+  --neon-pink: oklch(0.65 0.27 350);
   /* Stays dark: gradient scrims over photos and the trailer lightbox. */
   --scrim: oklch(0.08 0 0);
 }
@@ -114,6 +113,7 @@
     border-color: var(--color-border);
   }
   html {
+    color-scheme: dark;
     scroll-behavior: smooth;
     overflow-x: hidden;
   }
@@ -158,8 +158,8 @@
 @utility font-display {
   font-family: var(--font-display);
   text-transform: uppercase;
-  letter-spacing: -0.035em;
-  line-height: 0.82;
+  letter-spacing: 0.03em;
+  line-height: 0.86;
   font-feature-settings:
     "kern" 1,
     "liga" 1;
@@ -170,7 +170,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.02em;
   line-height: 1;
 }
 
@@ -179,7 +179,7 @@
   font-size: 1.05rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.02em;
   line-height: 1.1;
 }
 
@@ -213,13 +213,30 @@
   --neon-ink: oklch(0.93 0.22 125);
 }
 
-/* High-contrast theme for the studio admin panel: crisp dark/solid buttons,
-   sharp contrast, and high-legibility accents on light backgrounds. */
-.admin-shell {
-  --primary: oklch(0.18 0 0);
-  --primary-foreground: oklch(0.99 0 0);
-  --ring: oklch(0.2 0 0);
-  --neon-ink: oklch(0.35 0.15 140);
+/* High-contrast pure black theme for the studio admin panel: black background,
+   dark neutral cards, crisp white primary actions, and clean white borders. */
+@layer base {
+  .admin-shell {
+    color-scheme: dark;
+    --background: oklch(0 0 0);
+    --foreground: oklch(0.97 0.01 100);
+    --card: oklch(0.08 0 0);
+    --card-foreground: oklch(0.97 0.01 100);
+    --popover: oklch(0.09 0 0);
+    --popover-foreground: oklch(0.97 0.01 100);
+    --primary: oklch(0.98 0 0);
+    --primary-foreground: oklch(0.08 0 0);
+    --secondary: oklch(0.15 0 0);
+    --secondary-foreground: oklch(0.97 0.01 100);
+    --muted: oklch(0.14 0 0);
+    --muted-foreground: oklch(0.68 0.01 100);
+    --accent: oklch(0.18 0 0);
+    --accent-foreground: oklch(0.98 0 0);
+    --border: oklch(1 0 0 / 14%);
+    --input: oklch(1 0 0 / 18%);
+    --ring: oklch(0.98 0 0);
+    --neon-ink: oklch(0.93 0.22 125);
+  }
 }
 
 @utility grain {
@@ -241,6 +258,15 @@
     var(--scrim) 0%,
     color-mix(in oklab, var(--scrim) 60%, transparent) 40%,
     transparent 100%
+  );
+}
+
+@utility img-shade {
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.72) 0%,
+    rgb(0 0 0 / 0.25) 55%,
+    rgb(0 0 0 / 0.2) 100%
   );
 }
 

@@ -1,3 +1,4 @@
+import path from "node:path";
 import cors from "cors";
 import express from "express";
 import { config } from "./config/env.js";
@@ -6,10 +7,12 @@ import { errorHandler, notFound } from "./middleware/error.js";
 import api from "./routes/index.js";
 
 const app = express();
+const publicUploadsDir = path.resolve(uploadsDir, "..", "..", "public", "uploads");
 
 app.use(cors({ origin: config.corsOrigins }));
 app.use(express.json({ limit: "2mb" }));
 app.use("/uploads", express.static(uploadsDir, { maxAge: "1d" }));
+app.use("/uploads", express.static(publicUploadsDir, { maxAge: "1d" }));
 
 // Root welcome / status page for developers visiting http://localhost:4000 in a browser
 app.get("/", (_req, res) => {

@@ -36,7 +36,7 @@ export function NewsPage() {
           <Link
             to={`/news/${lead.id}`}
             id={`news-${lead.id}`}
-            className={`group grid scroll-mt-28 gap-6 border-y border-border py-7 md:py-10 md:gap-8 transition-all duration-700 md:grid-cols-2 hover:bg-black/[0.015] dark:hover:bg-white/[0.015] cursor-pointer ${
+            className={`group grid scroll-mt-28 gap-6 border-y border-border py-7 md:py-10 md:gap-8 transition-all duration-700 md:grid-cols-2 hover:bg-white/[0.03] cursor-pointer ${
               hash === `#news-${lead.id}`
                 ? "rounded-2xl bg-neon-ink/5 p-4 ring-1 ring-neon-ink/50"
                 : ""
@@ -58,7 +58,9 @@ export function NewsPage() {
               <h2 className="mt-3 sm:mt-4 font-display text-3xl sm:text-4xl transition-colors duration-300 group-hover:text-neon-ink md:text-6xl">
                 {lead.title}
               </h2>
-              <p className="mt-4 sm:mt-6 text-base sm:text-lg text-muted-foreground">{lead.excerpt}</p>
+              <p className="mt-4 sm:mt-6 text-base sm:text-lg text-muted-foreground">
+                {lead.excerpt}
+              </p>
               <span className="mt-6 inline-flex items-center gap-2 font-sans text-xs font-bold uppercase tracking-tight text-foreground transition-colors group-hover:text-neon-ink">
                 Read story →
               </span>
@@ -70,7 +72,7 @@ export function NewsPage() {
             <Link
               to={`/news/${n.id}`}
               id={`news-${n.id}`}
-              className={`group relative grid scroll-mt-28 items-center gap-3 sm:gap-6 overflow-hidden border-b border-border py-6 sm:py-8 transition-all duration-700 md:grid-cols-12 hover:bg-black/[0.015] dark:hover:bg-white/[0.015] cursor-pointer ${
+              className={`group relative grid scroll-mt-28 items-center gap-3 sm:gap-6 overflow-hidden border-b border-border py-6 sm:py-8 transition-all duration-700 md:grid-cols-12 hover:bg-white/[0.03] cursor-pointer ${
                 hash === `#news-${n.id}`
                   ? "rounded-2xl bg-neon-ink/5 px-4 ring-1 ring-neon-ink/50"
                   : ""

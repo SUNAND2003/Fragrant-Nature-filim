@@ -137,7 +137,7 @@ export function ContactPage() {
             alt="Fragrant Nature Film Creations private screening lounge"
             className="kenburns h-full w-full object-cover object-center"
           />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-background/85 via-background/35 to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 img-shade" />
           <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-6 md:p-12">
             <p className="font-sans text-[11px] sm:text-xs font-bold uppercase tracking-tight text-neon-ink">
               Global Communications
@@ -181,10 +181,11 @@ export function ContactPage() {
                           type="button"
                           onClick={() => setCategory(cat.id)}
                           aria-pressed={selected}
-                          className={`rounded-full border px-3.5 py-1.5 sm:px-4 sm:py-2 font-sans text-xs font-bold uppercase tracking-tight transition-all duration-200 ${selected
-                            ? "border-neon bg-neon text-primary-foreground shadow-sm"
-                            : "border-border bg-background/50 text-foreground/80 hover:border-foreground hover:text-foreground"
-                            }`}
+                          className={`rounded-full border px-3.5 py-1.5 sm:px-4 sm:py-2 font-sans text-xs font-bold uppercase tracking-tight transition-all duration-200 ${
+                            selected
+                              ? "border-neon bg-neon text-primary-foreground shadow-sm"
+                              : "border-border bg-background/50 text-foreground/80 hover:border-foreground hover:text-foreground"
+                          }`}
                         >
                           {cat.label}
                         </button>

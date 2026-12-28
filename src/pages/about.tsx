@@ -22,6 +22,7 @@ export function AboutPage() {
           alt="Fragrant Nature Film Creations twilight location production"
           className="kenburns h-full w-full object-cover object-center"
         />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 img-shade" />
       </div>
       <section className="mx-auto grid max-w-[1600px] gap-6 px-5 py-8 sm:gap-10 sm:py-12 md:grid-cols-2 md:gap-16 md:px-10 md:py-24">
         <Reveal>
@@ -29,7 +30,10 @@ export function AboutPage() {
             Independent. Uncompromising. <span className="text-neon-ink">Loud.</span>
           </p>
         </Reveal>
-        <Reveal delay={0.1} className="space-y-5 text-base text-muted-foreground sm:space-y-6 sm:text-lg">
+        <Reveal
+          delay={0.1}
+          className="space-y-5 text-base text-muted-foreground sm:space-y-6 sm:text-lg"
+        >
           <p>
             Fragrant Nature finds, finances and releases movies by filmmakers with something urgent
             to say. We back debuts as hard as we back legends.
@@ -63,7 +67,10 @@ export function AboutPage() {
         ))}
         <div className="mt-8 grid grid-cols-3 gap-2 sm:mt-14 sm:grid-cols-4 md:mt-24 md:grid-cols-7">
           {films.map((f) => (
-            <div key={f.slug} className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl bg-neutral-950 flex items-center justify-center">
+            <div
+              key={f.slug}
+              className="relative aspect-[2/3] w-full overflow-hidden rounded-2xl bg-neutral-950 flex items-center justify-center"
+            >
               <SmartRailImage
                 src={f.poster || f.banner || f.still || ""}
                 alt={f.title}

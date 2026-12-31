@@ -2,11 +2,12 @@ import { Link } from "react-router";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
-import type { Award, Film } from "@/lib/films";
+import { toHeroCleanSrc, type Award, type Film } from "@/lib/films";
 import laurelImg from "@/assets/laurel.png";
 import { useAwards, useContent, useFilmLookup, useFilms } from "@/lib/content";
 import { useLikes } from "@/lib/likes";
 import { usePageMeta } from "@/lib/use-page-meta";
+import GhostFibers from "@/components/ghost-fibers";
 import {
   FilmCard,
   PlayButton,
@@ -20,8 +21,8 @@ import {
 const SLIDE_DURATION = 7000;
 
 function HeroSlideArtwork({ film }: { film: Film; isDriftAlt?: boolean; parallaxY?: any }) {
-  const desktopSrc = film.banner || film.poster;
-  const mobileSrc = film.poster || film.banner;
+  const desktopSrc = toHeroCleanSrc(film.banner || film.poster);
+  const mobileSrc = toHeroCleanSrc(film.poster || film.banner);
   const { isPortrait } = useImageRatio(desktopSrc);
 
   return (
@@ -309,14 +310,14 @@ function WatchNow() {
 
       <div
         ref={rowRef}
-        className="no-scrollbar flex snap-x gap-4 overflow-x-auto scroll-pl-5 px-5 pb-8 sm:pb-12 md:scroll-pl-10 md:px-10 md:pb-24"
+        className="no-scrollbar mx-auto flex max-w-[1600px] snap-x gap-4 overflow-x-auto scroll-pl-5 px-5 pb-8 sm:pb-12 md:gap-6 md:scroll-pl-10 md:px-10 md:pb-24"
       >
         {films.map((f, i) => {
           const liked = likes.includes(f.slug);
           return (
             <div
               key={f.slug}
-              className="group w-[76vw] shrink-0 snap-start sm:w-[300px] md:w-[340px]"
+              className="group w-[76vw] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] md:w-[calc((100%-3rem)/3)]"
             >
               <div className="relative aspect-video overflow-hidden rounded-2xl bg-neutral-950 flex items-center justify-center">
                 <SmartRailImage
@@ -691,23 +692,77 @@ export function HomePage() {
 
       <WatchNow />
 
-      <section>
-        <div className="mx-auto max-w-[1600px] px-5 py-8 sm:py-12 md:px-10 md:py-24">
+      <section className="relative overflow-hidden border-b border-border bg-background">
+        <div className="pointer-events-none absolute inset-0 z-0 opacity-85">
+          <GhostFibers
+            glowColor="#8b5cf6"
+            layers={3}
+            twist={1.2}
+            threads={72}
+            fiberStyle="dots"
+            depthOfField={0.85}
+            hoverEffect="focus"
+            intro
+            mouseInteraction
+            lineColor="#dfd1fc"
+            secondaryColor="#6f4ac5"
+            gradient="depth"
+            waves={1}
+            volume={0.7}
+            spread={1}
+            scale={1}
+            rotation={18}
+            perspective={0.65}
+            density={1}
+            thickness={1}
+            tips={0}
+            foldGlow={1}
+            speed={0.5}
+            flow={0.4}
+            rollSpeed={0.15}
+            focusDepth={0}
+            particles={0.5}
+            sparkle={0.5}
+            glow={0.8}
+            brightness={1}
+            vignette={0.3}
+            grain={0.06}
+            mouseStrength={1}
+            pulseOnClick
+            lightMode={false}
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-20 bg-gradient-to-b from-background to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-20 bg-gradient-to-t from-background to-transparent"
+        />
+
+        <div className="relative z-10 mx-auto max-w-[1600px] px-5 py-8 sm:py-12 md:px-10 md:py-24">
           <Reveal>
-            <p className="max-w-5xl font-display text-3xl md:text-6xl">
+            <p className="max-w-5xl font-display text-3xl drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)] md:text-6xl">
               We make movies that <span className="text-accent">refuse</span> to be ignored.
             </p>
           </Reveal>
-          <div className="mt-5 grid grid-cols-2 gap-px bg-border sm:mt-10 md:mt-16 md:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 sm:mt-10 md:mt-16 md:grid-cols-4">
             {[
               ["42", "Movies released"],
               ["118", "Festival awards"],
               ["9", "Oscar noms"],
               ["∞", "Midnight screenings"],
             ].map(([n, l], i) => (
-              <Reveal key={l} delay={i * 0.08} className="bg-background p-4 sm:p-8">
-                <p className="font-display text-4xl text-neon-ink sm:text-5xl md:text-6xl">{n}</p>
-                <p className="mt-2 font-sans text-xs font-bold uppercase tracking-tight text-muted-foreground">
+              <Reveal
+                key={l}
+                delay={i * 0.08}
+                className="border-border bg-background/20 p-4 backdrop-blur-[1px] sm:p-8 odd:border-r max-md:[&:nth-child(-n+2)]:border-b md:border-r md:last:border-r-0"
+              >
+                <p className="font-display text-4xl text-neon-ink drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:text-5xl md:text-6xl">
+                  {n}
+                </p>
+                <p className="mt-2 font-sans text-xs font-bold uppercase tracking-tight text-muted-foreground drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
                   {l}
                 </p>
               </Reveal>

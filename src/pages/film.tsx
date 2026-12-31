@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 
 import { useFilmBySlug, useFilms } from "@/lib/content";
-import type { Film } from "@/lib/films";
+import { toHeroCleanSrc, type Film } from "@/lib/films";
 import { usePageMeta } from "@/lib/use-page-meta";
 import {
   FilmCard,
@@ -15,8 +15,8 @@ import {
 } from "@/components/site";
 
 function FilmHeroArtwork({ film }: { film: Film }) {
-  const desktopSrc = film.banner || film.poster;
-  const mobileSrc = film.poster || film.banner;
+  const desktopSrc = toHeroCleanSrc(film.banner || film.poster);
+  const mobileSrc = toHeroCleanSrc(film.poster || film.banner);
   const { isPortrait } = useImageRatio(desktopSrc);
 
   return (
@@ -71,7 +71,7 @@ export function FilmPage() {
   const films = useFilms();
   const [open, setOpen] = useState(false);
 
-  const heroImageSrc = film?.banner || film?.poster;
+  const heroImageSrc = toHeroCleanSrc(film?.banner || film?.poster);
   const { ratio: heroRatio, isPortrait: heroIsPortrait } = useImageRatio(heroImageSrc);
   const isWideBanner = Boolean(film?.banner && heroRatio && heroRatio > 1.8 && !heroIsPortrait);
 

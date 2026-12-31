@@ -76,7 +76,6 @@ export function SiteHeader() {
   const socialLinks = useSocials();
   const nav = useNav();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   // Live like indicator: mirrors the shared likes store, so it fills and
   // counts up the moment a film is hearted anywhere (e.g. the hero button).
   const { likes, toggle, clear } = useLikes();
@@ -102,91 +101,85 @@ export function SiteHeader() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [likesOpen, openDropdowns]);
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 40);
-    on();
-    window.addEventListener("scroll", on);
-    return () => window.removeEventListener("scroll", on);
-  }, []);
-  // Transparent while at rest on the dark hero stages (and while the menu is
-  // shut), solid black the moment you scroll or open the menu — and solid
-  // black from the start on the light pages, where the white logo/nav would
-  // otherwise sit on white content.
-  const overHero = !scrolled && !open && (pathname === "/" || /^\/films\/[^/]+$/.test(pathname));
+  // Keep the bar transparent while browsing (no background strip).
+  // Switch to solid black only while the menu or likes drawer is open.
+  const solidHeader = open || likesOpen;
   return (
-    <header
-      className={`theme-dark fixed inset-x-0 top-0 z-50 text-foreground pt-[env(safe-area-inset-top)] transition-colors duration-500 ${
-        overHero ? "bg-gradient-to-b from-black/80 via-black/40 to-transparent" : "bg-black"
-      }`}
-    >
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:bg-neon focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-primary-foreground"
+    <>
+      <header
+        className={`theme-dark fixed inset-x-0 top-0 z-50 text-foreground pt-[env(safe-area-inset-top)] transition-colors duration-300 ${
+          solidHeader ? "bg-black" : "bg-transparent"
+        }`}
       >
-        Skip to content
-      </a>
-      <div className="mx-auto grid max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 sm:px-5 md:px-10 md:py-2">
-        <div className="col-start-1" aria-hidden />
-        <Link
-          to="/"
-          className="col-start-2 flex items-center justify-self-center"
-          aria-label="Fragrant Nature — home"
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:bg-neon focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:tracking-[0.2em] focus:text-primary-foreground"
         >
-          <img src={logo} alt="Fragrant Nature Film Productions" className="w-28 sm:w-40 md:w-56" />
-        </Link>
-        <div className="col-start-3 flex items-center justify-self-end gap-0.5 sm:gap-1">
-          <button
-            type="button"
-            onClick={() => setLikesOpen((o) => !o)}
-            aria-haspopup="dialog"
-            aria-expanded={likesOpen}
-            aria-label={
-              likedCount
-                ? `Show ${likedCount} liked movie${likedCount > 1 ? "s" : ""}`
-                : "Liked movies"
-            }
-            className={`relative p-2 sm:p-2.5 transition-colors hover:text-neon-ink ${likedCount ? "text-neon-ink" : ""}`}
+          Skip to content
+        </a>
+        <div className="mx-auto grid max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 py-2 sm:px-5 md:px-10 md:py-2">
+          <div className="col-start-1" aria-hidden />
+          <Link
+            to="/"
+            className="col-start-2 flex items-center justify-self-center transition-opacity hover:opacity-80"
+            aria-label="Fragrant Nature — home"
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill={likedCount ? "currentColor" : "none"}
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-5 w-5 md:h-6 md:w-6"
-              aria-hidden
+            <img src={logo} alt="Fragrant Nature Film Productions" className="w-28 sm:w-40 md:w-56" />
+          </Link>
+          <div className="col-start-3 flex items-center justify-self-end gap-0.5 sm:gap-1">
+            <button
+              type="button"
+              onClick={() => setLikesOpen((o) => !o)}
+              aria-haspopup="dialog"
+              aria-expanded={likesOpen}
+              aria-label={
+                likedCount
+                  ? `Show ${likedCount} liked movie${likedCount > 1 ? "s" : ""}`
+                  : "Liked movies"
+              }
+              className={`relative p-2 sm:p-2.5 transition-colors hover:text-neon-ink ${likedCount ? "text-neon-ink" : ""}`}
             >
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-            </svg>
-            {likedCount > 0 && (
-              <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-neon px-1 font-mono text-[9px] font-bold leading-none text-primary-foreground sm:-right-0.5 sm:-top-0.5">
-                {likedCount}
+              <svg
+                viewBox="0 0 24 24"
+                fill={likedCount ? "currentColor" : "none"}
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-5 w-5 md:h-6 md:w-6"
+                aria-hidden
+              >
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              {likedCount > 0 && (
+                <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-neon px-1 font-mono text-[9px] font-bold leading-none text-primary-foreground sm:-right-0.5 sm:-top-0.5">
+                  {likedCount}
+                </span>
+              )}
+            </button>
+            <button
+              onClick={() => setOpen(!open)}
+              className="p-2 sm:p-2.5 transition-colors hover:text-neon-ink"
+              aria-label="Menu"
+              aria-expanded={open}
+            >
+              <span className="relative block h-3.5 w-6 sm:h-4 sm:w-8" aria-hidden>
+                <span
+                  className={`absolute left-0 block h-0.5 w-full bg-current transition-all duration-300 ${open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"}`}
+                />
+                <span
+                  className={`absolute left-0 top-1/2 block h-0.5 w-full -translate-y-1/2 bg-current transition-all duration-300 ${open ? "opacity-0" : "opacity-100"}`}
+                />
+                <span
+                  className={`absolute left-0 block h-0.5 w-full bg-current transition-all duration-300 ${open ? "top-1/2 -translate-y-1/2 -rotate-45" : "bottom-0"}`}
+                />
               </span>
-            )}
-          </button>
-          <button
-            onClick={() => setOpen(!open)}
-            className="p-2 sm:p-2.5 transition-colors hover:text-neon-ink"
-            aria-label="Menu"
-            aria-expanded={open}
-          >
-            <span className="relative block h-3.5 w-6 sm:h-4 sm:w-8" aria-hidden>
-              <span
-                className={`absolute left-0 block h-0.5 w-full bg-current transition-all duration-300 ${open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"}`}
-              />
-              <span
-                className={`absolute left-0 top-1/2 block h-0.5 w-full -translate-y-1/2 bg-current transition-all duration-300 ${open ? "opacity-0" : "opacity-100"}`}
-              />
-              <span
-                className={`absolute left-0 block h-0.5 w-full bg-current transition-all duration-300 ${open ? "top-1/2 -translate-y-1/2 -rotate-45" : "bottom-0"}`}
-              />
-            </span>
-          </button>
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
-      {/* Liked list — opens under the header heart. */}
+      {/* Liked list — rendered outside <header> so mix-blend-difference never affects drawer colors. */}
       <AnimatePresence>
         {likesOpen && (
           <>
@@ -203,7 +196,7 @@ export function SiteHeader() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="theme-dark absolute right-4 top-full z-50 mt-2 w-[360px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-border bg-black shadow-2xl md:right-10"
+              className="theme-dark fixed right-4 top-[calc(env(safe-area-inset-top)+4.5rem)] z-[55] w-[360px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-border bg-black shadow-2xl md:right-10 md:top-[calc(env(safe-area-inset-top)+5.5rem)]"
             >
               <div className="flex items-center justify-between border-b border-border px-5 py-4">
                 <p className="font-sans text-xs font-bold uppercase tracking-tight text-neon-ink">
@@ -279,6 +272,7 @@ export function SiteHeader() {
         )}
       </AnimatePresence>
 
+      {/* Fullscreen menu — rendered outside <header> so mix-blend-difference never affects it. */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -286,7 +280,7 @@ export function SiteHeader() {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-            className="theme-dark absolute inset-x-0 top-full flex h-[calc(100dvh-100%)] flex-col items-center justify-center overflow-x-hidden overflow-y-auto bg-black px-4 py-4 sm:px-6 sm:py-6 md:px-10 md:py-8"
+            className="theme-dark fixed inset-0 z-[45] flex flex-col items-center justify-center overflow-x-hidden overflow-y-auto bg-black px-4 pb-6 pt-[calc(env(safe-area-inset-top)+4.5rem)] sm:px-6 md:px-10 md:pt-[calc(env(safe-area-inset-top)+5.5rem)]"
           >
             <div className="my-auto flex w-full max-w-2xl flex-col items-center justify-center gap-3 py-4 sm:gap-4 md:gap-5 md:py-6">
               {nav.map((n, i) => {
@@ -407,7 +401,7 @@ export function SiteHeader() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
 

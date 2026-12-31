@@ -269,10 +269,10 @@ function WatchNow() {
   };
 
   return (
-    <section className="border-b border-border">
-      <div className="mx-auto mb-5 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-8 sm:mb-6 sm:pt-12 md:mb-8 md:px-10 md:pt-24">
+    <section>
+      <div className="relative z-[1] mx-auto mb-5 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-8 sm:mb-6 sm:pt-12 md:mb-8 md:px-10 md:pt-24">
         <Reveal className="flex items-end gap-4 md:gap-6">
-          <h2 className="font-display text-4xl leading-none md:text-5xl">
+          <h2 className="font-display text-4xl leading-none drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] md:text-5xl">
             Watch
             <br />
             <span className="text-neon-ink">Now</span>
@@ -282,7 +282,7 @@ function WatchNow() {
               type="button"
               onClick={() => nudge(-1)}
               aria-label="Scroll to previous titles"
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-border transition-colors hover:border-foreground"
+              className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-background/35 backdrop-blur-sm transition-colors hover:border-foreground"
             >
               <svg viewBox="0 0 9 8" fill="currentColor" className="h-2.5 w-3" aria-hidden>
                 <path d="M8.71385 4.30769L1.17538 4.30769L4.40615 7.53846L4 8L0 4L4 0L4.40615 0.461538L1.17538 3.69231L8.71385 3.69231L8.71385 4.30769Z" />
@@ -292,7 +292,7 @@ function WatchNow() {
               type="button"
               onClick={() => nudge(1)}
               aria-label="Scroll to next titles"
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-border transition-colors hover:border-foreground"
+              className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-background/35 backdrop-blur-sm transition-colors hover:border-foreground"
             >
               <svg viewBox="0 0 10 8" fill="currentColor" className="h-2.5 w-3" aria-hidden>
                 <path d="M0.713888 3.69231L8.25235 3.69231L5.02158 0.461538L5.42773 0L9.42773 4L5.42773 8L5.02158 7.53846L8.25235 4.30769L0.713888 4.30769L0.713888 3.69231Z" />
@@ -302,7 +302,7 @@ function WatchNow() {
         </Reveal>
         <Link
           to="/films"
-          className="font-sans text-xs font-bold uppercase tracking-tight hover:underline hover:text-neon-ink"
+          className="font-sans text-xs font-bold uppercase tracking-tight drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)] hover:underline hover:text-neon-ink"
         >
           All movies →
         </Link>
@@ -310,7 +310,7 @@ function WatchNow() {
 
       <div
         ref={rowRef}
-        className="no-scrollbar mx-auto flex max-w-[1600px] snap-x gap-4 overflow-x-auto scroll-pl-5 px-5 pb-8 sm:pb-12 md:gap-6 md:scroll-pl-10 md:px-10 md:pb-24"
+        className="no-scrollbar relative z-[1] mx-auto flex max-w-[1600px] snap-x gap-4 overflow-x-auto scroll-pl-5 px-5 pb-8 sm:pb-12 md:gap-6 md:scroll-pl-10 md:px-10 md:pb-24"
       >
         {films.map((f, i) => {
           const liked = likes.includes(f.slug);
@@ -438,10 +438,10 @@ function AwardWinners() {
     .slice(0, 8);
 
   return (
-    <section className="border-b border-border">
-      <div className="mx-auto mb-5 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-8 sm:mb-6 sm:pt-12 md:px-10 md:pt-20">
+    <section>
+      <div className="relative z-[1] mx-auto mb-5 flex max-w-[1600px] flex-wrap items-end justify-between gap-4 px-5 pt-8 sm:mb-6 sm:pt-12 md:px-10 md:pt-20">
         <div className="flex items-end gap-4 md:gap-6">
-          <h2 className="font-display text-4xl uppercase leading-none md:text-5xl lg:text-6xl">
+          <h2 className="font-display text-4xl uppercase leading-none drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] md:text-5xl lg:text-6xl">
             Award
             <br />
             <span className="text-neon-ink">Winners</span>
@@ -451,7 +451,7 @@ function AwardWinners() {
               type="button"
               onClick={() => nudge(-1)}
               aria-label="Scroll to previous award winners"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-border transition-colors hover:border-foreground"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-background/35 backdrop-blur-sm transition-colors hover:border-foreground"
             >
               <svg viewBox="0 0 9 8" fill="currentColor" className="h-2.5 w-3" aria-hidden>
                 <path d="M8.71385 4.30769L1.17538 4.30769L4.40615 7.53846L4 8L0 4L4 0L4.40615 0.461538L1.17538 3.69231L8.71385 3.69231L8.71385 4.30769Z" />
@@ -461,7 +461,7 @@ function AwardWinners() {
               type="button"
               onClick={() => nudge(1)}
               aria-label="Scroll to next award winners"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-border transition-colors hover:border-foreground"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-background/35 backdrop-blur-sm transition-colors hover:border-foreground"
             >
               <svg viewBox="0 0 10 8" fill="currentColor" className="h-2.5 w-3" aria-hidden>
                 <path d="M0.713888 3.69231L8.25235 3.69231L5.02158 0.461538L5.42773 0L9.42773 4L5.42773 8L5.02158 7.53846L8.25235 4.30769L0.713888 4.30769L0.713888 3.69231Z" />
@@ -472,7 +472,7 @@ function AwardWinners() {
 
         <Link
           to="/awards"
-          className="font-sans text-xs font-bold uppercase tracking-tight hover:underline hover:text-neon-ink"
+          className="font-sans text-xs font-bold uppercase tracking-tight drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)] hover:underline hover:text-neon-ink"
         >
           All awards →
         </Link>
@@ -480,7 +480,7 @@ function AwardWinners() {
 
       <div
         ref={rowRef}
-        className="no-scrollbar flex snap-x gap-4 sm:gap-5 overflow-x-auto scroll-pl-5 px-5 pb-8 sm:pb-12 md:scroll-pl-10 md:px-10 md:pb-20"
+        className="no-scrollbar relative z-[1] flex snap-x gap-4 sm:gap-5 overflow-x-auto scroll-pl-5 px-5 pb-8 sm:pb-12 md:scroll-pl-10 md:px-10 md:pb-20"
       >
         {awardFilms.map(({ award, film: f }, index) => {
           const liked = likes.includes(f.slug);
@@ -690,88 +690,87 @@ export function HomePage() {
         </div>
       </section>
 
-      <WatchNow />
-
-      <section className="relative overflow-hidden border-b border-border bg-background">
-        <div className="pointer-events-none absolute inset-0 z-0 opacity-85">
-          <GhostFibers
-            glowColor="#8b5cf6"
-            layers={3}
-            twist={1.2}
-            threads={72}
-            fiberStyle="dots"
-            depthOfField={0.85}
-            hoverEffect="focus"
-            intro
-            mouseInteraction
-            lineColor="#dfd1fc"
-            secondaryColor="#6f4ac5"
-            gradient="depth"
-            waves={1}
-            volume={0.7}
-            spread={1}
-            scale={1}
-            rotation={18}
-            perspective={0.65}
-            density={1}
-            thickness={1}
-            tips={0}
-            foldGlow={1}
-            speed={0.5}
-            flow={0.4}
-            rollSpeed={0.15}
-            focusDepth={0}
-            particles={0.5}
-            sparkle={0.5}
-            glow={0.8}
-            brightness={1}
-            vignette={0.3}
-            grain={0.06}
-            mouseStrength={1}
-            pulseOnClick
-            lightMode={false}
-          />
-        </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-20 bg-gradient-to-b from-background to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-20 bg-gradient-to-t from-background to-transparent"
-        />
-
-        <div className="relative z-10 mx-auto max-w-[1600px] px-5 py-8 sm:py-12 md:px-10 md:py-24">
-          <Reveal>
-            <p className="max-w-5xl font-display text-3xl drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)] md:text-6xl">
-              We make movies that <span className="text-accent">refuse</span> to be ignored.
-            </p>
-          </Reveal>
-          <div className="mt-5 grid grid-cols-2 sm:mt-10 md:mt-16 md:grid-cols-4">
-            {[
-              ["42", "Movies released"],
-              ["118", "Festival awards"],
-              ["9", "Oscar noms"],
-              ["∞", "Midnight screenings"],
-            ].map(([n, l], i) => (
-              <Reveal
-                key={l}
-                delay={i * 0.08}
-                className="border-border bg-background/20 p-4 backdrop-blur-[1px] sm:p-8 odd:border-r max-md:[&:nth-child(-n+2)]:border-b md:border-r md:last:border-r-0"
-              >
-                <p className="font-display text-4xl text-neon-ink drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:text-5xl md:text-6xl">
-                  {n}
-                </p>
-                <p className="mt-2 font-sans text-xs font-bold uppercase tracking-tight text-muted-foreground drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
-                  {l}
-                </p>
-              </Reveal>
-            ))}
+      <div className="relative overflow-x-clip bg-background">
+        {/* One sticky viewport-sized GhostFibers canvas flowing seamlessly across Watch Now, Stats & Award Winners */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+          <div className="sticky top-0 h-[100svh] w-full overflow-hidden opacity-75">
+            <GhostFibers
+              glowColor="#8b5cf6"
+              layers={3}
+              twist={1.2}
+              threads={72}
+              fiberStyle="dots"
+              depthOfField={0.85}
+              hoverEffect="focus"
+              intro
+              mouseInteraction
+              lineColor="#dfd1fc"
+              secondaryColor="#6f4ac5"
+              gradient="depth"
+              waves={1}
+              volume={0.7}
+              spread={1}
+              scale={1}
+              rotation={18}
+              perspective={0.65}
+              density={1}
+              thickness={1}
+              tips={0}
+              foldGlow={1}
+              speed={0.5}
+              flow={0.4}
+              rollSpeed={0.15}
+              focusDepth={0}
+              particles={0.5}
+              sparkle={0.5}
+              glow={0.8}
+              brightness={1}
+              vignette={0.3}
+              grain={0.06}
+              mouseStrength={1}
+              pulseOnClick
+              lightMode={false}
+            />
           </div>
+          <div className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-background via-background/70 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-background via-background/70 to-transparent" />
         </div>
-      </section>
 
-      <AwardWinners />
+        <WatchNow />
+
+        <section>
+          <div className="relative z-[1] mx-auto max-w-[1600px] px-5 py-8 sm:py-12 md:px-10 md:py-24">
+            <Reveal>
+              <p className="max-w-5xl font-display text-3xl drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)] md:text-6xl">
+                We make movies that <span className="text-accent">refuse</span> to be ignored.
+              </p>
+            </Reveal>
+            <div className="mt-5 grid grid-cols-2 sm:mt-10 md:mt-16 md:grid-cols-4">
+              {[
+                ["42", "Movies released"],
+                ["118", "Festival awards"],
+                ["9", "Oscar noms"],
+                ["∞", "Midnight screenings"],
+              ].map(([n, l], i) => (
+                <Reveal
+                  key={l}
+                  delay={i * 0.08}
+                  className="border-border/70 bg-background/20 p-4 backdrop-blur-[1px] sm:p-8 odd:border-r max-md:[&:nth-child(-n+2)]:border-b md:border-r md:last:border-r-0"
+                >
+                  <p className="font-display text-4xl text-neon-ink drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:text-5xl md:text-6xl">
+                    {n}
+                  </p>
+                  <p className="mt-2 font-sans text-xs font-bold uppercase tracking-tight text-muted-foreground drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
+                    {l}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <AwardWinners />
+      </div>
 
       <section className="mx-auto max-w-[1600px] px-5 py-8 sm:py-12 md:px-10 md:py-24">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4 sm:mb-8 md:mb-10">

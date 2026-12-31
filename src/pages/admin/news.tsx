@@ -159,7 +159,7 @@ export function NewsSection() {
         title="News"
         description="Studio announcements, festival dispatches and trailer drops. Drafts stay hidden from the public site until published."
         action={
-          <Button type="button" className="rounded-none" onClick={startCreate}>
+          <Button type="button" className="rounded-md" onClick={startCreate}>
             <Plus /> New article
           </Button>
         }
@@ -168,7 +168,7 @@ export function NewsSection() {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,24rem)_1fr]">
         <form
           onSubmit={(event) => void submit(event)}
-          className="space-y-5 border border-border bg-card p-5"
+          className="space-y-5 rounded-lg border border-border bg-card p-5"
         >
           <p className="font-display text-xl uppercase">
             {editingId ? "Edit article" : "New article"}
@@ -279,7 +279,7 @@ export function NewsSection() {
             />
           </Field>
 
-          <div className="space-y-4 border border-border bg-background p-4">
+          <div className="space-y-4 rounded-md border border-input bg-secondary/70 p-4">
             <p className="font-sans text-xs font-bold uppercase tracking-widest text-muted-foreground">
               Pull quote
             </p>
@@ -308,12 +308,12 @@ export function NewsSection() {
           />
 
           <div className="flex gap-2">
-            <Button type="submit" className="flex-1 rounded-none" disabled={busy}>
+            <Button type="submit" className="flex-1 rounded-md" disabled={busy}>
               {busy && <Loader2 className="animate-spin" />}
               {editingId ? "Save changes" : "Create article"}
             </Button>
             {editingId && (
-              <Button type="button" variant="ghost" className="rounded-none" onClick={startCreate}>
+              <Button type="button" variant="ghost" className="rounded-md" onClick={startCreate}>
                 Cancel
               </Button>
             )}
@@ -331,10 +331,10 @@ export function NewsSection() {
             items.map((article) => (
               <div
                 key={article._id}
-                className="flex flex-wrap items-center justify-between gap-4 border border-border bg-card px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-card px-4 py-3"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="h-14 w-22 shrink-0 overflow-hidden border border-border bg-neutral-950 flex items-center justify-center rounded-xs">
+                  <div className="flex h-14 w-22 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-border bg-secondary">
                     {article.image ? (
                       <img
                         src={article.image}
@@ -376,7 +376,7 @@ export function NewsSection() {
                     type="button"
                     size="sm"
                     variant="outline"
-                    className="rounded-none"
+                    className="rounded-md border-input bg-secondary hover:bg-accent"
                     onClick={() => startEdit(article)}
                   >
                     <Pencil /> Edit

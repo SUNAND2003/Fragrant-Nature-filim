@@ -93,13 +93,18 @@ export function DashboardSection() {
             <Button
               type="button"
               asChild
-              className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90"
+              className="rounded-md bg-primary text-primary-foreground hover:bg-primary/90"
             >
               <Link to="/admin/films">
                 <Plus className="h-4 w-4" /> New film
               </Link>
             </Button>
-            <Button type="button" variant="outline" asChild className="rounded-none">
+            <Button
+              type="button"
+              variant="outline"
+              asChild
+              className="rounded-md border-input bg-secondary hover:bg-accent"
+            >
               <Link to="/admin/categories?create=true">
                 <Plus className="h-4 w-4" /> New category
               </Link>
@@ -115,7 +120,7 @@ export function DashboardSection() {
             <Link
               key={stat.label}
               to={stat.to}
-              className="group flex items-center justify-between gap-4 border border-border bg-card p-5 transition-colors hover:border-white/50"
+              className="group flex items-center justify-between gap-4 rounded-lg border border-border bg-card p-5 transition-colors hover:border-muted-foreground/50"
             >
               <div>
                 <p className="font-display text-4xl leading-none">{stat.value}</p>
@@ -123,21 +128,23 @@ export function DashboardSection() {
                   {stat.label}
                 </p>
               </div>
-              <Icon className="h-6 w-6 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-input bg-secondary text-muted-foreground transition-colors group-hover:text-foreground">
+                <Icon className="h-5 w-5" />
+              </span>
             </Link>
           );
         })}
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
-        <section className="border border-border bg-card p-5">
+        <section className="rounded-lg border border-border bg-card p-5">
           <h2 className="font-display text-xl uppercase">Catalogue at a glance</h2>
 
           <div className="mt-4 grid grid-cols-3 gap-3">
             {glance.map((item) => (
               <div
                 key={item.label}
-                className="border border-border bg-background px-3 py-3 text-center"
+                className="rounded-md border border-input bg-muted px-3 py-3 text-center"
               >
                 <p className="font-display text-2xl leading-none">{item.value}</p>
                 <p className="mt-2 font-sans text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
@@ -184,7 +191,7 @@ export function DashboardSection() {
           )}
         </section>
 
-        <section className="border border-border bg-card p-5">
+        <section className="rounded-lg border border-border bg-card p-5">
           <h2 className="font-display text-xl uppercase">System</h2>
 
           <div className="mt-2">
@@ -212,7 +219,7 @@ export function DashboardSection() {
           </div>
 
           {source === "static" && (
-            <p className="mt-4 border border-destructive/50 bg-destructive/10 px-3 py-2 font-sans text-xs text-foreground">
+            <p className="mt-4 rounded-md border border-destructive/50 bg-destructive/10 px-3 py-2 font-sans text-xs text-foreground">
               The site is rendering the bundled catalogue instead of live data. Start the API with{" "}
               <code className="text-neon-ink">npm run backend</code> (and run{" "}
               <code className="text-neon-ink">npm run seed</code> once) to go live.

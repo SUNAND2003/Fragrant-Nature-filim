@@ -271,7 +271,7 @@ export function FilmsSection() {
         title="Films"
         description="The catalogue: artwork, billing, festival laurels and where each title sits in the slate."
         action={
-          <Button type="button" className="rounded-none" onClick={startCreate}>
+          <Button type="button" className="rounded-md" onClick={startCreate}>
             <Plus /> New film
           </Button>
         }
@@ -280,7 +280,7 @@ export function FilmsSection() {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,26rem)_1fr]">
         <form
           onSubmit={(event) => void submit(event)}
-          className="space-y-5 border border-border bg-card p-5"
+          className="space-y-5 rounded-lg border border-border bg-card p-5"
         >
           <p className="font-display text-xl uppercase">{editingId ? "Edit film" : "New film"}</p>
 
@@ -375,7 +375,7 @@ export function FilmsSection() {
           )}
 
           <Field label="Subcategories">
-            <div className="max-h-44 space-y-1 overflow-y-auto border border-border bg-background p-2">
+            <div className="max-h-44 space-y-1 overflow-y-auto rounded-md border border-input bg-muted p-2">
               {visibleSubcategories.length === 0 ? (
                 <p className="px-1 py-1 font-sans text-xs text-muted-foreground">
                   {subcategories.length === 0 ? (
@@ -472,7 +472,7 @@ export function FilmsSection() {
                   aria-label="Film accent color"
                   value={form.accent}
                   onChange={(event) => setForm({ ...form, accent: event.target.value })}
-                  className="h-11 w-12 shrink-0 cursor-pointer border border-border bg-background"
+                  className="h-11 w-12 shrink-0 cursor-pointer rounded-md border border-input bg-muted"
                 />
                 <TextInput
                   id="film-accent"
@@ -505,7 +505,7 @@ export function FilmsSection() {
             />
           </Field>
 
-          <div className="space-y-4 border border-border/80 bg-background/40 p-4">
+          <div className="space-y-4 rounded-md border border-border/80 bg-secondary/60 p-4">
             <div className="border-b border-border pb-2.5">
               <p className="font-display text-sm uppercase tracking-wider text-foreground">
                 Artwork by Display Section
@@ -590,12 +590,12 @@ export function FilmsSection() {
           </div>
 
           <div className="flex gap-2">
-            <Button type="submit" className="flex-1 rounded-none" disabled={busy}>
+            <Button type="submit" className="flex-1 rounded-md" disabled={busy}>
               {busy && <Loader2 className="animate-spin" />}
               {editingId ? "Save changes" : "Create film"}
             </Button>
             {editingId && (
-              <Button type="button" variant="ghost" className="rounded-none" onClick={startCreate}>
+              <Button type="button" variant="ghost" className="rounded-md" onClick={startCreate}>
                 Cancel
               </Button>
             )}
@@ -618,10 +618,10 @@ export function FilmsSection() {
               return (
                 <div
                   key={film._id ?? film.slug}
-                  className="flex flex-wrap items-center justify-between gap-4 border border-border bg-card px-4 py-3"
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-card px-4 py-3"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="h-20 w-14 shrink-0 overflow-hidden border border-border bg-neutral-950 flex items-center justify-center">
+                    <div className="flex h-20 w-14 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-border bg-secondary">
                       {film.poster ? (
                         <img
                           src={film.poster}
@@ -647,40 +647,40 @@ export function FilmsSection() {
                         {subNames ? ` · ${subNames}` : ""}
                       </p>
                       <div className="mt-1.5 flex flex-wrap gap-1.5">
-                        <span className="border border-border px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                        <span className="rounded-sm border border-border px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                           {film.status === "upcoming" ? "Upcoming" : "Now showing"}
                         </span>
                         {film.featured && (
-                          <span className="border border-neon-ink px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-neon-ink">
+                          <span className="rounded-sm border border-neon-ink px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-neon-ink">
                             Featured
                           </span>
                         )}
                         {film.screenRequest !== false ? (
-                          <span className="border border-emerald-500/40 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-emerald-400">
+                          <span className="rounded-sm border border-emerald-500/40 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-emerald-400">
                             Screen Request ON
                           </span>
                         ) : (
-                          <span className="border border-border px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                          <span className="rounded-sm border border-border px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                             Screen Request OFF
                           </span>
                         )}
                         {film.banner && (
-                          <span className="border border-sky-500/40 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-sky-400">
+                          <span className="rounded-sm border border-sky-500/40 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-sky-400">
                             Banner
                           </span>
                         )}
                         {film.still && (
-                          <span className="border border-purple-500/40 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-purple-400">
+                          <span className="rounded-sm border border-purple-500/40 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-purple-400">
                             Still
                           </span>
                         )}
                         {film.comingSoonBanner && (
-                          <span className="border border-cyan-500/40 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-cyan-400">
+                          <span className="rounded-sm border border-cyan-500/40 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-cyan-400">
                             Coming Soon
                           </span>
                         )}
                         {film.trailer && (
-                          <span className="border border-amber-500/40 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-amber-400">
+                          <span className="rounded-sm border border-amber-500/40 px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-amber-400">
                             Trailer
                           </span>
                         )}
@@ -692,7 +692,7 @@ export function FilmsSection() {
                       type="button"
                       size="sm"
                       variant="outline"
-                      className="rounded-none"
+                      className="rounded-md border-input bg-secondary hover:bg-accent"
                       onClick={() => startEdit(film)}
                     >
                       <Pencil /> Edit

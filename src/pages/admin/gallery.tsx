@@ -472,7 +472,7 @@ export function GallerySection() {
             <Button
               asChild
               variant="outline"
-              className="rounded-none border-border text-foreground hover:bg-secondary font-semibold"
+              className="rounded-md border-input bg-secondary text-foreground hover:bg-accent font-semibold"
             >
               <Link to="/gallery" target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="h-4 w-4" /> Visit Gallery
@@ -480,7 +480,7 @@ export function GallerySection() {
             </Button>
             <Button
               type="button"
-              className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm font-semibold"
+              className="rounded-md bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm font-semibold"
               onClick={startCreate}
             >
               <Plus className="h-4 w-4" /> New photo set
@@ -493,7 +493,7 @@ export function GallerySection() {
         {/* Left Form: Create / Edit Photo Set */}
         <form
           onSubmit={(event) => void submit(event)}
-          className="space-y-6 border border-border bg-card p-5"
+          className="space-y-6 rounded-lg border border-border bg-card p-5"
         >
           <div className="flex items-center justify-between border-b border-border pb-3">
             <p className="font-display text-xl uppercase text-foreground">
@@ -600,7 +600,7 @@ export function GallerySection() {
                     size="sm"
                     disabled={posterUploading}
                     onClick={() => posterFileRef.current?.click()}
-                    className="rounded-none border-border text-xs px-3 h-10 shrink-0 cursor-pointer hover:bg-secondary"
+                    className="h-11 shrink-0 rounded-md border-input bg-secondary px-3 text-xs cursor-pointer hover:bg-accent"
                     title="Upload poster image from computer"
                   >
                     {posterUploading ? (
@@ -654,10 +654,10 @@ export function GallerySection() {
               setIsDragging(false);
               void handleUploadMultiple(e.dataTransfer.files);
             }}
-            className={`space-y-3 rounded-none border p-4 transition-colors ${
+            className={`space-y-3 rounded-md border p-4 transition-colors ${
               isDragging
                 ? "border-primary bg-secondary ring-2 ring-primary/20"
-                : "border-border bg-background/80"
+                : "border-input bg-secondary/70"
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -683,7 +683,7 @@ export function GallerySection() {
                   type="button"
                   disabled={multiUploading}
                   onClick={() => multiFileRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 rounded-none border border-primary bg-primary px-2.5 py-1 font-mono text-[10px] font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-50 cursor-pointer shadow-2xs"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-primary bg-primary px-2.5 py-1 font-mono text-[10px] font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-50 cursor-pointer shadow-2xs"
                   title="Upload image files directly to this photo set"
                 >
                   {multiUploading ? (
@@ -757,7 +757,7 @@ export function GallerySection() {
             ) : (
               <div
                 onClick={() => multiFileRef.current?.click()}
-                className="cursor-pointer border border-dashed border-border p-4 text-center font-sans text-xs text-muted-foreground hover:border-primary hover:bg-secondary/50 transition-colors"
+                className="cursor-pointer rounded-md border border-dashed border-input bg-muted/40 p-4 text-center font-sans text-xs text-muted-foreground hover:border-primary hover:bg-secondary/50 transition-colors"
               >
                 <Upload className="mx-auto h-5 w-5 text-muted-foreground mb-1" />
                 <p className="font-medium text-foreground">No photos in this set yet</p>
@@ -804,7 +804,7 @@ export function GallerySection() {
                   type="button"
                   size="sm"
                   onClick={() => void handleAddImage()}
-                  className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold h-9 px-3 shadow-xs cursor-pointer"
+                  className="rounded-md bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold h-9 px-3 shadow-xs cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" /> Add URL
                 </Button>
@@ -815,7 +815,7 @@ export function GallerySection() {
           <div className="flex gap-2 pt-2">
             <Button
               type="submit"
-              className="flex-1 rounded-none bg-primary text-primary-foreground hover:bg-primary/90 font-semibold py-2.5 shadow-xs cursor-pointer"
+              className="flex-1 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 font-semibold py-2.5 shadow-xs cursor-pointer"
               disabled={busy}
             >
               {busy && <Loader2 className="h-4 w-4 animate-spin" />}
@@ -825,7 +825,7 @@ export function GallerySection() {
               <Button
                 type="button"
                 variant="ghost"
-                className="rounded-none border border-border text-foreground hover:bg-secondary"
+                className="rounded-md border border-input text-foreground hover:bg-secondary"
                 onClick={startCreate}
               >
                 Cancel
@@ -853,7 +853,7 @@ export function GallerySection() {
               return (
                 <div
                   key={item._id}
-                  className={`border border-border bg-card p-4 transition-all shadow-2xs ${
+                  className={`rounded-lg border border-border bg-card p-4 transition-all shadow-2xs ${
                     item.visible ? "" : "opacity-60"
                   }`}
                 >
@@ -866,7 +866,7 @@ export function GallerySection() {
                           size="sm"
                           variant="ghost"
                           aria-label={`Move ${item.filmTitle} up`}
-                          className="h-6 w-7 rounded-none px-0 hover:bg-secondary"
+                          className="h-6 w-7 rounded-sm px-0 hover:bg-secondary"
                           disabled={index === 0}
                           onClick={() => void move(index, -1)}
                         >
@@ -877,7 +877,7 @@ export function GallerySection() {
                           size="sm"
                           variant="ghost"
                           aria-label={`Move ${item.filmTitle} down`}
-                          className="h-6 w-7 rounded-none px-0 hover:bg-secondary"
+                          className="h-6 w-7 rounded-sm px-0 hover:bg-secondary"
                           disabled={index === items.length - 1}
                           onClick={() => void move(index, 1)}
                         >
@@ -908,7 +908,7 @@ export function GallerySection() {
                         type="button"
                         size="sm"
                         variant="outline"
-                        className="rounded-none border-border text-foreground hover:bg-secondary"
+                        className="rounded-md border-input bg-secondary text-foreground hover:bg-accent"
                         aria-label={`${item.visible ? "Hide" : "Show"} ${item.filmTitle}`}
                         onClick={() => void toggleVisibility(item)}
                       >
@@ -923,7 +923,7 @@ export function GallerySection() {
                         type="button"
                         size="sm"
                         variant="outline"
-                        className="rounded-none border-border text-foreground hover:bg-secondary"
+                        className="rounded-md border-input bg-secondary text-foreground hover:bg-accent"
                         onClick={() => startEdit(item)}
                       >
                         <Pencil className="h-3.5 w-3.5" /> Edit
@@ -931,7 +931,7 @@ export function GallerySection() {
                       <Button
                         type="button"
                         size="sm"
-                        className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold"
+                        className="rounded-md bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold"
                         onClick={() => {
                           setQuickAddId(isQuickAdding ? null : item._id);
                           setQuickImageUrl("");
@@ -944,7 +944,7 @@ export function GallerySection() {
                         asChild
                         size="sm"
                         variant="outline"
-                        className="rounded-none border-border text-foreground hover:bg-secondary"
+                        className="rounded-md border-input bg-secondary text-foreground hover:bg-accent"
                       >
                         <Link
                           to={`/films/${item.filmSlug}`}
@@ -995,7 +995,7 @@ export function GallerySection() {
                               void handleQuickAddImage(item);
                             }
                           }}
-                          className="h-8 text-xs bg-background border-border"
+                          className="h-8 text-xs"
                         />
                         <input
                           ref={quickFileRef}
@@ -1010,7 +1010,7 @@ export function GallerySection() {
                           size="sm"
                           disabled={quickUploading}
                           onClick={() => quickFileRef.current?.click()}
-                          className="rounded-none border-border text-xs h-8 px-2.5 cursor-pointer bg-background hover:bg-secondary"
+                          className="rounded-md border-input text-xs h-8 px-2.5 cursor-pointer bg-muted hover:bg-accent"
                           title="Upload image file from computer"
                         >
                           {quickUploading ? (
@@ -1029,14 +1029,14 @@ export function GallerySection() {
                               void handleQuickAddImage(item);
                             }
                           }}
-                          className="h-8 text-xs bg-background border-border"
+                          className="h-8 text-xs"
                         />
                         <Button
                           type="button"
                           size="sm"
                           disabled={quickBusy}
                           onClick={() => void handleQuickAddImage(item)}
-                          className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs h-8 px-3 font-semibold cursor-pointer"
+                          className="rounded-md bg-primary text-primary-foreground hover:bg-primary/90 text-xs h-8 px-3 font-semibold cursor-pointer"
                         >
                           {quickBusy ? (
                             <Loader2 className="h-3 w-3 animate-spin" />

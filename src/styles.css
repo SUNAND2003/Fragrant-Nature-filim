@@ -213,28 +213,30 @@
   --neon-ink: oklch(0.93 0.22 125);
 }
 
-/* High-contrast pure black theme for the studio admin panel: black background,
-   dark neutral cards, crisp white primary actions, and clean white borders. */
+/* Studio admin panel palette: pure black canvas with #121315 cards, #141516
+   subtle surfaces, #17181a inputs, #252527 borders, #f4f4f5 text, #8a8f98 muted
+   labels, and rounded corners scoped to .admin-shell. */
 @layer base {
   .admin-shell {
     color-scheme: dark;
-    --background: oklch(0 0 0);
-    --foreground: oklch(0.97 0.01 100);
-    --card: oklch(0.08 0 0);
-    --card-foreground: oklch(0.97 0.01 100);
-    --popover: oklch(0.09 0 0);
-    --popover-foreground: oklch(0.97 0.01 100);
-    --primary: oklch(0.98 0 0);
-    --primary-foreground: oklch(0.08 0 0);
-    --secondary: oklch(0.15 0 0);
-    --secondary-foreground: oklch(0.97 0.01 100);
-    --muted: oklch(0.14 0 0);
-    --muted-foreground: oklch(0.68 0.01 100);
-    --accent: oklch(0.18 0 0);
-    --accent-foreground: oklch(0.98 0 0);
-    --border: oklch(1 0 0 / 14%);
-    --input: oklch(1 0 0 / 18%);
-    --ring: oklch(0.98 0 0);
+    --radius: 0.75rem;
+    --background: #000000;
+    --foreground: #f4f4f5;
+    --card: #121315;
+    --card-foreground: #f4f4f5;
+    --popover: #121315;
+    --popover-foreground: #f4f4f5;
+    --primary: #f4f4f5;
+    --primary-foreground: #08090b;
+    --secondary: #141516;
+    --secondary-foreground: #f4f4f5;
+    --muted: #17181a;
+    --muted-foreground: #8a8f98;
+    --accent: #1c1d1f;
+    --accent-foreground: #f4f4f5;
+    --border: #252527;
+    --input: #272729;
+    --ring: #f4f4f5;
     --neon-ink: oklch(0.93 0.22 125);
   }
 }

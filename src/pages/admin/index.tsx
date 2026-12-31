@@ -33,15 +33,15 @@ function AdminShell() {
     <div className="admin-shell dark min-h-screen bg-black text-foreground">
       <Toaster position="top-center" richColors closeButton theme="dark" />
 
-      {/* Black sidebar matching the full-black admin panel. */}
-      <aside className="theme-dark fixed inset-y-0 left-0 z-30 hidden w-72 flex-col border-r border-border bg-black text-foreground lg:flex">
+      {/* Black sidebar inheriting the .admin-shell palette. */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col border-r border-border bg-black text-foreground lg:flex">
         <div className="flex flex-col gap-3.5 border-b border-border px-6 py-6">
           <img
             src={siteLogo}
             alt="Fragrant Nature Film Creations"
             className="h-auto w-56 drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)]"
           />
-          <p className="font-sans text-xs uppercase tracking-widest text-white/80 font-bold">
+          <p className="font-sans text-xs uppercase tracking-widest text-foreground/80 font-bold">
             Studio Admin
           </p>
         </div>
@@ -53,10 +53,10 @@ function AdminShell() {
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `block border px-4 py-3 font-sans text-sm font-bold uppercase tracking-wide transition-colors ${
+                `block rounded-md border px-4 py-3 font-sans text-sm font-bold uppercase tracking-wide transition-colors ${
                   isActive
-                    ? "border-white bg-white text-black shadow-sm"
-                    : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"
+                    ? "border-primary bg-primary text-primary-foreground shadow-sm"
+                    : "border-transparent text-muted-foreground hover:border-border hover:bg-card hover:text-foreground"
                 }`
               }
             >
@@ -75,7 +75,7 @@ function AdminShell() {
           <Button
             type="button"
             variant="outline"
-            className="h-11 w-full justify-start rounded-none font-sans text-xs font-bold uppercase tracking-wide"
+            className="h-11 w-full justify-start rounded-md border-input bg-secondary font-sans text-xs font-bold uppercase tracking-wide"
             onClick={signOut}
           >
             <LogOut className="h-4 w-4" /> {admin ? admin.name : "Sign out"}
@@ -84,7 +84,7 @@ function AdminShell() {
       </aside>
 
       {/* Compact header for phones/tablets: the same nav, scrollable. */}
-      <header className="theme-dark sticky top-0 z-30 border-b border-border bg-black text-foreground lg:hidden">
+      <header className="sticky top-0 z-30 border-b border-border bg-black text-foreground lg:hidden">
         <div className="flex items-center justify-between gap-3 px-4 py-3.5">
           <img src={siteLogo} alt="Fragrant Nature Film Creations" className="h-auto w-40" />
           <div className="flex items-center gap-4">
@@ -110,9 +110,9 @@ function AdminShell() {
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `whitespace-nowrap border px-3.5 py-2 font-sans text-xs font-bold uppercase tracking-wide ${
+                `whitespace-nowrap rounded-md border px-3.5 py-2 font-sans text-xs font-bold uppercase tracking-wide ${
                   isActive
-                    ? "border-white bg-white text-black"
+                    ? "border-primary bg-primary text-primary-foreground"
                     : "border-border text-muted-foreground"
                 }`
               }
@@ -183,7 +183,7 @@ function Gate() {
           Start it with <code className="text-neon-ink">npm run backend</code>, then run{" "}
           <code className="text-neon-ink">npm run seed</code> once to load the catalogue.
         </p>
-        <Button type="button" className="rounded-none" onClick={() => window.location.reload()}>
+        <Button type="button" className="rounded-md" onClick={() => window.location.reload()}>
           Retry
         </Button>
       </div>

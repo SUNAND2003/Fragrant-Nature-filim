@@ -110,7 +110,7 @@ export function SettingsSection() {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <form
           onSubmit={(event) => void save(event)}
-          className="space-y-5 border border-border bg-card p-5"
+          className="space-y-5 rounded-lg border border-border bg-card p-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="font-display text-xl uppercase">Site settings</p>
@@ -146,7 +146,7 @@ export function SettingsSection() {
           ))}
 
           <div className="flex items-center gap-3">
-            <Button type="submit" className="rounded-none" disabled={busy}>
+            <Button type="submit" className="rounded-md" disabled={busy}>
               {busy ? <Loader2 className="animate-spin" /> : <Save />}
               Save settings
             </Button>
@@ -158,13 +158,13 @@ export function SettingsSection() {
 
         <form
           onSubmit={(event) => void changePassword(event)}
-          className="space-y-5 border border-border bg-card p-5"
+          className="space-y-5 rounded-lg border border-border bg-card p-5"
         >
           <p className="flex items-center gap-2 font-display text-xl uppercase">
             <KeyRound className="h-5 w-5 text-neon-ink" /> Admin password
           </p>
 
-          <div className="flex items-center justify-between gap-3 border border-border bg-background px-4 py-3">
+          <div className="flex items-center justify-between gap-3 rounded-md border border-input bg-muted px-4 py-3">
             <span className="font-sans text-xs font-bold uppercase tracking-widest text-muted-foreground">
               Signed in as
             </span>
@@ -206,7 +206,7 @@ export function SettingsSection() {
             />
           </Field>
 
-          <Button type="submit" className="w-full rounded-none" disabled={passwordBusy}>
+          <Button type="submit" className="w-full rounded-md" disabled={passwordBusy}>
             {passwordBusy && <Loader2 className="animate-spin" />}
             Update password
           </Button>

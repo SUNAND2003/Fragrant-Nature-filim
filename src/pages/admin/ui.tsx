@@ -58,7 +58,7 @@ export function Field({
 }
 
 export const inputClass =
-  "h-11 rounded-none border-border bg-background font-sans text-sm focus-visible:ring-neon-ink";
+  "h-11 rounded-md border-input bg-muted font-sans text-sm text-foreground focus-visible:ring-neon-ink";
 
 export function TextInput(props: React.ComponentProps<typeof Input>) {
   return <Input {...props} className={cn(inputClass, props.className)} />;
@@ -69,7 +69,7 @@ export function TextArea(props: React.ComponentProps<typeof Textarea>) {
     <Textarea
       {...props}
       className={cn(
-        "min-h-28 rounded-none border-border bg-background font-sans text-sm",
+        "min-h-28 rounded-md border-input bg-muted font-sans text-sm text-foreground",
         props.className,
       )}
     />
@@ -94,7 +94,7 @@ export function SelectInput({
     <select
       value={value}
       onChange={(event) => onValueChange(event.target.value)}
-      className={cn(inputClass, "cursor-pointer pr-8", className)}
+      className={cn(inputClass, "w-full cursor-pointer border px-3 pr-8 shadow-sm", className)}
     >
       {placeholder && <option value="">{placeholder}</option>}
       {options.map((option) => (
@@ -131,10 +131,10 @@ export function SwitchInput({
         }
       }}
       className={cn(
-        "group flex cursor-pointer items-center justify-between gap-4 rounded-none border px-4 py-3.5 transition-all select-none",
+        "group flex cursor-pointer items-center justify-between gap-4 rounded-md border px-4 py-3.5 transition-all select-none",
         checked
           ? "border-primary bg-primary/[0.06] text-foreground shadow-2xs"
-          : "border-border bg-background text-muted-foreground hover:border-foreground/40",
+          : "border-input bg-muted text-muted-foreground hover:border-foreground/40",
         className,
       )}
     >
@@ -368,10 +368,10 @@ export function ImagePicker({
             setIsDragOver(false);
             void pick(e.dataTransfer.files?.[0]);
           }}
-          className={`relative ${containerRatio} shrink-0 overflow-hidden border transition-colors ${
+          className={`relative ${containerRatio} shrink-0 overflow-hidden rounded-md border transition-colors ${
             isDragOver
               ? "border-neon ring-2 ring-neon/40 bg-neutral-900"
-              : "border-border bg-neutral-950"
+              : "border-input bg-secondary"
           } flex flex-col items-center justify-center text-center shadow-inner group`}
         >
           {value ? (
@@ -441,7 +441,7 @@ export function ImagePicker({
             <Button
               type="button"
               variant="outline"
-              className="rounded-none font-sans text-xs font-bold uppercase tracking-wide cursor-pointer"
+              className="rounded-md border-input bg-secondary font-sans text-xs font-bold uppercase tracking-wide hover:bg-accent cursor-pointer"
               disabled={busy}
               onClick={() => fileRef.current?.click()}
             >
@@ -452,7 +452,7 @@ export function ImagePicker({
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="rounded-none font-sans text-xs font-bold uppercase tracking-wide text-muted-foreground hover:text-destructive cursor-pointer"
+                className="rounded-md font-sans text-xs font-bold uppercase tracking-wide text-muted-foreground hover:text-destructive cursor-pointer"
                 onClick={() => onChange("")}
               >
                 Clear
@@ -589,7 +589,7 @@ export function VideoPicker({
         <Button
           type="button"
           variant="outline"
-          className="h-11 shrink-0 rounded-none font-sans text-xs font-bold uppercase tracking-wide cursor-pointer"
+          className="h-11 shrink-0 rounded-md border-input bg-secondary font-sans text-xs font-bold uppercase tracking-wide hover:bg-accent cursor-pointer"
           disabled={busy}
           onClick={() => fileRef.current?.click()}
         >
@@ -605,7 +605,7 @@ export function VideoPicker({
             type="button"
             variant="ghost"
             size="sm"
-            className="h-11 shrink-0 rounded-none font-sans text-xs font-bold uppercase tracking-wide text-muted-foreground hover:text-destructive cursor-pointer"
+            className="h-11 shrink-0 rounded-md font-sans text-xs font-bold uppercase tracking-wide text-muted-foreground hover:text-destructive cursor-pointer"
             onClick={() => onChange("")}
           >
             Clear
@@ -637,8 +637,8 @@ export function VideoPicker({
             void pick(e.dataTransfer.files?.[0]);
           }}
           className={cn(
-            "relative aspect-video w-full overflow-hidden border bg-black transition-colors",
-            isDragOver ? "border-neon ring-2 ring-neon/40" : "border-border",
+            "relative aspect-video w-full overflow-hidden rounded-md border bg-black transition-colors",
+            isDragOver ? "border-neon ring-2 ring-neon/40" : "border-input",
           )}
         >
           <video
@@ -682,10 +682,10 @@ export function VideoPicker({
             }
           }}
           className={cn(
-            "flex cursor-pointer items-center justify-between gap-3 border border-dashed px-3.5 py-2.5 font-sans text-xs transition-colors",
+            "flex cursor-pointer items-center justify-between gap-3 rounded-md border border-dashed px-3.5 py-2.5 font-sans text-xs transition-colors",
             isDragOver
               ? "border-neon bg-neutral-900/60 ring-2 ring-neon/30"
-              : "border-border bg-background/50 hover:border-foreground/40",
+              : "border-input bg-muted/80 hover:border-foreground/40",
           )}
         >
           <div className="flex items-center gap-2.5 text-muted-foreground min-w-0">
@@ -763,7 +763,7 @@ export function ConfirmButton({
       type="button"
       size="sm"
       variant={variant}
-      className="rounded-none"
+      className={cn("rounded-md", variant === "outline" && "border-input bg-secondary")}
       disabled={busy}
       onClick={() => void click()}
     >
@@ -775,7 +775,7 @@ export function ConfirmButton({
 
 export function EmptyState({ children }: { children: ReactNode }) {
   return (
-    <div className="border border-dashed border-border px-6 py-12 text-center font-sans text-sm text-muted-foreground">
+    <div className="rounded-lg border border-dashed border-border bg-card px-6 py-12 text-center font-sans text-sm text-muted-foreground">
       {children}
     </div>
   );

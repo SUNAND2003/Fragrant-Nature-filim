@@ -152,7 +152,7 @@ export function AwardsSection() {
         title="Honors"
         description="Festival wins, selections and craft awards. They feed the Award Winners rail on the home page and the honors page."
         action={
-          <Button type="button" className="rounded-none" onClick={startCreate}>
+          <Button type="button" className="rounded-md" onClick={startCreate}>
             <Plus /> New honor
           </Button>
         }
@@ -161,7 +161,7 @@ export function AwardsSection() {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,22rem)_1fr]">
         <form
           onSubmit={(event) => void submit(event)}
-          className="space-y-5 border border-border bg-card p-5"
+          className="space-y-5 rounded-lg border border-border bg-card p-5"
         >
           <p className="font-display text-xl uppercase">{editingId ? "Edit honor" : "New honor"}</p>
 
@@ -240,12 +240,12 @@ export function AwardsSection() {
           </Field>
 
           <div className="flex gap-2">
-            <Button type="submit" className="flex-1 rounded-none" disabled={busy}>
+            <Button type="submit" className="flex-1 rounded-md" disabled={busy}>
               {busy && <Loader2 className="animate-spin" />}
               {editingId ? "Save changes" : "Create honor"}
             </Button>
             {editingId && (
-              <Button type="button" variant="ghost" className="rounded-none" onClick={startCreate}>
+              <Button type="button" variant="ghost" className="rounded-md" onClick={startCreate}>
                 Cancel
               </Button>
             )}
@@ -263,14 +263,14 @@ export function AwardsSection() {
             items.map((award) => (
               <div
                 key={award._id}
-                className="flex flex-wrap items-center justify-between gap-4 border border-border bg-card px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-card px-4 py-3"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="font-sans text-sm font-bold uppercase tracking-tight">
                       {award.award}
                     </p>
-                    <span className="border border-border px-2 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                    <span className="rounded-sm border border-border px-2 py-0.5 font-sans text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                       {award.category}
                     </span>
                   </div>
@@ -288,7 +288,7 @@ export function AwardsSection() {
                     type="button"
                     size="sm"
                     variant="outline"
-                    className="rounded-none"
+                    className="rounded-md border-input bg-secondary hover:bg-accent"
                     onClick={() => startEdit(award)}
                   >
                     <Pencil /> Edit

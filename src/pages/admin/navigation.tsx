@@ -344,7 +344,7 @@ export function NavigationSection() {
         action={
           <Button
             type="button"
-            className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm font-semibold"
+            className="rounded-md bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm font-semibold"
             onClick={startCreate}
           >
             <Plus className="h-4 w-4" /> New menu item
@@ -356,7 +356,7 @@ export function NavigationSection() {
         {/* Left Form: Create / Edit Navigation item and its subnavs */}
         <form
           onSubmit={(event) => void submit(event)}
-          className="space-y-6 border border-border bg-card p-5"
+          className="space-y-6 rounded-lg border border-border bg-card p-5"
         >
           <div className="flex items-center justify-between border-b border-border pb-3">
             <p className="font-display text-xl uppercase text-foreground">
@@ -394,7 +394,7 @@ export function NavigationSection() {
           </Field>
 
           {/* Subcategory Section (Dropdown Links inside this Main Nav) */}
-          <div className="space-y-3.5 rounded-none border border-border bg-background/80 p-4">
+          <div className="space-y-3.5 rounded-md border border-input bg-secondary/70 p-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Layers className="h-4 w-4 text-foreground" />
@@ -479,7 +479,7 @@ export function NavigationSection() {
                   type="button"
                   size="sm"
                   onClick={handleSaveSubcategory}
-                  className="flex-1 rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold py-2 shadow-xs cursor-pointer"
+                  className="flex-1 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold py-2 shadow-xs cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   {editingSubIndex !== null ? "Update Subcategory" : "Add Subcategory"}
@@ -490,7 +490,7 @@ export function NavigationSection() {
                     variant="outline"
                     size="sm"
                     onClick={handleCancelEditSub}
-                    className="rounded-none border-border text-xs text-foreground hover:bg-secondary cursor-pointer"
+                    className="rounded-md border-input bg-secondary text-xs text-foreground hover:bg-accent cursor-pointer"
                   >
                     Cancel
                   </Button>
@@ -508,7 +508,7 @@ export function NavigationSection() {
                   {form.subcategories.map((sub, index) => (
                     <div
                       key={index}
-                      className={`flex items-center justify-between gap-3 border p-2.5 text-xs shadow-2xs transition-colors ${
+                      className={`flex items-center justify-between gap-3 rounded-md border p-2.5 text-xs shadow-2xs transition-colors ${
                         editingSubIndex === index
                           ? "border-primary bg-secondary ring-1 ring-primary"
                           : "border-border bg-card"
@@ -552,7 +552,7 @@ export function NavigationSection() {
                   ))}
                 </div>
               ) : (
-                <p className="border border-dashed border-border p-3 text-center font-sans text-xs text-muted-foreground">
+                <p className="rounded-md border border-dashed border-border p-3 text-center font-sans text-xs text-muted-foreground">
                   No subcategories in this item yet. Use the form above to add custom subcategories.
                 </p>
               )}
@@ -562,7 +562,7 @@ export function NavigationSection() {
           <div className="flex gap-2 pt-2">
             <Button
               type="submit"
-              className="flex-1 rounded-none bg-primary text-primary-foreground hover:bg-primary/90 font-semibold py-2.5 shadow-xs cursor-pointer"
+              className="flex-1 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 font-semibold py-2.5 shadow-xs cursor-pointer"
               disabled={busy}
             >
               {busy && <Loader2 className="h-4 w-4 animate-spin" />}
@@ -572,7 +572,7 @@ export function NavigationSection() {
               <Button
                 type="button"
                 variant="ghost"
-                className="rounded-none border border-border text-foreground hover:bg-secondary"
+                className="rounded-md border border-input text-foreground hover:bg-secondary"
                 onClick={startCreate}
               >
                 Cancel
@@ -600,7 +600,7 @@ export function NavigationSection() {
               return (
                 <div
                   key={item._id}
-                  className={`border border-border bg-card p-4 transition-all shadow-2xs ${
+                  className={`rounded-lg border border-border bg-card p-4 transition-all shadow-2xs ${
                     item.visible ? "" : "opacity-60"
                   }`}
                 >
@@ -612,7 +612,7 @@ export function NavigationSection() {
                           size="sm"
                           variant="ghost"
                           aria-label={`Move ${item.label} up`}
-                          className="h-6 w-7 rounded-none px-0 hover:bg-secondary"
+                          className="h-6 w-7 rounded-sm px-0 hover:bg-secondary"
                           disabled={index === 0}
                           onClick={() => void move(index, -1)}
                         >
@@ -623,7 +623,7 @@ export function NavigationSection() {
                           size="sm"
                           variant="ghost"
                           aria-label={`Move ${item.label} down`}
-                          className="h-6 w-7 rounded-none px-0 hover:bg-secondary"
+                          className="h-6 w-7 rounded-sm px-0 hover:bg-secondary"
                           disabled={index === items.length - 1}
                           onClick={() => void move(index, 1)}
                         >
@@ -654,7 +654,7 @@ export function NavigationSection() {
                         type="button"
                         size="sm"
                         variant="outline"
-                        className="rounded-none border-border text-foreground hover:bg-secondary"
+                        className="rounded-md border-input bg-secondary text-foreground hover:bg-accent"
                         aria-label={`${item.visible ? "Hide" : "Show"} ${item.label}`}
                         onClick={() => void toggleVisibility(item)}
                       >
@@ -669,7 +669,7 @@ export function NavigationSection() {
                         type="button"
                         size="sm"
                         variant="outline"
-                        className="rounded-none border-border text-foreground hover:bg-secondary"
+                        className="rounded-md border-input bg-secondary text-foreground hover:bg-accent"
                         onClick={() => startEdit(item)}
                       >
                         <Pencil className="h-3.5 w-3.5" /> Edit
@@ -677,7 +677,7 @@ export function NavigationSection() {
                       <Button
                         type="button"
                         size="sm"
-                        className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold"
+                        className="rounded-md bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold"
                         onClick={() => {
                           setQuickAddId(isQuickAdding ? null : item._id);
                           setQuickSub(emptySubItem);
@@ -718,7 +718,7 @@ export function NavigationSection() {
                               void handleQuickAddSubmit(item);
                             }
                           }}
-                          className="h-8 text-xs bg-background border-border"
+                          className="h-8 text-xs"
                         />
                         <TextInput
                           placeholder="URL Link (e.g. /news)"
@@ -730,7 +730,7 @@ export function NavigationSection() {
                               void handleQuickAddSubmit(item);
                             }
                           }}
-                          className="h-8 text-xs bg-background border-border"
+                          className="h-8 text-xs"
                         />
                       </div>
                       <div className="flex items-center gap-2">
@@ -746,14 +746,14 @@ export function NavigationSection() {
                               void handleQuickAddSubmit(item);
                             }
                           }}
-                          className="h-8 text-xs bg-background border-border flex-1"
+                          className="h-8 text-xs flex-1"
                         />
                         <Button
                           type="button"
                           size="sm"
                           disabled={quickBusy}
                           onClick={() => void handleQuickAddSubmit(item)}
-                          className="rounded-none bg-primary text-primary-foreground hover:bg-primary/90 text-xs h-8 px-3 font-semibold cursor-pointer"
+                          className="rounded-md bg-primary text-primary-foreground hover:bg-primary/90 text-xs h-8 px-3 font-semibold cursor-pointer"
                         >
                           {quickBusy ? (
                             <Loader2 className="h-3 w-3 animate-spin" />
